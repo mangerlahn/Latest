@@ -45,15 +45,10 @@ class UpdateRepository {
 	
 	// MARK: - Accessors
 	
-	/// Returns update information for the given bundle.
-	func updateInfo(for bundle: App.Bundle, handler: @escaping (_ bundle: App.Bundle, _ version: Version?, _ minimumOSVersion: OperatingSystemVersion?) -> Void) {
+	/// Returns the repository entry with update information for the given bundle, if available.
+	func updateInfo(for bundle: App.Bundle, handler: @escaping (_ bundle: App.Bundle, _ entry: Entry?) -> Void) {
 		let checkApp = {
-			guard let entry = self.entry(for: bundle) else {
-				handler(bundle, nil, nil)
-				return
-			}
-			
-			return handler(bundle, entry.version, entry.minimumOSVersion)
+			handler(bundle, self.entry(for: bundle))
 		}
 		
 		/// Entries are still being fetched, add the request to the queue.
@@ -102,27 +97,37 @@ class UpdateRepository {
 		// Don't return an entry for unsupported apps
 		guard !unsupportedBundleIdentifiers.contains(bundle.bundleIdentifier) else { return nil }
 		
+		return Self.entry(forAppNamed: bundle.fileURL.lastPathComponent, bundleIdentifier: bundle.bundleIdentifier, in: entries)
+	}
+	
+	/// Returns the entry describing the app with the given file name and bundle identifier, if it can be determined unambiguously.
+	static func entry(forAppNamed name: String, bundleIdentifier: String, in entries: [Entry]) -> Entry? {
 		// Finding the correct entry is not trivial as there is no bundle identifier stored in an entry. We have a list of app names (could be ambiguous) and a list of bundle identifier guesses.
 		// However, both app names and bundle identifiers may occur in more than one entry:
 		// - App Names: Might occur multiple times for similar apps (Telegram.app for Desktop vs. Telegram.app for Mac)
 		// - Bundle Identifiers: Might occur multiple times for apps in bundles (com.microsoft.word in Word.app and Office bundle)
 		//
 		// Strategy: Find all entries that point to the given app name. If only one entry comes up, return that. Otherwise, try to match bundle identifiers to narrow it down.
-		let name = bundle.fileURL.lastPathComponent
 		var possibleEntries = entries.filter { entry in
 			return entry.names.contains { n in
 				return n.caseInsensitiveCompare(name) == .orderedSame
 			}
 		}
 		
-		guard !possibleEntries.isEmpty else { return nil }
+		// The app may be named differently than listed in the entry, for example after the developer renamed it. Try to find the entry by the
+		// identifier of the installed app instead, as long as only one entry claims it.
+		guard !possibleEntries.isEmpty else {
+			let identifiedEntries = entries.filter { $0.applicationIdentifiers.contains(bundleIdentifier) }
+			return (identifiedEntries.count == 1 ? identifiedEntries.first : nil)
+		}
+		
 		if possibleEntries.count == 1 {
 			return possibleEntries.first
 		}
 		
 		// Match bundle identifier
 		possibleEntries = possibleEntries.filter { entry in
-			entry.bundleIdentifiers.contains(bundle.bundleIdentifier)
+			entry.bundleIdentifiers.contains(bundleIdentifier)
 		}
 		
 		// Only return an entry if we fixed the disambiguation

@@ -48,6 +48,16 @@ extension UpdateRepository {
 		/// Used for matching app bundles with repository entries.
 		let bundleIdentifiers: Set<String>
 		
+		/// Bundle identifiers of apps that are quit before the cask is uninstalled.
+		///
+		/// These identify the apps installed by the cask, and are used for matching apps whose name differs from the one listed in the entry.
+		let applicationIdentifiers: Set<String>
+		
+		/// Whether the cask runs an installer package.
+		///
+		/// Installers usually require administrator privileges, so these casks can't be upgraded without user interaction.
+		let requiresInstaller: Bool
+		
 		/// The raw version string of the app.
 		private let rawVersion: String
 		
@@ -65,20 +75,11 @@ extension UpdateRepository {
 			token = try container.decode(String.self, forKey: .token)
 			
 			// Artifacts: Contains application names and bundle identifiers.
-			let artifacts = try container.decode([FailableDecodable<Artifact>].self, forKey: .artifacts)
-				.reduce((names: [String](), identifiers: [String]())) { partialResult, artifactWrapper in
-					guard let artifact = artifactWrapper.base else {
-						return partialResult
-					}
-					
-					var result = partialResult
-					result.names.append(contentsOf: artifact.names)
-					result.identifiers.append(contentsOf: artifact.identifiers)
-					
-					return result
-				}
-			names = Set(artifacts.names)
-			bundleIdentifiers = Set(artifacts.identifiers)
+			let artifacts = try container.decode([FailableDecodable<Artifact>].self, forKey: .artifacts).compactMap(\.base)
+			names = Set(artifacts.flatMap(\.names))
+			bundleIdentifiers = Set(artifacts.flatMap(\.identifiers))
+			applicationIdentifiers = Set(artifacts.flatMap(\.applicationIdentifiers))
+			requiresInstaller = artifacts.contains(where: \.requiresInstaller)
 
 			// OS Version
 			if let osVersion = try container.decode(MinimumOS.self, forKey: .minimumOSVersion).macos?.version?.first {
@@ -111,6 +112,12 @@ fileprivate extension UpdateRepository.Entry {
 		/// Possible bundle identifiers.
 		let identifiers: Set<String>
 		
+		/// Bundle identifiers of apps installed by the cask.
+		let applicationIdentifiers: Set<String>
+		
+		/// Whether this artifact is an installer package.
+		let requiresInstaller: Bool
+		
 		private enum CodingKeys: String, CodingKey {
 			/// Contains application names
 			case app
@@ -124,15 +131,23 @@ fileprivate extension UpdateRepository.Entry {
 			///
 			/// Both app names and identifiers can be extracted from this data set.
 			case uninstall
+			
+			/// An installer package.
+			case pkg
+			
+			/// A custom installer.
+			case installer
 		}
 		
 		init(from decoder: Decoder) throws {
 			let container = try decoder.container(keyedBy: CodingKeys.self)
+			requiresInstaller = container.contains(.pkg) || container.contains(.installer)
 			
 			// App names, if present no identifiers will be parsed.
 			if let appNames = try? Self.decodeAppNames(container) {
 				self.names = Set(appNames)
 				self.identifiers = []
+				self.applicationIdentifiers = []
 				return
 			}
 			
@@ -141,8 +156,10 @@ fileprivate extension UpdateRepository.Entry {
 			if let uninstall = try? Self.decodeUninstall(container) {
 				names = Set(uninstall.names)
 				identifiers.append(contentsOf: uninstall.identifiers)
+				applicationIdentifiers = Set(uninstall.applicationIdentifiers)
 			} else {
 				names = []
+				applicationIdentifiers = []
 			}
 			
 			self.identifiers = Set(identifiers.flatMap { path in
@@ -187,7 +204,7 @@ fileprivate extension UpdateRepository.Entry {
 			return try zapContainer.decodeVariable(String.self, forKey: .trash)
 		}
 		
-		private static func decodeUninstall(_ container: KeyedDecodingContainer<CodingKeys>) throws -> (names: [String], identifiers: [String]) {
+		private static func decodeUninstall(_ container: KeyedDecodingContainer<CodingKeys>) throws -> (names: [String], identifiers: [String], applicationIdentifiers: [String]) {
 			enum UninstallKeys: String, CodingKey {
 				/// List of bundle identifiers of binaries to be closed before uninstallation.
 				case quit
@@ -199,7 +216,7 @@ fileprivate extension UpdateRepository.Entry {
 				case pkgutil
 			}
 			
-			guard var a = try? container.nestedUnkeyedContainer(forKey: .uninstall), let uninstallContainer = try? a.nestedContainer(keyedBy: UninstallKeys.self) else { return ([],[]) }
+			guard var a = try? container.nestedUnkeyedContainer(forKey: .uninstall), let uninstallContainer = try? a.nestedContainer(keyedBy: UninstallKeys.self) else { return ([], [], []) }
 			
 			// Try to get application names
 			let names: [String] = (try? uninstallContainer.decodeVariable(String.self, forKey: .delete))?.compactMap { path in
@@ -209,11 +226,10 @@ fileprivate extension UpdateRepository.Entry {
 			} ?? []
 			
 			// Try to get bundle identifiers
-			let identifiers = [UninstallKeys.pkgutil, .quit].flatMap { key in
-				(try? uninstallContainer.decodeVariable(String.self, forKey: key)) ?? []
-			}
+			let applicationIdentifiers = (try? uninstallContainer.decodeVariable(String.self, forKey: .quit)) ?? []
+			let packageIdentifiers = (try? uninstallContainer.decodeVariable(String.self, forKey: .pkgutil)) ?? []
 			
-			return (names, identifiers)
+			return (names, packageIdentifiers + applicationIdentifiers, applicationIdentifiers)
 		}
 		
 	}

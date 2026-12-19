@@ -51,12 +51,38 @@ class HomebrewCheckerOperation: StatefulOperation, UpdateCheckerOperation, @unch
 			return
 		}
 		
-		repository.updateInfo(for: bundle) { bundle, version, minimumOSVersion in
-			defer { self.finish() }
-			guard let version else { return }
-			self.update = App.Update(app: bundle, remoteVersion: version, minimumOSVersion: minimumOSVersion, source: .homebrew, date: nil, releaseNotes: nil, updateAction: .external(label: bundle.name, block: { app in
-				app.open()
-			}))
+		Self.lookUpUpdate(for: bundle, in: repository) { update in
+			self.update = update
+			self.finish()
+		}
+	}
+	
+	
+	// MARK: - Update Information
+	
+	/// Looks up update information for the given bundle in the given repository.
+	///
+	/// Apps installed using Homebrew are updated by Homebrew. Other apps need to be opened to update them.
+	static func lookUpUpdate(for bundle: App.Bundle, in repository: UpdateRepository, completion: @escaping (App.Update?) -> Void) {
+		repository.updateInfo(for: bundle) { bundle, entry in
+			guard let entry else {
+				completion(nil)
+				return
+			}
+			
+			let action: App.Update.Action
+			if let homebrew = Homebrew.installation(forUpdating: entry) {
+				let token = entry.token
+				action = .builtIn(block: { app in
+					UpdateQueue.shared.addOperation(HomebrewUpdateOperation(caskToken: token, homebrew: homebrew, bundleIdentifier: app.bundleIdentifier, appIdentifier: app.identifier))
+				})
+			} else {
+				action = .external(label: bundle.name, block: { app in
+					app.open()
+				})
+			}
+			
+			completion(App.Update(app: bundle, remoteVersion: entry.version, minimumOSVersion: entry.minimumOSVersion, source: .homebrew, date: nil, releaseNotes: nil, updateAction: action))
 		}
 	}
 	

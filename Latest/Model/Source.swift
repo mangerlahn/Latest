@@ -24,6 +24,9 @@ extension App {
 		/// Homebrew is the update source.
 		case homebrew
 		
+		/// The update feed of an Electron app built with electron-builder is the update source.
+		case electron
+		
 		/// The icon representing the source.
 		var sourceIcon: NSImage? {
 			switch self {
@@ -35,6 +38,8 @@ extension App {
 				return NSImage(named: "appstore")
 			case .homebrew:
 				return NSImage(named: "brew")
+			case .electron:
+				return NSImage(systemSymbolName: "globe", accessibilityDescription: sourceName)
 			}
 		}
 		
@@ -49,6 +54,8 @@ extension App {
 				return NSLocalizedString("AppStoreSource", comment: "The source name of apps loaded from the App Store.")
 			case .homebrew:
 				return NSLocalizedString("HomebrewSource", comment: "The source name for apps checked via the Homebrew package manager.")
+			case .electron:
+				return NSLocalizedString("WebSource", comment: "The source name for apps loaded from third-party websites.")
 				
 			}
 		}
@@ -77,7 +84,7 @@ extension App.Source {
 			return .none
 		case .sparkle, .appStore:
 			return .full
-		case .homebrew:
+		case .homebrew, .electron:
 			return .limited
 		}
 	}

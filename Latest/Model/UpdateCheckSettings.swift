@@ -49,6 +49,7 @@ struct UpdateCheckSettings: Observable {
 	private enum Key: String {
 		case checkInterval = "AutomaticUpdateCheckIntervalKey"
 		case notifyAboutNewUpdates = "NotifyAboutNewUpdatesKey"
+		case updateAppsUsingHomebrew = "UpdateAppsUsingHomebrewKey"
 	}
 
 	var observers = [UUID : ObservationHandler]()
@@ -57,7 +58,8 @@ struct UpdateCheckSettings: Observable {
 		// Default settings. Automatic checks are opt-in, as they keep the app running in the background.
 		UserDefaults.standard.register(defaults: [
 			Key.checkInterval.rawValue: CheckInterval.never.rawValue,
-			Key.notifyAboutNewUpdates.rawValue: true
+			Key.notifyAboutNewUpdates.rawValue: true,
+			Key.updateAppsUsingHomebrew.rawValue: true
 		])
 	}
 
@@ -90,6 +92,16 @@ struct UpdateCheckSettings: Observable {
 		}
 		set {
 			set(newValue, for: .notifyAboutNewUpdates)
+		}
+	}
+	
+	/// Whether apps installed with Homebrew are updated by running Homebrew.
+	var updatesAppsUsingHomebrew: Bool {
+		get {
+			UserDefaults.standard.bool(forKey: Key.updateAppsUsingHomebrew.rawValue)
+		}
+		set {
+			set(newValue, for: .updateAppsUsingHomebrew)
 		}
 	}
 

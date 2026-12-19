@@ -24,6 +24,9 @@ class GeneralSettingsViewController: SettingsTabItemViewController {
 	/// Check box for opening the app at login.
 	private var launchAtLoginCheckbox: NSButton?
 
+	/// Check box for updating apps using Homebrew.
+	private var homebrewCheckbox: NSButton!
+
 	override func viewDidLoad() {
 		super.viewDidLoad()
 
@@ -102,8 +105,19 @@ class GeneralSettingsViewController: SettingsTabItemViewController {
 			launchAtLoginCheckbox = checkbox
 		}
 
+		// Homebrew
+		homebrewCheckbox = NSButton(checkboxWithTitle: NSLocalizedString("UpdateAppsUsingHomebrewSetting", comment: "Checkbox in settings to update apps that were installed using Homebrew by running Homebrew."), target: self, action: #selector(toggleHomebrewUpdates(_:)))
+		let homebrewRow = gridView.addRow(with: [NSGridCell.emptyContentView, homebrewCheckbox])
+		homebrewRow.topPadding = 12
+
+		let homebrewDescription = NSTextField(wrappingLabelWithString: NSLocalizedString("UpdateAppsUsingHomebrewDescription", comment: "Description of the setting for updating apps using Homebrew."))
+		homebrewDescription.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+		homebrewDescription.textColor = .secondaryLabelColor
+		homebrewDescription.preferredMaxLayoutWidth = 330
+		_ = gridView.addRow(with: [NSGridCell.emptyContentView, homebrewDescription])
+
 		// Align new controls with the leading edge of the content column
-		let addedViews: [NSView?] = [checkIntervalButton, description, notifyCheckbox, launchAtLoginCheckbox]
+		let addedViews: [NSView?] = [checkIntervalButton, description, notifyCheckbox, launchAtLoginCheckbox, homebrewCheckbox, homebrewDescription]
 		addedViews.compactMap { $0 }.forEach { view in
 			gridView.cell(for: view)?.xPlacement = .leading
 		}
@@ -116,6 +130,7 @@ class GeneralSettingsViewController: SettingsTabItemViewController {
 
 		notifyCheckbox.state = settings.notifyAboutNewUpdates ? .on : .off
 		notifyCheckbox.isEnabled = settings.automaticallyChecksForUpdates
+		homebrewCheckbox.state = settings.updatesAppsUsingHomebrew ? .on : .off
 
 		if #available(macOS 13.0, *) {
 			launchAtLoginCheckbox?.state = SMAppService.mainApp.status == .enabled ? .on : .off
@@ -130,6 +145,13 @@ class GeneralSettingsViewController: SettingsTabItemViewController {
 
 	@objc private func toggleNotifications(_ sender: NSButton) {
 		UpdateCheckSettings.shared.notifyAboutNewUpdates = sender.state == .on
+	}
+
+	@objc private func toggleHomebrewUpdates(_ sender: NSButton) {
+		UpdateCheckSettings.shared.updatesAppsUsingHomebrew = sender.state == .on
+
+		// Update actions are determined while checking for updates
+		UpdateCheckCoordinator.shared.run()
 	}
 
 	@available(macOS 13.0, *)

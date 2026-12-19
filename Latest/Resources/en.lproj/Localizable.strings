@@ -171,3 +171,15 @@
 
 /* Action to update all apps that can be updated from within Latest. */
 "UpdateAllAction" = "Update All";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "Update apps installed with Homebrew";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest runs “brew upgrade” for these apps. Apps that need an installer are still updated from the app itself.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew could not update the app.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew did not install the update.";

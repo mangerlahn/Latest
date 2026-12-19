@@ -278,6 +278,7 @@ extension UpdateCheckCoordinator {
 		return [
 			MacAppStoreUpdateCheckerOperation.self,
 			SparkleUpdateCheckerOperation.self,
+			ElectronCheckerOperation.self,
 			HomebrewCheckerOperation.self
 		]
 	}

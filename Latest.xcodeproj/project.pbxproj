@@ -7,6 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		00CE39A24C2F4C7B3A3ADCEC /* UpdateRepositoryEntryTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20FAD00EC605B90CA03FEC99 /* UpdateRepositoryEntryTest.swift */; };
+		CC3A352B88E0D87C5D9686D9 /* ElectronUpdateFeedTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65BFD2938D1C0704529A24DF /* ElectronUpdateFeedTest.swift */; };
+		02DACABE4231912F606515F1 /* HomebrewUpdateOperation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 729E12AE898226E7FC1392B5 /* HomebrewUpdateOperation.swift */; };
+		7A0D9AA9EEEE51B6F428142A /* Homebrew.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35AE0AA1AAAC86BEBAA8F10B /* Homebrew.swift */; };
+		FC56512779F2C7A4DC866730 /* ElectronCheckerOperation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98B53AA8A3804B122A5AA2CA /* ElectronCheckerOperation.swift */; };
+		9EFB80486EE0A4B6082C93A6 /* ElectronUpdateFeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 389CE19476D517602805008E /* ElectronUpdateFeed.swift */; };
 		3F450B83D88AB35EE2EB3B80 /* AppUpdateStateTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12312A786E3EF9DFB156D361 /* AppUpdateStateTest.swift */; };
 		E598CE699B365F8C918E789E /* UpdateNotifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E84AC5A8097A4CA54C8B5F3 /* UpdateNotifier.swift */; };
 		FA57915CC798B7BDAF928CAD /* ScheduledUpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0551FE582336590E4005CBAD /* ScheduledUpdateChecker.swift */; };
@@ -96,6 +102,12 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		20FAD00EC605B90CA03FEC99 /* UpdateRepositoryEntryTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateRepositoryEntryTest.swift; sourceTree = "<group>"; };
+		65BFD2938D1C0704529A24DF /* ElectronUpdateFeedTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElectronUpdateFeedTest.swift; sourceTree = "<group>"; };
+		729E12AE898226E7FC1392B5 /* HomebrewUpdateOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomebrewUpdateOperation.swift; sourceTree = "<group>"; };
+		35AE0AA1AAAC86BEBAA8F10B /* Homebrew.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Homebrew.swift; sourceTree = "<group>"; };
+		98B53AA8A3804B122A5AA2CA /* ElectronCheckerOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElectronCheckerOperation.swift; sourceTree = "<group>"; };
+		389CE19476D517602805008E /* ElectronUpdateFeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElectronUpdateFeed.swift; sourceTree = "<group>"; };
 		12312A786E3EF9DFB156D361 /* AppUpdateStateTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdateStateTest.swift; sourceTree = "<group>"; };
 		4E84AC5A8097A4CA54C8B5F3 /* UpdateNotifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateNotifier.swift; sourceTree = "<group>"; };
 		0551FE582336590E4005CBAD /* ScheduledUpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduledUpdateChecker.swift; sourceTree = "<group>"; };
@@ -362,6 +374,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		2EAADE73CED78F8A45E8F0C9 /* Electron */ = {
+			isa = PBXGroup;
+			children = (
+				98B53AA8A3804B122A5AA2CA /* ElectronCheckerOperation.swift */,
+				389CE19476D517602805008E /* ElectronUpdateFeed.swift */,
+			);
+			path = Electron;
+			sourceTree = "<group>";
+		};
 		501EF8EB2B9A661B00F0D759 /* Directory */ = {
 			isa = PBXGroup;
 			children = (
@@ -420,6 +441,7 @@
 		5039DE8322CA39630088B39B /* Updater */ = {
 			isa = PBXGroup;
 			children = (
+				729E12AE898226E7FC1392B5 /* HomebrewUpdateOperation.swift */,
 				5039DE8422CA396F0088B39B /* UpdateQueue.swift */,
 				5039DE8622CA39C60088B39B /* UpdateOperation.swift */,
 				5087CD2C22F6E06B0013354C /* SparkleUpdateOperation.swift */,
@@ -438,6 +460,7 @@
 		5040D45928DBB753009BF379 /* Homebrew */ = {
 			isa = PBXGroup;
 			children = (
+				35AE0AA1AAAC86BEBAA8F10B /* Homebrew.swift */,
 				5040D45A28DBB753009BF379 /* HomebrewCheckerOperation.swift */,
 			);
 			path = Homebrew;
@@ -590,6 +613,7 @@
 		509512231FF36306003D2D7F /* Update Checker Extensions */ = {
 			isa = PBXGroup;
 			children = (
+				2EAADE73CED78F8A45E8F0C9 /* Electron */,
 				50C9F0F4234637BD00FD1802 /* UpdateCheckerOperation.swift */,
 				5053158F27DD446F002F8F3C /* App Store */,
 				5040D45928DBB753009BF379 /* Homebrew */,
@@ -648,6 +672,8 @@
 		50C81D6A1FBADC5900324C2E /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				20FAD00EC605B90CA03FEC99 /* UpdateRepositoryEntryTest.swift */,
+				65BFD2938D1C0704529A24DF /* ElectronUpdateFeedTest.swift */,
 				12312A786E3EF9DFB156D361 /* AppUpdateStateTest.swift */,
 				50C81D6D1FBADC5900324C2E /* Info.plist */,
 				50FEB87C2B1BE630006FB75D /* OSVersionTest.swift */,
@@ -939,6 +965,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				02DACABE4231912F606515F1 /* HomebrewUpdateOperation.swift in Sources */,
+				7A0D9AA9EEEE51B6F428142A /* Homebrew.swift in Sources */,
+				FC56512779F2C7A4DC866730 /* ElectronCheckerOperation.swift in Sources */,
+				9EFB80486EE0A4B6082C93A6 /* ElectronUpdateFeed.swift in Sources */,
 				E598CE699B365F8C918E789E /* UpdateNotifier.swift in Sources */,
 				FA57915CC798B7BDAF928CAD /* ScheduledUpdateChecker.swift in Sources */,
 				509735502798D17E00FFE809 /* Observable.swift in Sources */,
@@ -1006,6 +1036,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				00CE39A24C2F4C7B3A3ADCEC /* UpdateRepositoryEntryTest.swift in Sources */,
+				CC3A352B88E0D87C5D9686D9 /* ElectronUpdateFeedTest.swift in Sources */,
 				3F450B83D88AB35EE2EB3B80 /* AppUpdateStateTest.swift in Sources */,
 				50C81D741FBADC9100324C2E /* VersionTest.swift in Sources */,
 				50FEB87D2B1BE630006FB75D /* OSVersionTest.swift in Sources */,

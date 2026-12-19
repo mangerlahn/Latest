@@ -129,6 +129,17 @@ extension App {
 		return self.source != .none
 	}
 	
+	/// How well Latest supports updating the app.
+	///
+	/// Apps that can be updated within Latest are fully supported, regardless of the update source.
+	var supportState: Source.SupportState {
+		guard let update else {
+			return source.supportState
+		}
+		
+		return update.usesBuiltInUpdater ? .full : .limited
+	}
+	
 	/// The date of the app when it was last updated.
 	var updateDate: Date {
 		return self.update?.date ?? self.bundle.modificationDate
