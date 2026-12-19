@@ -55,8 +55,8 @@ struct AppListSnapshot {
 				return false
 			}
 			
-			// Filter apps not using the builtin updater
-			if !settings.includeAppsWithLimitedSupport && app.updateAvailable && !app.usesBuiltInUpdater {
+			// Filter apps with limited support
+			if !settings.includeAppsWithLimitedSupport && app.updateAvailable && app.supportState == .limited {
 				return false
 			}
 			

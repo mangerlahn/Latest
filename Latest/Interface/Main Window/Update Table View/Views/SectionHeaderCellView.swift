@@ -15,7 +15,7 @@ class SectionHeaderCellView: NSTableCellView {
 	static let identifier = NSUserInterfaceItemIdentifier("SectionHeaderCellView")
 
 	/// The height of a header.
-	static let height: CGFloat = 30
+	static let height: CGFloat = 36
 
 	/// Called when the user collapses or expands the section.
 	var toggleHandler: (() -> Void)?
@@ -65,7 +65,7 @@ class SectionHeaderCellView: NSTableCellView {
 		NSLayoutConstraint.activate([
 			stackView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 4),
 			stackView.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -6),
-			stackView.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -5)
+			stackView.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -8)
 		])
 
 		// The entire header toggles collapsible sections

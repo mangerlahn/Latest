@@ -12,4 +12,14 @@ import Cocoa
 class UpdateGroupRowView: NSTableRowView {
 	// Prevent any row view drawing
 	override func draw(_ dirtyRect: NSRect) {}
+	
+	override func layout() {
+		super.layout()
+		
+		// Group rows span the entire width, while the cells of app rows are inset. Inset the header the same way, so its title lines up with the app icons.
+		let inset = AppRowView.cellInset
+		for case let header as SectionHeaderCellView in subviews {
+			header.frame = NSRect(x: inset, y: 0, width: max(0, bounds.width - inset * 2), height: bounds.height)
+		}
+	}
 }

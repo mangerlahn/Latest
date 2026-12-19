@@ -104,7 +104,7 @@ class UpdateTableViewController: NSViewController, NSMenuItemValidation, NSTable
 		UpdateCheckSettings.shared.remove(self)
 		self.relativeDateTimer?.invalidate()
 		
-		[self.updateQueueObservation, self.checkObservation].compactMap { $0 }.forEach { observation in
+		[self.updateQueueObservation, self.checkStartObservation, self.checkObservation].compactMap { $0 }.forEach { observation in
 			NotificationCenter.default.removeObserver(observation)
 		}
 	}
@@ -498,8 +498,8 @@ class UpdateTableViewController: NSViewController, NSMenuItemValidation, NSTable
     
     /// Updates the title in the toolbar ("No / n updates available") and the badge of the app icon
     private func updateTitleAndBatch() {
-		let showExternalUpdates = AppListSettings.shared.includeAppsWithLimitedSupport
-		let count = UpdateCheckCoordinator.shared.appProvider.countOfAvailableUpdates(where: { showExternalUpdates || $0.usesBuiltInUpdater })
+		let includeLimitedSupport = AppListSettings.shared.includeAppsWithLimitedSupport
+		let count = UpdateCheckCoordinator.shared.appProvider.countOfAvailableUpdates(where: { includeLimitedSupport || $0.supportState != .limited })
 		
 		// Update dock badge
 		NSApplication.shared.dockTile.badgeLabel = count == 0 ? nil : NumberFormatter().string(from: count as NSNumber)
@@ -514,6 +514,10 @@ class UpdateTableViewController: NSViewController, NSMenuItemValidation, NSTable
 		if numberOfUpdatingApps > 0 {
 			let format = NSLocalizedString("NumberOfAppsUpdating", comment: "Window subtitle while apps are being updated. The placeholder is filled with the number of apps.")
 			return String.localizedStringWithFormat(format, numberOfUpdatingApps)
+		}
+		
+		if UpdateCheckCoordinator.shared.isCheckingForUpdates {
+			return NSLocalizedString("CheckingForUpdatesStatus", comment: "Window subtitle while updates are being checked.")
 		}
 		
 		let format = NSLocalizedString("NumberOfUpdatesAvailable", comment: "number of updates available")
@@ -565,6 +569,9 @@ class UpdateTableViewController: NSViewController, NSMenuItemValidation, NSTable
 	
 	/// Observation of finished update checks.
 	private var checkObservation: NSObjectProtocol?
+	
+	/// Observation of update checks starting.
+	private var checkStartObservation: NSObjectProtocol?
 	
 	/// Timer updating relative dates.
 	private var relativeDateTimer: Timer?
@@ -625,6 +632,10 @@ class UpdateTableViewController: NSViewController, NSMenuItemValidation, NSTable
 			DispatchQueue.main.async {
 				self?.updateFooter()
 			}
+		}
+		
+		self.checkStartObservation = NotificationCenter.default.addObserver(forName: UpdateCheckCoordinator.didStartCheckingNotification, object: nil, queue: .main) { [weak self] _ in
+			self?.updateTitleAndBatch()
 		}
 		
 		self.checkObservation = NotificationCenter.default.addObserver(forName: UpdateCheckCoordinator.didFinishCheckingNotification, object: nil, queue: .main) { [weak self] _ in

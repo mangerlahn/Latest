@@ -38,10 +38,10 @@ extension AppProviding {
 	
 	/// Apps with updates available, as they are presented to the user.
 	///
-	/// Apps that can't be updated from within Latest are only included if the user chose to include apps with limited support.
+	/// Apps with limited support are only included if the user chose to include them.
 	var displayedUpdates: [App] {
-		let includeExternalUpdates = AppListSettings.shared.includeAppsWithLimitedSupport
-		return availableUpdates(where: { includeExternalUpdates || $0.usesBuiltInUpdater })
+		let includeLimitedSupport = AppListSettings.shared.includeAppsWithLimitedSupport
+		return availableUpdates(where: { includeLimitedSupport || $0.supportState != .limited })
 	}
 	
 	/// Apps that can be updated from within Latest right now.

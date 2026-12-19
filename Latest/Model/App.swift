@@ -131,13 +131,14 @@ extension App {
 	
 	/// How well Latest supports updating the app.
 	///
-	/// Apps that can be updated within Latest are fully supported, regardless of the update source.
+	/// Apps that can be updated within Latest are fully supported, regardless of the update source. So are App Store apps, whose update
+	/// information is reliable even where they are updated in the App Store.
 	var supportState: Source.SupportState {
 		guard let update else {
 			return source.supportState
 		}
 		
-		return update.usesBuiltInUpdater ? .full : .limited
+		return update.usesBuiltInUpdater || update.source == .appStore ? .full : .limited
 	}
 	
 	/// The date of the app when it was last updated.

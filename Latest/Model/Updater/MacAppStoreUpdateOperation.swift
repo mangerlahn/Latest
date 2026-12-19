@@ -21,6 +21,28 @@ class MacAppStoreUpdateOperation: UpdateOperation, @unchecked Sendable {
 	/// The app-store identifier for the related app.
 	private var itemIdentifier: UInt64
 
+	/// Whether Mac App Store updates can be installed from within Latest on the current system.
+	///
+	/// macOS 26.1, 15.7.2 and 14.8.2 only allow Apple's own apps to connect to the installation service. Updates performed here fail with
+	/// `PKInstallErrorDomain` error 201 ("The installation could not be started."), so they are performed in the App Store instead.
+	static var isSupported: Bool {
+		let version = ProcessInfo.processInfo.operatingSystemVersion
+		let minorAndPatch = (version.minorVersion, version.patchVersion)
+		
+		switch version.majorVersion {
+		case ..<14:
+			return true
+		case 14:
+			return minorAndPatch < (8, 2)
+		case 15:
+			return minorAndPatch < (7, 2)
+		case 26:
+			return version.minorVersion < 1
+		default:
+			return false
+		}
+	}
+	
 	init(bundleIdentifier: String, appIdentifier: App.Bundle.Identifier, appStoreIdentifier: UInt64) {
 		self.itemIdentifier = appStoreIdentifier
 		super.init(bundleIdentifier: bundleIdentifier, appIdentifier: appIdentifier)

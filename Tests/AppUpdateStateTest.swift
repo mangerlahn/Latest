@@ -89,4 +89,28 @@ class AppUpdateStateTest: XCTestCase {
 		XCTAssertEqual(dataStore.set(appBundles: [bundle(version: "1.0", build: "100")]).count, 0)
 	}
 	
+	func testAppStoreUpdatesOutsideLatestAreListed() {
+		let includedAppsWithLimitedSupport = AppListSettings.shared.includeAppsWithLimitedSupport
+		AppListSettings.shared.includeAppsWithLimitedSupport = false
+		defer { AppListSettings.shared.includeAppsWithLimitedSupport = includedAppsWithLimitedSupport }
+		
+		func app(named name: String, source: App.Source) -> App {
+			let bundle = App.Bundle(version: Version(versionNumber: "1.0", buildNumber: nil), name: name, bundleIdentifier: "com.example.\(name)", fileURL: URL(fileURLWithPath: "/Applications/\(name).app"), source: source)
+			let update = App.Update(app: bundle, remoteVersion: Version(versionNumber: "1.1", buildNumber: nil), minimumOSVersion: nil, source: source, date: nil, releaseNotes: nil, updateAction: .external(label: name, block: { _ in }))
+			return App(bundle: bundle, update: .success(update), isIgnored: false)
+		}
+		
+		// App Store apps that are updated in the App Store have reliable update information
+		let appStoreApp = app(named: "Store", source: .appStore)
+		XCTAssertEqual(appStoreApp.supportState, .full)
+		
+		// Apps that update themselves have limited support
+		let electronApp = app(named: "Electron", source: .electron)
+		XCTAssertEqual(electronApp.supportState, .limited)
+		
+		let snapshot = AppListSnapshot(withApps: [appStoreApp, electronApp], filterQuery: nil)
+		XCTAssertNotNil(snapshot.index(of: appStoreApp))
+		XCTAssertNil(snapshot.index(of: electronApp))
+	}
+	
 }

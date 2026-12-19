@@ -240,7 +240,11 @@ class AppRowCellView: NSTableCellView {
 		case .ready:
 			actionTitle = NSLocalizedString("UpdateAction", comment: "Action to update a given app.")
 		case .external:
-			actionTitle = NSLocalizedString("OpenAction", comment: "Action to open a given app.")
+			if app?.source == .appStore {
+				actionTitle = NSLocalizedString("OpenAppStoreAction", comment: "Short action in the app list to update an app in the App Store, by opening its page there.")
+			} else {
+				actionTitle = NSLocalizedString("OpenAction", comment: "Action to open a given app.")
+			}
 			if let name = app?.externalUpdaterName {
 				actionButton.toolTip = String(format: NSLocalizedString("ExternalUpdateAction", comment: "Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name)"), name)
 			}
@@ -377,6 +381,23 @@ class AppRowView: NSTableRowView {
 	override var isEmphasized: Bool {
 		get { false }
 		set {}
+	}
+	
+	/// The horizontal inset of the cells within app rows, which section headers align to.
+	private(set) static var cellInset: CGFloat = 16
+	
+	override func layout() {
+		super.layout()
+		
+		guard let cell = subviews.first(where: { $0 is AppRowCellView }), cell.frame.width > 0, cell.frame.minX != Self.cellInset else { return }
+		Self.cellInset = cell.frame.minX
+		
+		// Realign the section headers
+		(superview as? NSTableView)?.enumerateAvailableRowViews { rowView, _ in
+			if rowView is UpdateGroupRowView {
+				rowView.needsLayout = true
+			}
+		}
 	}
 
 }

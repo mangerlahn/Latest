@@ -85,6 +85,9 @@
 /* Action to open the app. */
 "OpenAction" = "Open";
 
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
 /* Short description of error that no release notes were found. */
 "ReleaseNotesUnavailableError" = "No Release Notes";
 
@@ -200,7 +203,7 @@
 "FailedUpdatesSection" = "Needs Attention";
 
 /* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
-"ExternalUpdatesSection" = "Update by Opening the App";
+"ExternalUpdatesSection" = "Update Outside Latest";
 
 /* Table Section Header for apps that have just been updated */
 "RecentlyUpdatedSection" = "Just Updated";
@@ -289,8 +292,8 @@
 /* Title shown when updating an app failed. */
 "UpdateFailedTitle" = "Update Failed";
 
-/* Label of the progress indicator shown while checking for updates. */
-"CheckingForUpdatesStatus" = "Checking for Updates";
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "Checking for Updates…";
 
 /* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
 "CheckIntervalSetting" = "Check for updates";
