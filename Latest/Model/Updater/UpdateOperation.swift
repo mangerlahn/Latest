@@ -79,6 +79,10 @@ class UpdateOperation: StatefulOperation, @unchecked Sendable {
 	}
 		
 	override func finish() {
+		// Finish may be called multiple times, only report the first one
+		let wasFinished = self.isFinished
+		let succeeded = self.error == nil && !self.isCancelled
+		
 		if let error = self.error {
 			self.progressState = .error(error)
 		} else {
@@ -86,6 +90,19 @@ class UpdateOperation: StatefulOperation, @unchecked Sendable {
 		}
 		
 		super.finish()
+		
+		if !wasFinished && succeeded {
+			NotificationCenter.default.post(name: Self.didFinishUpdateNotification, object: self, userInfo: [Self.appIdentifierUserInfoKey: self.appIdentifier])
+		}
 	}
+	
+	
+	// MARK: - Notifications
+	
+	/// Posted after an update operation finished successfully. The user info contains the identifier of the updated app.
+	static let didFinishUpdateNotification = Notification.Name("UpdateOperationDidFinishUpdate")
+	
+	/// User info key for the identifier of the updated app (`App.Bundle.Identifier`).
+	static let appIdentifierUserInfoKey = "AppIdentifier"
 	
 }

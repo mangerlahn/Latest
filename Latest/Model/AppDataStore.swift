@@ -42,6 +42,10 @@ class AppDataStore: AppProviding {
 		self.updateScheduler = DispatchSource.makeUserDataAddSource(queue: .global())
 		self.setupScheduler()
 	}
+	
+	deinit {
+		updateScheduler.cancel()
+	}
 
 	
 	// MARK: - Delegate Scheduling
@@ -52,7 +56,10 @@ class AppDataStore: AppProviding {
 	/// Sets up the scheduler.
 	private func setupScheduler() {
 		// Delay notifying observers to only let that notification occur in a certain interval
-		updateScheduler.setEventHandler() { [unowned self] in
+		updateScheduler.setEventHandler() { [weak self] in
+			// The data store may be released before a scheduled notification is delivered
+			guard let self else { return }
+			
 			updateQueue.sync {
 				let apps = Array(self.apps)
 				self.notifyObservers(apps)
@@ -114,16 +121,27 @@ class AppDataStore: AppProviding {
 	}
 	
 	/// Sets the given update for the given bundle and returns the combined object.
-	func set(_ update: Result<App.Update, Error>?, for bundle: App.Bundle) -> App {
+	///
+	/// The update is applied to the bundle currently stored for the given app. The app may have changed on disk (for example because it has been
+	/// updated) while its update information was fetched. Returns `nil` if the app is no longer part of the data store.
+	func set(_ update: Result<App.Update, Error>?, for bundle: App.Bundle) -> App? {
 		self.updateQueue.sync {
-			guard let oldApp = self.apps.first(where: { $0.bundle == bundle }) else {
-				fatalError("App not in data store")
+			guard let oldApp = self.apps.first(where: { $0.identifier == bundle.identifier }) else {
+				// The app has been removed while it was checked for updates.
+				return nil
 			}
 			
-			let app = App(bundle: bundle, update: update, isIgnored: oldApp.isIgnored)
+			let app = oldApp.with(update: update)
 			self.update(app)
 			
 			return app
+		}
+	}
+	
+	/// Returns the app with the given identifier, if available.
+	func app(with identifier: App.Bundle.Identifier) -> App? {
+		self.updateQueue.sync {
+			return self.apps.first(where: { $0.identifier == identifier })
 		}
 	}
 	

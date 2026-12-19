@@ -98,12 +98,15 @@ extension App {
 		// MARK: - Sanitization
 		
 		/// Returns a sanitized update for the given app bundle.
+		///
+		/// The returned update is bound to the given bundle. Update information may have been fetched for an older copy of the app (for example
+		/// before the app has been updated), so availability must always be evaluated against the bundle that is currently installed.
 		func sanitized(for bundle: App.Bundle) -> Update {
 			let version = remoteVersion.sanitize(with: bundle.version)
-			guard version != remoteVersion else { return self }
+			guard version != remoteVersion || app !== bundle else { return self }
 			
-			// Modify just the remote version
-			return Update(app: app, remoteVersion: version, minimumOSVersion: minimumOSVersion, source: source, date: date, releaseNotes: releaseNotes, updateAction: updateAction)
+			// Modify the remote version and bind the update to the given bundle
+			return Update(app: bundle, remoteVersion: version, minimumOSVersion: minimumOSVersion, source: source, date: date, releaseNotes: releaseNotes, updateAction: updateAction)
 		}
 		
 		

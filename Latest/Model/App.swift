@@ -14,7 +14,12 @@ class App {
 	/// The bundle of the locally available app.
 	let bundle: App.Bundle
 	
-	/// The result of an attempted update fetch operation.
+	/// The result of an attempted update fetch operation, as it was fetched from the update source.
+	///
+	/// The result is kept unmodified so that it can be re-evaluated against a newer version of the bundle.
+	private let rawUpdateResult: Result<Update, Error>?
+	
+	/// The result of an attempted update fetch operation, adapted to the current bundle.
 	private let updateResult: Result<Update, Error>?
 	
 	/// Whether the app is ignored.
@@ -26,18 +31,27 @@ class App {
 	/// Initializes the app with the given parameters.
 	init(bundle: App.Bundle, update: Result<Update, Error>?, isIgnored: Bool) {
 		self.bundle = bundle
+		self.rawUpdateResult = update
 		self.updateResult = Self.sanitize(update: update, for: bundle)
 		self.isIgnored = isIgnored
 	}
 	
 	/// Returns a new app object with an updated bundle.
+	///
+	/// The existing update information is re-evaluated against the new bundle. If the bundle has been updated in the meantime (for example
+	/// to the version described by the update), the app will no longer report an available update.
 	func with(bundle: Bundle) -> App {
-		return App(bundle: bundle, update: self.updateResult, isIgnored: self.isIgnored)
+		return App(bundle: bundle, update: self.rawUpdateResult, isIgnored: self.isIgnored)
 	}
 	
 	/// Returns a new app object with an updated ignored state.
 	func with(ignoredState: Bool) -> App {
-		return App(bundle: self.bundle, update: self.updateResult, isIgnored: ignoredState)
+		return App(bundle: self.bundle, update: self.rawUpdateResult, isIgnored: ignoredState)
+	}
+	
+	/// Returns a new app object with the given update information.
+	func with(update: Result<Update, Error>?) -> App {
+		return App(bundle: self.bundle, update: update, isIgnored: self.isIgnored)
 	}
 	
 	
@@ -45,7 +59,8 @@ class App {
 	
 	/// Sanitizes the update result for the given app bundle.
 	///
-	/// Used to clean up version information based on information provided by the app bundle.
+	/// Used to clean up version information based on information provided by the app bundle. The resulting update is always bound to the
+	/// given bundle, so that availability of the update is evaluated against the version that is actually installed.
 	private static func sanitize(update: Result<Update, Error>?, for bundle: App.Bundle) -> Result<Update, Error>? {
 		guard let update = try? update?.get() else {
 			return update

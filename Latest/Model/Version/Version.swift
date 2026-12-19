@@ -64,6 +64,11 @@ struct Version : Hashable, Comparable {
 	
 	/// Performs the actual check. This version checker is adopted by the Sparkle Framework and slightly adapted.
 	private static func compare(_ lhs: Version, _ rhs: Version) -> CheckingResult {
+		// Identical version information is always equal, even if it can't be parsed (or is not available at all)
+		if lhs.versionNumber == rhs.versionNumber && lhs.buildNumber == rhs.buildNumber {
+			return .equal
+		}
+		
 		var v1 : String?
 		var v2 : String?
 		
