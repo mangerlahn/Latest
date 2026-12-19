@@ -1418,6 +1418,7 @@
                     <connections>
                         <outlet property="animatingBottomConstraint" destination="k4U-VR-rMz" id="zB1-BE-eSB"/>
                         <outlet property="animatingTrailingConstraint" destination="unh-aR-t5g" id="aXT-Rg-kTg"/>
+                        <outlet property="gridView" destination="crg-Gw-gZ5" id="LtG-rd-Vw1"/>
                     </connections>
                 </viewController>
                 <customObject id="P9G-Ah-AWe" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>

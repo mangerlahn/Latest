@@ -17,6 +17,9 @@ protocol AppProviding {
 	/// Returns the number of apps with updates available.
 	func countOfAvailableUpdates(where condition: (App) -> Bool) -> Int
 	
+	/// Returns apps with updates available that match the given condition. Ignored apps are not part of this list.
+	func availableUpdates(where condition: (App) -> Bool) -> [App]
+	
 	/// The handler for notifying observers about changes to the update state.
 	typealias ObserverHandler = (_ newValue: [App]) -> Void
 
@@ -28,6 +31,32 @@ protocol AppProviding {
 	
 	/// Sets the ignored state for the given app.
 	func setIgnoredState(_ ignored: Bool, for app: App)
+	
+}
+
+extension AppProviding {
+	
+	/// Apps with updates available, as they are presented to the user.
+	///
+	/// Apps that can't be updated from within Latest are only included if the user chose to include apps with limited support.
+	var displayedUpdates: [App] {
+		let includeExternalUpdates = AppListSettings.shared.includeAppsWithLimitedSupport
+		return availableUpdates(where: { includeExternalUpdates || $0.usesBuiltInUpdater })
+	}
+	
+	/// Apps that can be updated from within Latest right now.
+	var appsReadyToUpdate: [App] {
+		return updatableApps.filter { !$0.isUpdating }
+	}
+	
+	/// Starts updating all apps that can be updated from within Latest.
+	///
+	/// Apps using an external updater are not included, as this would launch a potentially large number of apps.
+	func updateAll() {
+		appsReadyToUpdate.forEach { app in
+			app.performUpdate()
+		}
+	}
 	
 }
 
@@ -97,8 +126,13 @@ class AppDataStore: AppProviding {
 		
 	/// The cached count of apps with updates available
 	func countOfAvailableUpdates(where condition: (App) -> Bool) -> Int {
+		return self.availableUpdates(where: condition).count
+	}
+	
+	/// Returns apps with updates available that match the given condition. Ignored apps are not part of this list.
+	func availableUpdates(where condition: (App) -> Bool) -> [App] {
 		updateQueue.sync {
-			return self.apps.filter({ $0.updateAvailable && !$0.isIgnored && condition($0) }).count
+			return self.apps.filter({ $0.updateAvailable && !$0.isIgnored && condition($0) })
 		}
 	}
 	

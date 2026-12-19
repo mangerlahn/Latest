@@ -144,3 +144,30 @@
 
 /* A label used for apps which are not supported by Latest. */
 "UnsupportedLabel" = "No support";
+
+/* Label of the setting for automatic update checks, followed by a menu of intervals like 'Every Day'. */
+"CheckForUpdatesSettingLabel" = "Check for updates:";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "Manually";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "Every Hour";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "Every Day";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "Every Week";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "When checking automatically, Latest keeps running in the background after its window is closed.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "Notify me about new updates";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "Open Latest at login";
+
+/* Action to update all apps that can be updated from within Latest. */
+"UpdateAllAction" = "Update All";

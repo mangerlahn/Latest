@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		3F450B83D88AB35EE2EB3B80 /* AppUpdateStateTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12312A786E3EF9DFB156D361 /* AppUpdateStateTest.swift */; };
+		E598CE699B365F8C918E789E /* UpdateNotifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E84AC5A8097A4CA54C8B5F3 /* UpdateNotifier.swift */; };
+		FA57915CC798B7BDAF928CAD /* ScheduledUpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0551FE582336590E4005CBAD /* ScheduledUpdateChecker.swift */; };
 		50037513245EA9FA00D3BB0D /* UpdateGroupCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50037512245EA9FA00D3BB0D /* UpdateGroupCellView.swift */; };
 		501EA9821EB1BA4400D05821 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 501EA9841EB1BA4400D05821 /* Localizable.strings */; };
 		501EA98A1EB1BD8B00D05821 /* Localizable.stringsdict in Resources */ = {isa = PBXBuildFile; fileRef = 501EA98C1EB1BD8B00D05821 /* Localizable.stringsdict */; };
@@ -95,6 +97,8 @@
 
 /* Begin PBXFileReference section */
 		12312A786E3EF9DFB156D361 /* AppUpdateStateTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdateStateTest.swift; sourceTree = "<group>"; };
+		4E84AC5A8097A4CA54C8B5F3 /* UpdateNotifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateNotifier.swift; sourceTree = "<group>"; };
+		0551FE582336590E4005CBAD /* ScheduledUpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduledUpdateChecker.swift; sourceTree = "<group>"; };
 		29A88F88296B7DC2000A5EDE /* fa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fa; path = fa.lproj/Main.strings; sourceTree = "<group>"; };
 		29A88F89296B7DC2000A5EDE /* fa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fa; path = fa.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		29A88F8A296B7DC2000A5EDE /* fa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = fa; path = fa.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
@@ -563,6 +567,8 @@
 		5095120D1FF3626A003D2D7F /* Model */ = {
 			isa = PBXGroup;
 			children = (
+				4E84AC5A8097A4CA54C8B5F3 /* UpdateNotifier.swift */,
+				0551FE582336590E4005CBAD /* ScheduledUpdateChecker.swift */,
 				5058E9C227863FC80028F564 /* App.swift */,
 				506DF77521248F6200D792FC /* AppDataStore.swift */,
 				5095121F1FF36301003D2D7F /* Bundle.swift */,
@@ -933,6 +939,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E598CE699B365F8C918E789E /* UpdateNotifier.swift in Sources */,
+				FA57915CC798B7BDAF928CAD /* ScheduledUpdateChecker.swift in Sources */,
 				509735502798D17E00FFE809 /* Observable.swift in Sources */,
 				509512141FF362A1003D2D7F /* Version.swift in Sources */,
 				50737559278B0A7400F371D8 /* AppListSettings.swift in Sources */,
