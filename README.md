@@ -2,7 +2,7 @@
 
 [![Translation status][image-1]][1]
 
-This is Latest, a small utility app for the Mac. Latest is a free and open-source app for macOS that checks if your apps are up to date. Get a quick overview of which apps changed and what changed and update them right away. Latest currently supports apps downloaded from the Mac App Store and those that use Sparkle for updates.
+This is Latest, a small utility app for the Mac. Latest is a free and open-source app for macOS that checks if your apps are up to date. Get a quick overview of which apps changed and what changed and update them right away. Latest supports apps downloaded from the Mac App Store, apps that use Sparkle for updates and apps installed with Homebrew, which Latest can update by running Homebrew. For many other apps, including Electron apps that use electron-builder, Latest shows version information so you can update them yourself.
 
 Latest is developed in my free time, so occasional updates may happen. Take a look at the [Issues][2] section to see what's coming. If you have an idea for a new feature, or encounter any bugs, feel free to open a new issue.
 I am thankful for contributions. Check out the section below for more information.
@@ -26,7 +26,7 @@ After that, run `brew install --cask latest` to install the current version of L
 
 ### Build from Source
 
-**To build Latest, Xcode 11 and Swift 5 is required.**
+**To build Latest, Xcode 26 or later is required. The app runs on macOS 12 Monterey and later.**
 
 You can build Latest directly on your machine. To do that, you have to download the source code by cloning the repository: `git clone --recurse-submodules git@github.com:mangerlahn/Latest.git`.
 

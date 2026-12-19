@@ -21,8 +21,7 @@ enum BundleCollector {
 		"com.apple.Safari.WebApp"
 	])
 	
-	@available(macOS 11.0, *)
-	private static let appExtension = UTType.applicationBundle.preferredFilenameExtension
+	private static let appExtension = UTType.applicationBundle.preferredFilenameExtension ?? "app"
 	
 	/// Returns a list of application bundles at the given URL.
 	static func collectBundles(at url: URL) -> [App.Bundle] {
@@ -35,8 +34,7 @@ enum BundleCollector {
 				continue
 			}
 			
-			let expectedExtension = if #available(macOS 11.0, *) { appExtension } else { "app" }
-			if bundleURL.pathExtension == expectedExtension, let bundle = bundle(forAppAt: bundleURL) {
+			if bundleURL.pathExtension == appExtension, let bundle = bundle(forAppAt: bundleURL) {
 				bundles.append(bundle)
 			}
 		}

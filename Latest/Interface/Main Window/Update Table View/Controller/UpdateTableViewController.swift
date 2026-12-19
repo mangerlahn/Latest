@@ -77,9 +77,8 @@ class UpdateTableViewController: NSViewController, NSMenuItemValidation, NSTable
 			self.updateTitleAndBatch()
 		}
 		
-		if #available(macOS 11, *) {
-			self.updatesLabel.isHidden = true
-		}
+		// The number of updates is displayed in the window subtitle
+		self.updatesLabel.isHidden = true
     }
     
     override func viewWillAppear() {
@@ -196,12 +195,7 @@ class UpdateTableViewController: NSViewController, NSMenuItemValidation, NSTable
 				tableView.rowActionsVisible = false
             })
             
-			// Teal on macOS 11 / below is the same as Cyan on macOS 12+
-			if #available(macOS 12.0, *) {
-				action.backgroundColor = .systemCyan
-			} else {
-				action.backgroundColor = .systemTeal
-			}
+			action.backgroundColor = .systemCyan
             
             return [action]
         } else if edge == .leading {
@@ -483,11 +477,7 @@ class UpdateTableViewController: NSViewController, NSMenuItemValidation, NSTable
         
 		self.scrubber?.reloadData()
 		
-		if #available(macOS 11, *) {
-			self.view.window?.subtitle = statusText
-		} else {
-			self.updatesLabel.stringValue = statusText
-		}
+		self.view.window?.subtitle = statusText
     }
 	
 	private func ensureSelection() {

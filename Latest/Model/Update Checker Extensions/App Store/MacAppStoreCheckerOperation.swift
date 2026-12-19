@@ -140,7 +140,12 @@ extension MacAppStoreUpdateCheckerOperation {
 		}
 
 		// Add parameters
-		let languageCode = Locale.current.regionCode ?? "US"
+		let languageCode: String
+		if #available(macOS 13, *) {
+			languageCode = Locale.current.region?.identifier ?? "US"
+		} else {
+			languageCode = Locale.current.regionCode ?? "US"
+		}
 		var components = URLComponents(url: endpoint, resolvingAgainstBaseURL: false)
 		components?.queryItems = [
 			URLQueryItem(name: "limit", value: "1"),

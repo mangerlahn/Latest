@@ -32,22 +32,9 @@ class MacAppStoreUpdateOperation: UpdateOperation, @unchecked Sendable {
 	override func execute() {
 		super.execute()
 
-		// Verify user is signed in
-		var storeAccount: ISStoreAccount?
-		if #unavailable(macOS 12) {
-			// Monterey obscured the user's account information, but still allows
-			// redownloads without passing it to SSPurchase.
-			// https://github.com/mas-cli/mas/issues/417
-			guard let account = ISStoreAccount.primaryAccount else {
-				self.finish(with: LatestError.notSignedInToAppStore)
-				return
-			}
-
-			storeAccount = account
-		}
-		
-		// Construct purchase to receive update
-		let purchase = SSPurchase(itemIdentifier: self.itemIdentifier, account: storeAccount)
+		// Construct purchase to receive update. Since Monterey, the user's account information is obscured, but redownloads
+		// are still allowed without passing it to SSPurchase. https://github.com/mas-cli/mas/issues/417
+		let purchase = SSPurchase(itemIdentifier: self.itemIdentifier, account: nil)
 		CKPurchaseController.shared().perform(purchase, withOptions: 0) { [weak self] purchase, _, error, response in
 			guard let self = self else { return }
 
@@ -124,25 +111,6 @@ extension MacAppStoreUpdateOperation: CKDownloadQueueObserver {
 
 	func downloadQueue(_ downloadQueue: CKDownloadQueue!, changedWithAddition download: SSDownload!) {}
 
-}
-
-private extension ISStoreAccount {
-	static var primaryAccount: ISStoreAccount? {
-		var account: ISStoreAccount?
-		
-		let group = DispatchGroup()
-		group.enter()
-		
-		let accountService: ISAccountService = ISServiceProxy.genericShared().accountService
-		accountService.primaryAccount { (storeAccount: ISStoreAccount) in
-			account = storeAccount
-			group.leave()
-		}
-		
-		_ = group.wait(timeout: .now() + 30)
-		
-		return account
-	}
 }
 
 private extension SSPurchase {

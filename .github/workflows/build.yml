@@ -1,0 +1,67 @@
+name: Build & Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build and test on macOS
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          echo "Using $XCODE"
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Latest.xcodeproj \
+            -scheme Latest \
+            -destination 'platform=macOS' \
+            CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
+            > build.log 2>&1 || true
+          grep -E "error:|BUILD (SUCCEEDED|FAILED)" build.log | sort -u | head -100 || true
+          grep -q "BUILD SUCCEEDED" build.log
+
+      - name: Test
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project Latest.xcodeproj \
+            -scheme Latest \
+            -destination 'platform=macOS' \
+            CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO \
+            > test.log 2>&1 || true
+          grep -E "error:|Test Case.*failed|Executed|TEST (SUCCEEDED|FAILED)" test.log | head -100 || true
+          grep -q "TEST SUCCEEDED" test.log
+
+      - name: Annotate compiler errors and warnings
+        if: always()
+        run: |
+          for log in build.log test.log; do
+            [ -f "$log" ] || continue
+            for kind in error warning; do
+              grep -E "^/.+:[0-9]+:[0-9]+: $kind: " "$log" | sort -u | head -40 | while IFS= read -r line; do
+                file=$(echo "$line" | cut -d: -f1 | sed "s|^$GITHUB_WORKSPACE/||")
+                row=$(echo "$line" | cut -d: -f2)
+                msg=$(echo "$line" | cut -d: -f5- | sed 's/^ *//')
+                echo "::$kind file=$file,line=$row::$msg"
+              done
+            done
+          done
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-logs
+          path: "*.log"

@@ -57,11 +57,7 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
 		self.window?.titlebarAppearsTransparent = true
 		self.window?.title = Bundle.main.localizedInfoDictionary?[kCFBundleNameKey as String] as! String
 
-		if #available(macOS 11.0, *) {
-			self.window?.toolbarStyle = .unified
-		} else {
-			self.window?.titleVisibility = .hidden
-		}
+		self.window?.toolbarStyle = .unified
         
 		// Set ourselves as the view menu delegate
 		NSApplication.shared.mainMenu?.item(at: MainMenuItem.view.rawValue)?.submenu?.delegate = self

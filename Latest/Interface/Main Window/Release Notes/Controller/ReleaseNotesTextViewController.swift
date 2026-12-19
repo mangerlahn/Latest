@@ -62,6 +62,15 @@ class ReleaseNotesTextViewController: NSViewController {
 		// Remove shadows
 		string.removeAttribute(.shadow, range: textRange)
 		
+		// HTML lists already contain their markers as text. Text views using TextKit 2 would draw them a second time.
+		string.enumerateAttribute(.paragraphStyle, in: textRange) { (styleObject, range, stopPointer) in
+			guard let style = styleObject as? NSParagraphStyle, !style.textLists.isEmpty,
+				  let listlessStyle = style.mutableCopy() as? NSMutableParagraphStyle else { return }
+			
+			listlessStyle.textLists = []
+			string.addAttribute(.paragraphStyle, value: listlessStyle, range: range)
+		}
+		
         // Reset font
         string.removeAttribute(.font, range: textRange)
         string.addAttribute(.font, value: defaultFont, range: textRange)
