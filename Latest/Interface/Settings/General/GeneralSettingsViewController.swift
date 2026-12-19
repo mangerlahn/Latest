@@ -21,6 +21,9 @@ class GeneralSettingsViewController: SettingsTabItemViewController {
 	/// The row of the notification setting, which only applies to automatic checks.
 	private var notifyRow: SettingsRowView?
 
+	/// Switch for showing Latest in the menu bar.
+	private let menuBarSwitch = NSSwitch()
+
 	/// Switch for opening the app at login.
 	private var launchAtLoginSwitch: NSSwitch?
 
@@ -104,9 +107,15 @@ class GeneralSettingsViewController: SettingsTabItemViewController {
 		let notifyRow = SettingsRowView(title: NSLocalizedString("NotifyAboutNewUpdatesSetting", comment: "Checkbox in settings to enable notifications about newly found updates."), control: notifySwitch)
 		self.notifyRow = notifyRow
 		
+		menuBarSwitch.target = self
+		menuBarSwitch.action = #selector(toggleMenuBarExtra(_:))
+		
 		var rows = [
 			SettingsRowView(title: NSLocalizedString("CheckIntervalSetting", comment: "Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'."), control: checkIntervalButton),
-			notifyRow
+			notifyRow,
+			SettingsRowView(title: NSLocalizedString("ShowInMenuBarSetting", comment: "Switch in settings to show Latest in the menu bar."),
+							description: NSLocalizedString("ShowInMenuBarDescription", comment: "Description of the setting to show Latest in the menu bar."),
+							control: menuBarSwitch)
 		]
 		
 		if #available(macOS 13.0, *) {
@@ -167,6 +176,7 @@ class GeneralSettingsViewController: SettingsTabItemViewController {
 		notifySwitch.isEnabled = settings.automaticallyChecksForUpdates
 		notifyRow?.isEnabled = settings.automaticallyChecksForUpdates
 		homebrewSwitch.state = settings.updatesAppsUsingHomebrew ? .on : .off
+		menuBarSwitch.state = settings.showsMenuBarExtra ? .on : .off
 		
 		limitedSupportSwitch.state = AppListSettings.shared.includeAppsWithLimitedSupport ? .on : .off
 		unsupportedAppsSwitch.state = AppListSettings.shared.includeUnsupportedApps ? .on : .off
@@ -184,6 +194,10 @@ class GeneralSettingsViewController: SettingsTabItemViewController {
 
 	@objc private func toggleNotifications(_ sender: NSSwitch) {
 		UpdateCheckSettings.shared.notifyAboutNewUpdates = sender.state == .on
+	}
+
+	@objc private func toggleMenuBarExtra(_ sender: NSSwitch) {
+		UpdateCheckSettings.shared.showsMenuBarExtra = sender.state == .on
 	}
 
 	@objc private func toggleHomebrewUpdates(_ sender: NSSwitch) {

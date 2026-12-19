@@ -58,6 +58,7 @@ final class InterfaceSnapshotTest: XCTestCase {
 		// Available updates
 		select(samples.ready, in: listController)
 		try render(window, named: "main")
+		try renderMenuBarExtra(named: "menubar")
 
 		// Updates in progress, failed and finished updates
 		let operations = [
@@ -74,6 +75,7 @@ final class InterfaceSnapshotTest: XCTestCase {
 
 		select(samples.failing, in: listController)
 		try render(window, named: "failed", appearances: [.aqua])
+		try renderMenu(named: "menubar-updating-light")
 
 		// Clean up
 		operations.forEach { operation in
@@ -95,6 +97,93 @@ final class InterfaceSnapshotTest: XCTestCase {
 
 		try render(window, named: "settings")
 		window.close()
+	}
+
+
+	// MARK: - Menu Bar
+
+	/// Renders the menu bar extra and its menu in light and dark appearance.
+	private func renderMenuBarExtra(named name: String) throws {
+		let showedMenuBarExtra = UpdateCheckSettings.shared.showsMenuBarExtra
+		UpdateCheckSettings.shared.showsMenuBarExtra = true
+		defer { UpdateCheckSettings.shared.showsMenuBarExtra = showedMenuBarExtra }
+		wait(until: { MenuBarController.shared.statusItem != nil }, timeout: 5)
+
+		for appearance in [NSAppearance.Name.aqua, .darkAqua] {
+			NSApp.appearance = NSAppearance(named: appearance)
+			wait(for: 0.8)
+			let suffix = appearance == .darkAqua ? "dark" : "light"
+
+			let window = MenuBarController.shared.statusItem?.button?.window
+			if let window, let image = windowServerImage(of: window) {
+				try write(NSBitmapImageRep(cgImage: image), to: "\(name)-item-\(suffix).jpg")
+			} else {
+				print("Snapshot \(name)-item-\(suffix): the status item could not be captured, window number \(window?.windowNumber ?? 0).")
+			}
+
+			try renderMenu(named: "\(name)-\(suffix)")
+		}
+
+		NSApp.appearance = nil
+	}
+
+	/// Renders the menu of the menu bar extra by opening it and capturing its window.
+	private func renderMenu(named name: String) throws {
+		let menu = MenuBarController.shared.menu
+		var image: CGImage?
+
+		// An open menu runs its own event loop. Capture the menu from within that loop, then close it.
+		let captureTimer = Timer(timeInterval: 1, repeats: false) { _ in
+			image = self.menuWindowImage()
+			menu.cancelTracking()
+		}
+		let fallbackTimer = Timer(timeInterval: 4, repeats: false) { _ in
+			menu.cancelTrackingWithoutAnimation()
+		}
+		RunLoop.main.add(captureTimer, forMode: .common)
+		RunLoop.main.add(fallbackTimer, forMode: .common)
+
+		let screenFrame = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
+		menu.popUp(positioning: nil, at: NSPoint(x: screenFrame.midX, y: screenFrame.maxY - 10), in: nil)
+		fallbackTimer.invalidate()
+
+		let itemDescriptions = menu.items.map { item in
+			item.isSeparatorItem ? "—" : item.title + (item.isHidden ? " (hidden)" : "") + (item.isEnabled ? "" : " (disabled)")
+		}
+		try itemDescriptions.joined(separator: "\n").write(to: outputDirectory.appendingPathComponent("\(name)-items.txt"), atomically: true, encoding: .utf8)
+
+		if let image {
+			try write(NSBitmapImageRep(cgImage: image), to: "\(name).jpg")
+		} else {
+			print("Snapshot \(name): the menu could not be captured.")
+		}
+	}
+
+	/// Returns an image of the menu window that is currently open in this app.
+	private func menuWindowImage() -> CGImage? {
+		typealias CopyWindowInfo = @convention(c) (UInt32, UInt32) -> Unmanaged<CFArray>?
+		typealias CreateImage = @convention(c) (CGRect, UInt32, UInt32, UInt32) -> Unmanaged<CGImage>?
+
+		guard let handle = dlopen("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics", RTLD_NOW),
+			  let copySymbol = dlsym(handle, "CGWindowListCopyWindowInfo"),
+			  let createSymbol = dlsym(handle, "CGWindowListCreateImage") else {
+			return nil
+		}
+
+		// Option: kCGWindowListOptionOnScreenOnly
+		let copyWindowInfo = unsafeBitCast(copySymbol, to: CopyWindowInfo.self)
+		guard let windows = copyWindowInfo(1 << 0, 0)?.takeRetainedValue() as? [[String: Any]] else { return nil }
+
+		let processIdentifier = Int(ProcessInfo.processInfo.processIdentifier)
+		let menuLevel = Int(CGWindowLevelForKey(.popUpMenuWindow))
+		let menuWindow = windows.first { info in
+			(info["kCGWindowOwnerPID"] as? NSNumber)?.intValue == processIdentifier && (info["kCGWindowLayer"] as? NSNumber)?.intValue == menuLevel
+		}
+		guard let windowNumber = (menuWindow?["kCGWindowNumber"] as? NSNumber)?.uint32Value else { return nil }
+
+		// Options: kCGWindowListOptionIncludingWindow, kCGWindowImageBoundsIgnoreFraming | kCGWindowImageBestResolution
+		let createImage = unsafeBitCast(createSymbol, to: CreateImage.self)
+		return createImage(.null, 1 << 3, windowNumber, 1 << 0 | 1 << 3)?.takeRetainedValue()
 	}
 
 
@@ -189,7 +278,9 @@ final class InterfaceSnapshotTest: XCTestCase {
 	private func windowServerImage(of window: NSWindow) -> CGImage? {
 		typealias CreateImage = @convention(c) (CGRect, UInt32, UInt32, UInt32) -> Unmanaged<CGImage>?
 		
-		guard let handle = dlopen("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics", RTLD_NOW),
+		// Windows that are not on screen have no window number. Some system windows, like the one of a status item, use numbers outside the range of window IDs.
+		guard let windowID = UInt32(exactly: window.windowNumber), windowID > 0,
+			  let handle = dlopen("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics", RTLD_NOW),
 			  let symbol = dlsym(handle, "CGWindowListCreateImage") else {
 			return nil
 		}
@@ -197,7 +288,7 @@ final class InterfaceSnapshotTest: XCTestCase {
 		let createImage = unsafeBitCast(symbol, to: CreateImage.self)
 		
 		// Options: kCGWindowListOptionIncludingWindow, kCGWindowImageBoundsIgnoreFraming | kCGWindowImageBestResolution
-		guard let image = createImage(.null, 1 << 3, UInt32(window.windowNumber), 1 << 0 | 1 << 3)?.takeRetainedValue(),
+		guard let image = createImage(.null, 1 << 3, windowID, 1 << 0 | 1 << 3)?.takeRetainedValue(),
 			  image.width > 1, image.height > 1 else {
 			return nil
 		}

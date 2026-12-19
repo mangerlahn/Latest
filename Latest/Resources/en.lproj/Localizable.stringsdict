@@ -68,5 +68,21 @@
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@value@</string>
 	</dict>
+	<key>MoreAppsAction</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d More App</string>
+			<key>other</key>
+			<string>%d More Apps</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
 </dict>
 </plist>

@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6CDDB0CFA0F71987689902DF /* MenuBarControllerTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C482239F8559FDABFB0C083 /* MenuBarControllerTest.swift */; };
+		E679D70587C20B16E74E2328 /* UpdateStatusDescription.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3022ABF6FCF22EEDA7C856B4 /* UpdateStatusDescription.swift */; };
+		C8F6FE0351F37AA28A25ECEC /* MenuBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB8CF39A3D7E67CBA1259EEA /* MenuBarController.swift */; };
 		993A60EE328D2B26702C4035 /* InterfaceSnapshotTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31F1DE6345423B41B655D7D5 /* InterfaceSnapshotTest.swift */; };
 		D033D57345589ED9C6779B83 /* SettingsFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9765B3BBA73B88740B589339 /* SettingsFormView.swift */; };
 		834B260C856990939B6D0258 /* AppInfoHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 452E7A9E4E705A23C2335F59 /* AppInfoHeaderView.swift */; };
@@ -103,6 +106,9 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		4C482239F8559FDABFB0C083 /* MenuBarControllerTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarControllerTest.swift; sourceTree = "<group>"; };
+		3022ABF6FCF22EEDA7C856B4 /* UpdateStatusDescription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateStatusDescription.swift; sourceTree = "<group>"; };
+		FB8CF39A3D7E67CBA1259EEA /* MenuBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarController.swift; sourceTree = "<group>"; };
 		31F1DE6345423B41B655D7D5 /* InterfaceSnapshotTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterfaceSnapshotTest.swift; sourceTree = "<group>"; };
 		9765B3BBA73B88740B589339 /* SettingsFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsFormView.swift; sourceTree = "<group>"; };
 		452E7A9E4E705A23C2335F59 /* AppInfoHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfoHeaderView.swift; sourceTree = "<group>"; };
@@ -376,6 +382,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		20B4759088814D76B4954C3D /* Menu Bar */ = {
+			isa = PBXGroup;
+			children = (
+				FB8CF39A3D7E67CBA1259EEA /* MenuBarController.swift */,
+			);
+			path = "Menu Bar";
+			sourceTree = "<group>";
+		};
 		2EAADE73CED78F8A45E8F0C9 /* Electron */ = {
 			isa = PBXGroup;
 			children = (
@@ -626,6 +640,7 @@
 		5095122A1FF36326003D2D7F /* Interface */ = {
 			isa = PBXGroup;
 			children = (
+				20B4759088814D76B4954C3D /* Menu Bar */,
 				50290E7A1E53EB6A00133E3D /* Main.storyboard */,
 				5093EF9A2B9139E80041E6C1 /* Main Window */,
 				504FB4AA2B76CA3B009C73E9 /* Settings */,
@@ -644,6 +659,7 @@
 		50A8D2C927D2B071004DBA05 /* View Model */ = {
 			isa = PBXGroup;
 			children = (
+				3022ABF6FCF22EEDA7C856B4 /* UpdateStatusDescription.swift */,
 				50737558278B0A7400F371D8 /* AppListSettings.swift */,
 				507375562789AB0300F371D8 /* AppListSnapshot.swift */,
 				5058BA3921202BA7003F332B /* IconCache.swift */,
@@ -674,6 +690,7 @@
 		50C81D6A1FBADC5900324C2E /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				4C482239F8559FDABFB0C083 /* MenuBarControllerTest.swift */,
 				31F1DE6345423B41B655D7D5 /* InterfaceSnapshotTest.swift */,
 				20FAD00EC605B90CA03FEC99 /* UpdateRepositoryEntryTest.swift */,
 				65BFD2938D1C0704529A24DF /* ElectronUpdateFeedTest.swift */,
@@ -968,6 +985,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E679D70587C20B16E74E2328 /* UpdateStatusDescription.swift in Sources */,
+				C8F6FE0351F37AA28A25ECEC /* MenuBarController.swift in Sources */,
 				D033D57345589ED9C6779B83 /* SettingsFormView.swift in Sources */,
 				834B260C856990939B6D0258 /* AppInfoHeaderView.swift in Sources */,
 				3BE0134E5D6F8409AA4E7942 /* SectionHeaderCellView.swift in Sources */,
@@ -1039,6 +1058,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6CDDB0CFA0F71987689902DF /* MenuBarControllerTest.swift in Sources */,
 				993A60EE328D2B26702C4035 /* InterfaceSnapshotTest.swift in Sources */,
 				00CE39A24C2F4C7B3A3ADCEC /* UpdateRepositoryEntryTest.swift in Sources */,
 				CC3A352B88E0D87C5D9686D9 /* ElectronUpdateFeedTest.swift in Sources */,

@@ -328,6 +328,20 @@ class UpdateTableViewController: NSViewController, NSMenuItemValidation, NSTable
 		self.view.window?.makeFirstResponder(self)
     }
 
+	/// An app to be selected once the list contains it.
+	private var pendingSelection: App?
+	
+	/// Selects the given app and shows its release notes.
+	///
+	/// If the list has not loaded its apps yet, the app is selected as soon as it is listed.
+	func select(_ app: App) {
+		if let index = self.snapshot.index(of: app) {
+			self.selectApp(at: index)
+		} else if self.snapshot.entries.isEmpty {
+			self.pendingSelection = app
+		}
+	}
+
     /**
     Selects the app at the given index.
      - parameter index: The index of the given app. If nil, the currently selected app is deselected.
@@ -510,37 +524,7 @@ class UpdateTableViewController: NSViewController, NSMenuItemValidation, NSTable
 	
 	/// Returns the window subtitle, describing available updates and when updates were checked last.
 	private func subtitle(forNumberOfUpdates count: Int) -> String {
-		let numberOfUpdatingApps = UpdateQueue.shared.numberOfUpdatingApps
-		if numberOfUpdatingApps > 0 {
-			let format = NSLocalizedString("NumberOfAppsUpdating", comment: "Window subtitle while apps are being updated. The placeholder is filled with the number of apps.")
-			return String.localizedStringWithFormat(format, numberOfUpdatingApps)
-		}
-		
-		if UpdateCheckCoordinator.shared.isCheckingForUpdates {
-			return NSLocalizedString("CheckingForUpdatesStatus", comment: "Window subtitle while updates are being checked.")
-		}
-		
-		let format = NSLocalizedString("NumberOfUpdatesAvailable", comment: "number of updates available")
-		var components = [String.localizedStringWithFormat(format, count)]
-		
-		if let lastCheckDate = UpdateCheckCoordinator.shared.lastCheckDate, !UpdateCheckCoordinator.shared.isCheckingForUpdates {
-			let lastCheckFormat = NSLocalizedString("LastCheckDescription", comment: "Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'.")
-			components.append(String(format: lastCheckFormat, self.relativeDateDescription(for: lastCheckDate)))
-		}
-		
-		return components.joined(separator: " · ")
-	}
-	
-	/// Returns a description of the given date relative to now, like "3 minutes ago".
-	private func relativeDateDescription(for date: Date) -> String {
-		// Avoid describing very recent dates as "in 0 seconds"
-		if abs(date.timeIntervalSinceNow) < 60 {
-			return NSLocalizedString("JustNowDescription", comment: "Relative description of a date less than a minute ago or from now.")
-		}
-		
-		let formatter = RelativeDateTimeFormatter()
-		formatter.unitsStyle = .full
-		return formatter.localizedString(for: date, relativeTo: Date())
+		return UpdateStatusDescription.summary(forNumberOfUpdates: count)
 	}
 	
 	
@@ -669,13 +653,23 @@ class UpdateTableViewController: NSViewController, NSMenuItemValidation, NSTable
 		
 		if interval != .never, let nextCheckDate = ScheduledUpdateChecker.shared.nextCheckDate, nextCheckDate > Date() {
 			let format = NSLocalizedString("NextCheckDescription", comment: "Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'.")
-			components.append(String(format: format, self.relativeDateDescription(for: nextCheckDate)))
+			components.append(String(format: format, UpdateStatusDescription.relativeDescription(for: nextCheckDate)))
 		}
 		
 		self.footerLabel.stringValue = components.joined(separator: " · ")
 	}
 	
 	private func ensureSelection() {
+		// Select an app requested before it was listed, for example right after the window opened
+		if let app = self.pendingSelection, !self.snapshot.entries.isEmpty {
+			self.pendingSelection = nil
+			
+			if let index = self.snapshot.index(of: app) {
+				self.selectApp(at: index)
+				return
+			}
+		}
+		
 		self.selectApp(at: self.selectedAppIndex)
 	}
 	

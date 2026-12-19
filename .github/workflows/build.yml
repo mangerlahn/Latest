@@ -43,7 +43,7 @@ jobs:
             -destination 'platform=macOS' \
             CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO \
             > test.log 2>&1 || true
-          grep -E "error:|Test Case.*failed|Executed|TEST (SUCCEEDED|FAILED)" test.log | head -100 || true
+          grep -E "error:|Test Case.*failed|Executed|TEST (SUCCEEDED|FAILED)|^Snapshot |Restarting after" test.log | head -100 || true
           grep -q "TEST SUCCEEDED" test.log
 
       - name: Annotate compiler errors and warnings

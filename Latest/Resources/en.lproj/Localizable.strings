@@ -306,3 +306,21 @@
 
 /* Title of the settings section about which apps are shown in the app list. */
 "AppListSettingsSection" = "App List";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "Show in menu bar";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "Latest keeps running in the menu bar after its window is closed, without a Dock icon.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "Open Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "Check for Updates";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "Settings…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "Quit Latest";

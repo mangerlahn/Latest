@@ -50,6 +50,7 @@ struct UpdateCheckSettings: Observable {
 		case checkInterval = "AutomaticUpdateCheckIntervalKey"
 		case notifyAboutNewUpdates = "NotifyAboutNewUpdatesKey"
 		case updateAppsUsingHomebrew = "UpdateAppsUsingHomebrewKey"
+		case showsMenuBarExtra = "ShowsMenuBarExtraKey"
 	}
 
 	var observers = [UUID : ObservationHandler]()
@@ -59,7 +60,8 @@ struct UpdateCheckSettings: Observable {
 		UserDefaults.standard.register(defaults: [
 			Key.checkInterval.rawValue: CheckInterval.never.rawValue,
 			Key.notifyAboutNewUpdates.rawValue: true,
-			Key.updateAppsUsingHomebrew.rawValue: true
+			Key.updateAppsUsingHomebrew.rawValue: true,
+			Key.showsMenuBarExtra.rawValue: false
 		])
 	}
 
@@ -102,6 +104,17 @@ struct UpdateCheckSettings: Observable {
 		}
 		set {
 			set(newValue, for: .updateAppsUsingHomebrew)
+		}
+	}
+
+	
+	/// Whether Latest shows its menu bar extra, and keeps running without a Dock icon once its windows are closed.
+	var showsMenuBarExtra: Bool {
+		get {
+			UserDefaults.standard.bool(forKey: Key.showsMenuBarExtra.rawValue)
+		}
+		set {
+			set(newValue, for: .showsMenuBarExtra)
 		}
 	}
 
