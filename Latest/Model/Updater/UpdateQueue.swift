@@ -92,6 +92,9 @@ class UpdateQueue: OperationQueue, @unchecked Sendable {
 		self.observers[identifier]?.removeValue(forKey: observer)
 	}
 		
+	/// Posted on the main thread whenever the update state of any app changes.
+	static let didChangeNotification = Notification.Name("UpdateQueueDidChange")
+	
 	/// Notifies observers about state changes.
 	private func notifyObservers(for identifier: App.Bundle.Identifier) {
 		let state = self.state(for: identifier)
@@ -100,6 +103,8 @@ class UpdateQueue: OperationQueue, @unchecked Sendable {
 			self.observers[identifier]?.forEach { (key: NSObject, handler: UpdateQueue.ObserverHandler) in
 				handler(state)
 			}
+			
+			NotificationCenter.default.post(name: Self.didChangeNotification, object: self)
 		}
 	}
 	

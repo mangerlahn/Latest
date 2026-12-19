@@ -63,6 +63,14 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
 		NSApplication.shared.mainMenu?.item(at: MainMenuItem.view.rawValue)?.submenu?.delegate = self
 		
 		UpdateCheckCoordinator.shared.progressDelegate = self
+		
+		// Keep the Update All button in sync with available updates and ongoing updates
+		UpdateCheckCoordinator.shared.appProvider.addObserver(self) { [weak self] _ in
+			self?.updateUpdateAllButton()
+		}
+		self.updateQueueObservation = NotificationCenter.default.addObserver(forName: UpdateQueue.didChangeNotification, object: nil, queue: .main) { [weak self] _ in
+			self?.updateUpdateAllButton()
+		}
         
         self.window?.makeFirstResponder(self.listViewController)
         self.window?.delegate = self
@@ -86,14 +94,10 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
         self.listViewController.checkForUpdates()
     }
     
-    /// Open all apps that have an update available. If apps from the Mac App Store are there as well, open the Mac App Store
+    /// Updates all apps that can be updated from within Latest.
     @IBAction func updateAll(_ sender: Any?) {
-		// Iterate all updatable apps and perform update
-		UpdateCheckCoordinator.shared.appProvider.updatableApps.forEach({ app in
-			if !app.isUpdating {
-				app.performUpdate()
-			}
-		})
+		UpdateCheckCoordinator.shared.appProvider.updateAll()
+		self.updateUpdateAllButton()
     }
     	
 	@IBAction func performFindPanelAction(_ sender: Any?) {
@@ -190,7 +194,7 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
 		self.reloadButton.isEnabled = true
 		self.reloadTouchBarButton.isEnabled = true
 		self.progressIndicator.isHidden = true
-        self.updateAllButton.isEnabled = hasUpdatesAvailable
+		self.updateUpdateAllButton()
 	}
     
 	
@@ -211,9 +215,21 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
 	
 	// MARK: - Accessors
 	
-	/// Whether there are any updatable apps.
+	/// Whether there are any apps that can be updated from within Latest right now.
 	private var hasUpdatesAvailable: Bool {
-		!UpdateCheckCoordinator.shared.appProvider.updatableApps.isEmpty
+		!UpdateCheckCoordinator.shared.appProvider.appsReadyToUpdate.isEmpty
+	}
+	
+	/// Observation of update progress changes.
+	private var updateQueueObservation: NSObjectProtocol?
+	
+	/// Updates the enabled state and tool tip of the Update All button.
+	private func updateUpdateAllButton() {
+		let count = UpdateCheckCoordinator.shared.appProvider.appsReadyToUpdate.count
+		self.updateAllButton.isEnabled = count > 0
+		
+		let format = NSLocalizedString("UpdateAllToolTip", comment: "Tool tip of the Update All button. The placeholder is filled with the number of apps that will be updated.")
+		self.updateAllButton.toolTip = count > 0 ? String.localizedStringWithFormat(format, count) : NSLocalizedString("UpdateAllAction", comment: "Action to update all apps that can be updated from within Latest.")
 	}
 
     
