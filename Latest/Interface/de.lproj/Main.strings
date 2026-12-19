@@ -25,12 +25,6 @@
 /* Class = "NSMenuItem"; title = "About Latest"; ObjectID = "5kV-Vb-QxS"; */
 "5kV-Vb-QxS.title" = "Über Latest";
 
-/* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "6va-ld-AXD"; */
-"6va-ld-AXD.title" = "<dnl>";
-
-/* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "6YS-DP-XWA"; */
-"6YS-DP-XWA.title" = "<dnl>";
-
 /* Class = "NSMenuItem"; title = "Visit Latest-Website"; ObjectID = "7c2-6r-Saw"; */
 "7c2-6r-Saw.title" = "Latest-Website besuchen";
 
@@ -94,9 +88,6 @@
 /* Class = "NSMenuItem"; title = "Latest Help"; ObjectID = "FKE-Sm-Kum"; */
 "FKE-Sm-Kum.title" = "Latest-Hilfe";
 
-/* Class = "NSButton"; ibShadowedToolTip = "Reload"; ObjectID = "FM4-aR-lhK"; */
-"FM4-aR-lhK.ibShadowedToolTip" = "Neu laden";
-
 /* Class = "NSMenuItem"; title = "Text Replacement"; ObjectID = "G1D-lo-gfr"; */
 "G1D-lo-gfr.title" = "Text ersetzen";
 
@@ -106,14 +97,8 @@
 /* Class = "NSMenuItem"; title = "Find Next"; ObjectID = "gU8-2v-afa"; */
 "gU8-2v-afa.title" = "Weitersuchen (vorwärts)";
 
-/* Class = "NSButtonCell"; title = "<dnl>"; ObjectID = "Gw7-NE-1lh"; */
-"Gw7-NE-1lh.title" = "<dnl>";
-
 /* Class = "NSMenuItem"; title = "Capitalize"; ObjectID = "GZQ-fq-mFU"; */
 "GZQ-fq-mFU.title" = "Großschreiben";
-
-/* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "h6g-FG-nGh"; */
-"h6g-FG-nGh.title" = "<dnl>";
 
 /* Class = "NSMenuItem"; title = "View"; ObjectID = "H8h-7b-M4v"; */
 "H8h-7b-M4v.title" = "Darstellung";
@@ -181,9 +166,6 @@
 /* Class = "NSMenuItem"; title = "Services"; ObjectID = "NMo-om-nkz"; */
 "NMo-om-nkz.title" = "Dienste";
 
-/* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "NNm-bC-QYz"; */
-"NNm-bC-QYz.title" = "<dnl>";
-
 /* Class = "NSMenuItem"; title = "Start Speaking"; ObjectID = "Nnu-IS-gsC"; */
 "Nnu-IS-gsC.title" = "Sprachausgabe starten";
 
@@ -208,15 +190,6 @@
 /* Class = "NSMenuItem"; title = "Ignore"; ObjectID = "PS4-wi-kF9"; */
 "PS4-wi-kF9.title" = "Ignorieren";
 
-/* Class = "NSButtonCell"; title = "<dnl>"; ObjectID = "QRR-k0-TZ4"; */
-"QRR-k0-TZ4.title" = "<dnl>";
-
-/* Class = "NSToolbarItem"; label = "Update All"; ObjectID = "qS5-vO-h2j"; */
-"qS5-vO-h2j.label" = "Alle aktualisieren";
-
-/* Class = "NSToolbarItem"; paletteLabel = "Update All"; ObjectID = "qS5-vO-h2j"; */
-"qS5-vO-h2j.paletteLabel" = "Alle aktualisieren";
-
 /* Class = "NSMenuItem"; title = "Zoom"; ObjectID = "R4o-n2-Eq4"; */
 "R4o-n2-Eq4.title" = "Zoomen";
 
@@ -238,9 +211,6 @@
 /* Class = "NSTextFieldCell"; title = "Multiline Label"; ObjectID = "spt-ns-lYo"; */
 "spt-ns-lYo.title" = "Multiline Label";
 
-/* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "SVA-bh-cUe"; */
-"SVA-bh-cUe.title" = "<dnl>";
-
 /* Class = "NSMenu"; title = "Window"; ObjectID = "Td7-aD-5lo"; */
 "Td7-aD-5lo.title" = "Fenster";
 
@@ -259,9 +229,6 @@
 /* Class = "NSMenuItem"; title = "Stop Speaking"; ObjectID = "uGs-GF-i9Z"; */
 "uGs-GF-i9Z.title" = "Sprachausgabe stoppen";
 
-/* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "UPY-HP-f2p"; */
-"UPY-HP-f2p.title" = "<dnl>";
-
 /* Class = "NSMenu"; title = "Latest"; ObjectID = "uQy-DD-JDr"; */
 "uQy-DD-JDr.title" = "Latest";
 
@@ -271,17 +238,11 @@
 /* Class = "NSMenuItem"; title = "Smart Dashes"; ObjectID = "uw5-pW-jNu"; */
 "uw5-pW-jNu.title" = "Intelligente Bindestriche";
 
-/* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "uWn-a0-oM2"; */
-"uWn-a0-oM2.title" = "<dnl>";
-
 /* Class = "NSMenuItem"; title = "Hide Others"; ObjectID = "Vdr-fp-XzO"; */
 "Vdr-fp-XzO.title" = "Andere ausblenden";
 
 /* Class = "NSMenuItem"; title = "Open"; ObjectID = "w14-Ia-4l9"; */
 "w14-Ia-4l9.title" = "Öffnen";
-
-/* Class = "NSButton"; ibShadowedToolTip = "Update All"; ObjectID = "wmL-ks-XSr"; */
-"wmL-ks-XSr.ibShadowedToolTip" = "Alle aktualisieren";
 
 /* Class = "NSMenuItem"; title = "Help"; ObjectID = "wpr-3q-Mcd"; */
 "wpr-3q-Mcd.title" = "Hilfe";
@@ -313,12 +274,6 @@
 /* Class = "NSMenuItem"; title = "Transformations"; ObjectID = "YRo-LJ-qSP"; */
 "YRo-LJ-qSP.title" = "Transformationen";
 
-/* Class = "NSToolbarItem"; label = "Reload"; ObjectID = "ZWx-q6-TJz"; */
-"ZWx-q6-TJz.label" = "Neu laden";
-
-/* Class = "NSToolbarItem"; paletteLabel = "Reload"; ObjectID = "ZWx-q6-TJz"; */
-"ZWx-q6-TJz.paletteLabel" = "Neu laden";
-
 /* Class = "NSMenuItem"; title = "Sort By"; ObjectID = "ZKg-u2-aqr"; */
 "ZKg-u2-aqr.title" = "Sortieren nach";
 
@@ -328,16 +283,9 @@
 "DfQ-ss-Qv2.title" = "Einstellungen";
 "9ux-Hr-SHb.title" = "<dnl>";
 "3jr-8s-u5A.title" = "<dnl>";
-"V9u-cb-GDY.title" = "<dnl>";
-"Aeb-LJ-TzL.title" = "Einbeziehen:";
-"HfB-8a-u7P.title" = "Apps ohne Unterstützung";
-"Mdn-MF-57Q.title" = "Zeige Apps für die keine Versionsinformationen verfügbar sind.";
 "NC1-U2-waJ.title" = "<dnl>";
-"Ntm-I4-heJ.title" = "Apps mit eingeschränkter Unterstützung";
-"NvM-TY-Zhn.title" = "<dnl>";
 "pNJ-Hl-Qxz.title" = "Fehler melden…";
 "Pdj-YX-mnM.title" = "<dnl>";
 "MRG-cS-c2g.title" = "Orte";
 "Uax-et-NIt.title" = "Öffnen";
 "JNL-bS-gzr.title" = "Allgemein";
-"rG3-x9-kec.title" = "Versionsinformationen für diese Apps sind möglicherweise fehlerhaft, Updates können nicht innerhalb von Latest durchgeführt werden.\n";

@@ -52,5 +52,21 @@
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@value@</string>
 	</dict>
+	<key>NumberOfAppsUpdating</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Updating %d App</string>
+			<key>other</key>
+			<string>Updating %d Apps</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
 </dict>
 </plist>

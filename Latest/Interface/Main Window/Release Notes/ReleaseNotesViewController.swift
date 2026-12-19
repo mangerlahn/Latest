@@ -94,54 +94,79 @@ fileprivate enum ReleaseNotesContent {
  */
 class ReleaseNotesViewController: NSViewController {
     
-    @IBOutlet weak var appInfoBackgroundView: NSVisualEffectView!
-    @IBOutlet weak var appInfoContentView: NSStackView!
-    
-    @IBOutlet weak var updateButton: UpdateButton!
-	@IBOutlet weak var externalUpdateLabel: NSTextField!
-    
-    @IBOutlet weak var appNameTextField: NSTextField!
-    @IBOutlet weak var appDateTextField: NSTextField!
-    @IBOutlet weak var appVersionTextField: NSTextField!
-    @IBOutlet weak var appIconImageView: NSImageView!
+	/// The background of the header showing information about the app.
+	private let appInfoBackgroundView = NSVisualEffectView()
 	
-	/// Button indicating the support state of a given app.
-	@IBOutlet private weak var supportStateButton: NSButton!
+	/// The header showing information about the app.
+	private let appInfoView = AppInfoHeaderView()
 	
 	private let releaseNotesProvider = ReleaseNotesProvider()
     
 	/// The app currently presented
-	private(set) var app: App? {
-		didSet {
-			// Forward app
-			self.updateButton.app = self.app
-		}
-	}
+	private(set) var app: App?
     
     /// The current content presented on screen
     private var content: ReleaseNotesContent?
+	
+	/// The top inset currently applied to the release notes.
+	private var appliedInset: CGFloat?
 
     // MARK: - View Lifecycle
+	
+	override func viewDidLoad() {
+		super.viewDidLoad()
+		
+		appInfoBackgroundView.material = .headerView
+		appInfoBackgroundView.blendingMode = .withinWindow
+		appInfoBackgroundView.state = .followsWindowActiveState
+		appInfoBackgroundView.translatesAutoresizingMaskIntoConstraints = false
+		view.addSubview(appInfoBackgroundView)
+		
+		appInfoView.supportInfoHandler = { [weak self] anchor in
+			self?.showSupportInfo(relativeTo: anchor)
+		}
+		appInfoBackgroundView.addSubview(appInfoView)
+		
+		let separator = NSBox()
+		separator.boxType = .separator
+		separator.translatesAutoresizingMaskIntoConstraints = false
+		appInfoBackgroundView.addSubview(separator)
+		
+		NSLayoutConstraint.activate([
+			appInfoBackgroundView.topAnchor.constraint(equalTo: view.topAnchor),
+			appInfoBackgroundView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+			appInfoBackgroundView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+			
+			// Keep the header below the toolbar
+			appInfoView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 16),
+			appInfoView.leadingAnchor.constraint(equalTo: appInfoBackgroundView.leadingAnchor, constant: 24),
+			appInfoView.trailingAnchor.constraint(equalTo: appInfoBackgroundView.trailingAnchor, constant: -24),
+			appInfoView.bottomAnchor.constraint(equalTo: appInfoBackgroundView.bottomAnchor, constant: -18),
+			
+			separator.leadingAnchor.constraint(equalTo: appInfoBackgroundView.leadingAnchor),
+			separator.trailingAnchor.constraint(equalTo: appInfoBackgroundView.trailingAnchor),
+			separator.bottomAnchor.constraint(equalTo: appInfoBackgroundView.bottomAnchor)
+		])
+	}
     
     override func viewWillAppear() {
         super.viewWillAppear()
-        
-        let constraint = NSLayoutConstraint(item: self.appInfoContentView!, attribute: .top, relatedBy: .equal, toItem: self.view.window?.contentLayoutGuide, attribute: .top, multiplier: 1.0, constant: 0)
-        constraint.isActive = true
-
-		self.setEmptyState()
+		
+		if self.app == nil {
+			self.setEmptyState()
+		}
 	}
 	
-    
-    
-    // MARK: - Actions
-    
-    @objc func update(_ sender: NSButton) {
-        self.app?.performUpdate()
-    }
-	
-	@objc func cancelUpdate(_ sender: NSButton) {
-		self.app?.cancelUpdate()
+	override func viewDidLayout() {
+		super.viewDidLayout()
+		
+		// The header changes its height, for example when an update starts
+		guard self.appliedInset != self.headerHeight else { return }
+		self.appliedInset = self.headerHeight
+		
+		DispatchQueue.main.async { [weak self] in
+			self?.updateInsets()
+		}
 	}
     
     
@@ -175,59 +200,31 @@ class ReleaseNotesViewController: NSViewController {
 		}
     }
 	
+	/// Updates the information about the presented app, without reloading its release notes.
+	func updateAppInformation(with app: App) {
+		guard app.identifier == self.app?.identifier else { return }
+		self.display(app)
+	}
+	
     
     // MARK: - User Interface Stuff
-	
-	/// Date formatter used to display the apps update date.
-	private lazy var appDateFormatter: DateFormatter = {
-		let dateFormatter = DateFormatter()
-		dateFormatter.dateStyle = .long
-		dateFormatter.timeStyle = .none
-		
-		return dateFormatter
-	}()
     
     private func display(_ app: App) {
-		// Update header
         self.appInfoBackgroundView.isHidden = false
         self.app = app
-        self.appNameTextField.stringValue = app.name
-        
-		// Version Information
-        if let versionInformation = app.localizedVersionInformation {
-			self.appVersionTextField.stringValue = versionInformation.combined(includeNew: app.updateAvailable)
-		}
-		
-		// Support state
-		self.supportStateButton.isHidden = !(AppListSettings.shared.includeUnsupportedApps || AppListSettings.shared.includeAppsWithLimitedSupport)
-		if !self.supportStateButton.isHidden {
-			self.supportStateButton.title = app.supportState.compactLabel
-			self.supportStateButton.image = app.supportState.statusImage
-		}
-		
-		// Icon
-		IconCache.shared.icon(for: app) { (image) in
-			self.appIconImageView.image = image
-		}
-		
-		// Date
-		if let date = app.latestUpdateDate {
-            self.appDateTextField.stringValue = appDateFormatter.string(from: date)
-            self.appDateTextField.isHidden = false
-        } else {
-            self.appDateTextField.isHidden = true
-        }
-		
-		// Update Action
-		if app.updateAvailable, let name = app.externalUpdaterName {
-			externalUpdateLabel.stringValue = String(format: NSLocalizedString("ExternalUpdateActionWithAppName", comment: "An explanatory text indicating where the update will be performed. The placeholder will be filled with the name of the external updater (App Store, App Name). The text will appear below the Update button, so that it reads: \"Update in XY\""), name)
-		} else {
-			externalUpdateLabel.stringValue = ""
-		}
-        
+		self.appInfoView.display(app)
         
         self.updateInsets()
     }
+	
+	/// Presents information about how well the app is supported.
+	private func showSupportInfo(relativeTo anchor: NSView) {
+		let storyboard = NSStoryboard(name: "Main", bundle: nil)
+		guard let controller = storyboard.instantiateController(withIdentifier: "SupportStatusInfoViewController") as? SupportStatusInfoViewController else { return }
+		
+		controller.app = self.app
+		self.present(controller, asPopoverRelativeTo: anchor.bounds, of: anchor, preferredEdge: .maxY, behavior: .transient)
+	}
 	
 	private func setEmptyState() {
 		self.app = nil
@@ -293,9 +290,15 @@ class ReleaseNotesViewController: NSViewController {
         self.updateInsets()
     }
     
+	/// The height of the header, which overlaps the release notes.
+	private var headerHeight: CGFloat {
+		return self.appInfoBackgroundView.isHidden ? 0 : self.appInfoBackgroundView.frame.size.height
+	}
+	
     /// Updates the top inset of the release notes scrollView
     private func updateInsets() {
-        let inset = self.appInfoBackgroundView.frame.size.height
+		let inset = self.headerHeight
+		self.appliedInset = inset
         self.content?.textController?.updateInsets(with: inset)
     }
     
@@ -305,16 +308,4 @@ class ReleaseNotesViewController: NSViewController {
         self.content?.errorController?.show(error)
     }
 	
-	// MARK: - Navigation
-	
-	override func prepare(for segue: NSStoryboardSegue, sender: Any?) {
-		switch segue.identifier {
-		case "presentSupportStateInfo":
-			guard let controller = segue.destinationController as? SupportStatusInfoViewController else { fatalError("Unknown controller for segue \(String(describing: segue.identifier))")}
-			controller.app = self.app
-		default:
-			break
-		}
-	}
-	    
 }

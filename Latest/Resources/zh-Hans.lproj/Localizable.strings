@@ -108,9 +108,6 @@
 /* The source name for apps checked via the Homebrew package manager. */
 "HomebrewSource" = "Homebrew";
 
-/* An explanatory text indicating where the update will be performed. The placeholder will be filled with the name of the external updater (App Store, App Name). The text will appear below the Update button, so that it reads: "Update in XY" */
-"ExternalUpdateActionWithAppName" = "去 %@";
-
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
 "ExternalUpdateAction" = "在 %@ 中更新";
 "UnsupportedLabel" = "不支持";
@@ -124,3 +121,21 @@
 "LimitedSupportDescription" = "更新信息通常可用，但有时可能过时或不准确。无法直接在此处执行更新。";
 "FullSupportDescription" = "完全支持。提供可靠的版本信息，可直接在应用内管理更新。\n\n如果显示的版本信息不准确，请随时写一个问题报告。";
 "CombinedVersionFormat" = "版本: %1$@ → %2$@";
+
+/* Action to update all apps that can be updated from within Latest. */
+"UpdateAllAction" = "全部更新";
+
+/* Action to check all apps for updates again. Used as label of the toolbar button. */
+"ReloadAction" = "重载";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "有限支持的应用";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "列出有限支持的应用。更新信息可能过时或不准确，且无法在Latest中直接执行更新。";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "不支持的应用";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "显示没有可用更新信息的应用。";

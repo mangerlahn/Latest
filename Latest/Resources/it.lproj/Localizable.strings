@@ -108,9 +108,6 @@
 /* The source name for apps checked via the Homebrew package manager. */
 "HomebrewSource" = "Homebrew";
 
-/* An explanatory text indicating where the update will be performed. The placeholder will be filled with the name of the external updater (App Store, App Name). The text will appear below the Update button, so that it reads: "Update in XY" */
-"ExternalUpdateActionWithAppName" = "in %@";
-
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
 "ExternalUpdateAction" = "Aggiorna in %@";
 "UnsupportedLabel" = "Non supportata";
@@ -124,3 +121,21 @@
 "LimitedSupportDescription" = "Di solito le informazioni sugli aggiornamenti sono disponibili, ma potrebbero essere obsolete o imprecise. Gli aggiornamenti non possono essere eseguiti da qui.";
 "FullSupportDescription" = "Completamente supportata. Sono disponibili informazioni affidabili sulle versioni e gli aggiornamenti possono essere gestiti all'interno dell'app.\n\nSe le informazioni di versione non sono accurate, inviaci una segnalazione.";
 "CombinedVersionFormat" = "Versione: %1$@ → %2$@";
+
+/* Action to update all apps that can be updated from within Latest. */
+"UpdateAllAction" = "Aggiorna tutto";
+
+/* Action to check all apps for updates again. Used as label of the toolbar button. */
+"ReloadAction" = "Ricarica";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "App con supporto limitato";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "Elenca le app con supporto limitato. Le informazioni sugli aggiornamenti potrebbero essere obsolete o imprecise e gli aggiornamenti non possono essere eseguiti direttamente da Latest.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "App non supportate";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "Mostra le app senza informazioni sugli aggiornamenti.";

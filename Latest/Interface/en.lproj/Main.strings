@@ -37,12 +37,6 @@
 /* Class = "NSMenuItem"; title = "Data Detectors"; ObjectID = "65u-P1-4rd"; */
 "65u-P1-4rd.title" = "Data Detectors";
 
-/* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "6va-ld-AXD"; */
-"6va-ld-AXD.title" = "<dnl>";
-
-/* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "6YS-DP-XWA"; */
-"6YS-DP-XWA.title" = "<dnl>";
-
 /* Class = "NSMenuItem"; title = "Visit Latest-Website"; ObjectID = "7c2-6r-Saw"; */
 "7c2-6r-Saw.title" = "Visit Latest-Website";
 
@@ -103,9 +97,6 @@
 /* Class = "NSMenuItem"; title = "Latest Help"; ObjectID = "FKE-Sm-Kum"; */
 "FKE-Sm-Kum.title" = "Latest Help";
 
-/* Class = "NSButton"; ibShadowedToolTip = "Reload"; ObjectID = "FM4-aR-lhK"; */
-"FM4-aR-lhK.ibShadowedToolTip" = "Reload";
-
 /* Class = "NSMenuItem"; title = "Text Replacement"; ObjectID = "G1D-lo-gfr"; */
 "G1D-lo-gfr.title" = "Text Replacement";
 
@@ -115,14 +106,8 @@
 /* Class = "NSMenuItem"; title = "Find Next"; ObjectID = "gU8-2v-afa"; */
 "gU8-2v-afa.title" = "Find Next";
 
-/* Class = "NSButtonCell"; title = "<dnl>"; ObjectID = "Gw7-NE-1lh"; */
-"Gw7-NE-1lh.title" = "<dnl>";
-
 /* Class = "NSMenuItem"; title = "Capitalize"; ObjectID = "GZQ-fq-mFU"; */
 "GZQ-fq-mFU.title" = "Capitalize";
-
-/* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "h6g-FG-nGh"; */
-"h6g-FG-nGh.title" = "<dnl>";
 
 /* Class = "NSMenuItem"; title = "View"; ObjectID = "H8h-7b-M4v"; */
 "H8h-7b-M4v.title" = "View";
@@ -166,9 +151,6 @@
 /* Class = "NSMenuItem"; title = "Smart Quotes"; ObjectID = "jEo-hx-9Qp"; */
 "jEo-hx-9Qp.title" = "Smart Quotes";
 
-/* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "jLw-y7-vqv"; */
-"jLw-y7-vqv.title" = "<dnl>";
-
 /* Class = "NSMenuItem"; title = "Show All"; ObjectID = "Kd2-mp-pUS"; */
 "Kd2-mp-pUS.title" = "Show All";
 
@@ -195,9 +177,6 @@
 
 /* Class = "NSMenuItem"; title = "Services"; ObjectID = "NMo-om-nkz"; */
 "NMo-om-nkz.title" = "Services";
-
-/* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "NNm-bC-QYz"; */
-"NNm-bC-QYz.title" = "<dnl>";
 
 /* Class = "NSMenuItem"; title = "Start Speaking"; ObjectID = "Nnu-IS-gsC"; */
 "Nnu-IS-gsC.title" = "Start Speaking";
@@ -226,15 +205,6 @@
 /* Class = "NSMenuItem"; title = "Ignore"; ObjectID = "PS4-wi-kF9"; */
 "PS4-wi-kF9.title" = "Ignore";
 
-/* Class = "NSButtonCell"; title = "<dnl>"; ObjectID = "QRR-k0-TZ4"; */
-"QRR-k0-TZ4.title" = "<dnl>";
-
-/* Class = "NSToolbarItem"; label = "Update All"; ObjectID = "qS5-vO-h2j"; */
-"qS5-vO-h2j.label" = "Update All";
-
-/* Class = "NSToolbarItem"; paletteLabel = "Update All"; ObjectID = "qS5-vO-h2j"; */
-"qS5-vO-h2j.paletteLabel" = "Update All";
-
 /* Class = "NSMenuItem"; title = "Zoom"; ObjectID = "R4o-n2-Eq4"; */
 "R4o-n2-Eq4.title" = "Zoom";
 
@@ -255,9 +225,6 @@
 
 /* Class = "NSTextFieldCell"; title = "Multiline Label"; ObjectID = "spt-ns-lYo"; */
 "spt-ns-lYo.title" = "Multiline Label";
-
-/* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "SVA-bh-cUe"; */
-"SVA-bh-cUe.title" = "<dnl>";
 
 /* Class = "NSMenu"; title = "Window"; ObjectID = "Td7-aD-5lo"; */
 "Td7-aD-5lo.title" = "Window";
@@ -280,9 +247,6 @@
 /* Class = "NSMenuItem"; title = "Stop Speaking"; ObjectID = "uGs-GF-i9Z"; */
 "uGs-GF-i9Z.title" = "Stop Speaking";
 
-/* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "UPY-HP-f2p"; */
-"UPY-HP-f2p.title" = "<dnl>";
-
 /* Class = "NSMenu"; title = "Latest"; ObjectID = "uQy-DD-JDr"; */
 "uQy-DD-JDr.title" = "Latest";
 
@@ -292,20 +256,11 @@
 /* Class = "NSMenuItem"; title = "Smart Dashes"; ObjectID = "uw5-pW-jNu"; */
 "uw5-pW-jNu.title" = "Smart Dashes";
 
-/* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "uWn-a0-oM2"; */
-"uWn-a0-oM2.title" = "<dnl>";
-
-/* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "V9u-cb-GDY"; */
-"V9u-cb-GDY.title" = "<dnl>";
-
 /* Class = "NSMenuItem"; title = "Hide Others"; ObjectID = "Vdr-fp-XzO"; */
 "Vdr-fp-XzO.title" = "Hide Others";
 
 /* Class = "NSMenuItem"; title = "Open"; ObjectID = "w14-Ia-4l9"; */
 "w14-Ia-4l9.title" = "Open";
-
-/* Class = "NSButton"; ibShadowedToolTip = "Update All"; ObjectID = "wmL-ks-XSr"; */
-"wmL-ks-XSr.ibShadowedToolTip" = "Update All";
 
 /* Class = "NSMenuItem"; title = "Help"; ObjectID = "wpr-3q-Mcd"; */
 "wpr-3q-Mcd.title" = "Help";
@@ -340,26 +295,11 @@
 /* Class = "NSMenuItem"; title = "Sort By"; ObjectID = "ZKg-u2-aqr"; */
 "ZKg-u2-aqr.title" = "Sort By";
 
-/* Class = "NSToolbarItem"; label = "Reload"; ObjectID = "ZWx-q6-TJz"; */
-"ZWx-q6-TJz.label" = "Reload";
-
-/* Class = "NSToolbarItem"; paletteLabel = "Reload"; ObjectID = "ZWx-q6-TJz"; */
-"ZWx-q6-TJz.paletteLabel" = "Reload";
-
 /* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "9ux-Hr-SHb"; */
 "9ux-Hr-SHb.title" = "<dnl>";
 
-/* Class = "NSTextFieldCell"; title = "Include:"; ObjectID = "Aeb-LJ-TzL"; */
-"Aeb-LJ-TzL.title" = "Include:";
-
-/* Class = "NSButtonCell"; title = "Unsupported apps"; ObjectID = "HfB-8a-u7P"; */
-"HfB-8a-u7P.title" = "Unsupported apps";
-
 /* Class = "NSViewController"; title = "General"; ObjectID = "JNL-bS-gzr"; */
 "JNL-bS-gzr.title" = "General";
-
-/* Class = "NSTextFieldCell"; title = "Show apps without any available update information."; ObjectID = "Mdn-MF-57Q"; */
-"Mdn-MF-57Q.title" = "Show apps without any available update information.";
 
 /* Class = "NSViewController"; title = "Locations"; ObjectID = "MRG-cS-c2g"; */
 "MRG-cS-c2g.title" = "Locations";
@@ -367,14 +307,6 @@
 /* Class = "NSTextFieldCell"; title = "<dnl>"; ObjectID = "NC1-U2-waJ"; */
 "NC1-U2-waJ.title" = "<dnl>";
 
-/* Class = "NSButtonCell"; title = "Apps with limited support"; ObjectID = "Ntm-I4-heJ"; */
-"Ntm-I4-heJ.title" = "Apps with limited support";
-
-/* Class = "NSButtonCell"; title = "<dnl>"; ObjectID = "NvM-TY-Zhn"; */
-"NvM-TY-Zhn.title" = "<dnl>";
-
 /* Class = "NSButtonCell"; title = "Report Issue…"; ObjectID = "pNJ-Hl-Qxz"; */
 "pNJ-Hl-Qxz.title" = "Report Issue…";
 
-/* Class = "NSTextFieldCell"; title = "List apps with limited support. Update information may be outdated or inaccurate, and updates cannot be performed directly in Latest.\n"; ObjectID = "rG3-x9-kec"; */
-"rG3-x9-kec.title" = "List apps with limited support. Update information may be outdated or inaccurate, and updates cannot be performed directly in Latest.\n";

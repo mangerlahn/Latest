@@ -108,9 +108,6 @@
 /* The source name for apps checked via the Homebrew package manager. */
 "HomebrewSource" = "Homebrew";
 
-/* An explanatory text indicating where the update will be performed. The placeholder will be filled with the name of the external updater (App Store, App Name). The text will appear below the Update button, so that it reads: "Update in XY" */
-"ExternalUpdateActionWithAppName" = "i %@";
-
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
 "ExternalUpdateAction" = "Uppdatering i %@";
 "FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
@@ -124,3 +121,21 @@
 "SingleCombinedVersionFormat" = "Version: %@";
 "LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
 "CombinedVersionFormat" = "Version: %1$@ → %2$@";
+
+/* Action to update all apps that can be updated from within Latest. */
+"UpdateAllAction" = "Uppdatera alla";
+
+/* Action to check all apps for updates again. Used as label of the toolbar button. */
+"ReloadAction" = "Ladda om";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "Appar med begränsad support";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "Visa appar med begränsat stöd. Uppdateringsinformation kan vara utdaterad eller felaktig, uppdateringar kan inte utföras direkt i Latest.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "Appar som inte stöds";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "Visa appar utan tillgänglig uppdateringsinformation.";

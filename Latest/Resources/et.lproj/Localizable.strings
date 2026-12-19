@@ -8,7 +8,6 @@
 "OpenAction" = "Open";
 "UnsupportedLabel" = "No support";
 "LimitedSupportLabel" = "Limited support";
-"ExternalUpdateActionWithAppName" = "in %@";
 "AppStoreNotSignedInError" = "Not Signed In";
 "DownloadingUpdateStatus" = "Downloading %@ of %@";
 "InstalledAppsSection" = "Installed Apps";

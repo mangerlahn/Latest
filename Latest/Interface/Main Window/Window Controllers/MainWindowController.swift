@@ -42,14 +42,26 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
     }()
     
     /// The progress indicator showing how many apps have been checked for updates
-    @IBOutlet weak var progressIndicator: NSProgressIndicator!
+    private let progressIndicator: NSProgressIndicator = {
+		let progressIndicator = NSProgressIndicator()
+		progressIndicator.style = .spinning
+		progressIndicator.controlSize = .small
+		progressIndicator.isDisplayedWhenStopped = false
+		
+		return progressIndicator
+	}()
     
-    /// The button that triggers an reload/recheck for updates
-    @IBOutlet weak var reloadButton: NSButton!
+    /// The toolbar item that triggers an reload/recheck for updates
+    private var reloadItem: NSToolbarItem?
+	
+	/// The touch bar button that triggers an reload/recheck for updates
     @IBOutlet weak var reloadTouchBarButton: NSButton!
     
-    /// The button that triggers all available updates to be done
-    @IBOutlet weak var updateAllButton: NSButton!
+    /// The toolbar item that triggers all available updates to be done, or stops ongoing updates
+    private var updateAllItem: NSToolbarItem?
+	
+	/// Whether updates are currently being checked.
+	private var isCheckingForUpdates = false
         
     override func windowDidLoad() {
         super.windowDidLoad()
@@ -58,6 +70,13 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
 		self.window?.title = Bundle.main.localizedInfoDictionary?[kCFBundleNameKey as String] as! String
 
 		self.window?.toolbarStyle = .unified
+		
+		let toolbar = NSToolbar(identifier: "MainWindowToolbar")
+		toolbar.delegate = self
+		toolbar.displayMode = .iconOnly
+		toolbar.allowsUserCustomization = false
+		self.window?.toolbar = toolbar
+		self.setProgressItemVisible(self.isCheckingForUpdates)
         
 		// Set ourselves as the view menu delegate
 		NSApplication.shared.mainMenu?.item(at: MainMenuItem.view.rawValue)?.submenu?.delegate = self
@@ -99,6 +118,12 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
 		UpdateCheckCoordinator.shared.appProvider.updateAll()
 		self.updateUpdateAllButton()
     }
+	
+	/// Stops all ongoing updates.
+	@IBAction func stopAllUpdates(_ sender: Any?) {
+		UpdateQueue.shared.cancelAllOperations()
+		self.updateUpdateAllButton()
+	}
     	
 	@IBAction func performFindPanelAction(_ sender: Any?) {
 		self.window?.makeFirstResponder(self.listViewController.searchField)
@@ -124,7 +149,7 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
         case #selector(updateAll(_:)):
 			return hasUpdatesAvailable
         case #selector(reload(_:)):
-            return self.reloadButton.isEnabled
+            return !self.isCheckingForUpdates
 		case #selector(performFindPanelAction(_:)):
 			// Only allow the find item
 			return menuItem.tag == 1
@@ -168,10 +193,12 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
 	
 	func updateCheckerDidStartScanningForApps(_ updateChecker: UpdateCheckCoordinator) {
 		// Disable UI
-        self.reloadButton.isEnabled = false
+		self.isCheckingForUpdates = true
+        self.reloadItem?.isEnabled = false
         self.reloadTouchBarButton.isEnabled = false
 		
 		// Setup indeterminate progress indicator
+		self.setProgressItemVisible(true)
 		self.progressIndicator.isIndeterminate = true
         self.progressIndicator.isHidden = false
 		self.progressIndicator.startAnimation(updateChecker)
@@ -191,9 +218,12 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
     }
 	
 	func updateCheckerDidFinishCheckingForUpdates(_ updateChecker: UpdateCheckCoordinator) {
-		self.reloadButton.isEnabled = true
+		self.isCheckingForUpdates = false
+		self.reloadItem?.isEnabled = true
 		self.reloadTouchBarButton.isEnabled = true
+		self.progressIndicator.stopAnimation(updateChecker)
 		self.progressIndicator.isHidden = true
+		self.setProgressItemVisible(false)
 		self.updateUpdateAllButton()
 	}
     
@@ -223,13 +253,49 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
 	/// Observation of update progress changes.
 	private var updateQueueObservation: NSObjectProtocol?
 	
-	/// Updates the enabled state and tool tip of the Update All button.
+	/// Updates the title, state and tool tip of the Update All button.
+	///
+	/// While apps are being updated and no other updates are available, the button stops all updates.
 	private func updateUpdateAllButton() {
-		let count = UpdateCheckCoordinator.shared.appProvider.appsReadyToUpdate.count
-		self.updateAllButton.isEnabled = count > 0
+		guard let item = self.updateAllItem else { return }
 		
-		let format = NSLocalizedString("UpdateAllToolTip", comment: "Tool tip of the Update All button. The placeholder is filled with the number of apps that will be updated.")
-		self.updateAllButton.toolTip = count > 0 ? String.localizedStringWithFormat(format, count) : NSLocalizedString("UpdateAllAction", comment: "Action to update all apps that can be updated from within Latest.")
+		let count = UpdateCheckCoordinator.shared.appProvider.appsReadyToUpdate.count
+		let showsStopAction = count == 0 && UpdateQueue.shared.numberOfUpdatingApps > 0
+		
+		if showsStopAction {
+			item.title = NSLocalizedString("StopAllUpdatesAction", comment: "Action to stop all ongoing updates.")
+			item.action = #selector(stopAllUpdates(_:))
+			item.toolTip = nil
+			item.isEnabled = true
+		} else {
+			item.title = NSLocalizedString("UpdateAllAction", comment: "Action to update all apps that can be updated from within Latest.")
+			item.action = #selector(updateAll(_:))
+			
+			let format = NSLocalizedString("UpdateAllToolTip", comment: "Tool tip of the Update All button. The placeholder is filled with the number of apps that will be updated.")
+			item.toolTip = count > 0 ? String.localizedStringWithFormat(format, count) : nil
+			item.isEnabled = count > 0
+		}
+		item.label = item.title
+		
+		// Update All is the one accented control of the window
+		if #available(macOS 26.0, *) {
+			item.style = count > 0 ? .prominent : .plain
+		}
+	}
+	
+	/// Adds the progress item to the toolbar while updates are checked, and removes it afterwards.
+	///
+	/// A hidden progress indicator would still take up space next to the reload button.
+	private func setProgressItemVisible(_ visible: Bool) {
+		guard let toolbar = self.window?.toolbar else { return }
+		
+		let index = toolbar.items.firstIndex { $0.itemIdentifier == .progress }
+		if visible, index == nil {
+			let reloadIndex = toolbar.items.firstIndex { $0.itemIdentifier == .reload } ?? toolbar.items.count
+			toolbar.insertItem(withItemIdentifier: .progress, at: reloadIndex)
+		} else if !visible, let index {
+			toolbar.removeItem(at: index)
+		}
 	}
 
     
@@ -264,4 +330,73 @@ extension MainWindowController: NSWindowDelegate {
 		return NSRect(x: rect.minX, y: window.frame.height, width: rect.width, height: rect.height)
 	}
     
+}
+
+
+// MARK: - Toolbar
+
+private extension NSToolbarItem.Identifier {
+	
+	/// The item showing the progress of update checks.
+	static let progress = NSToolbarItem.Identifier("Progress")
+	
+	/// The item checking for updates.
+	static let reload = NSToolbarItem.Identifier("Reload")
+	
+	/// The item updating all apps.
+	static let updateAll = NSToolbarItem.Identifier("UpdateAll")
+	
+}
+
+extension MainWindowController: NSToolbarDelegate {
+	
+	func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
+		// The progress item is only added while updates are checked
+		return [.sidebarTrackingSeparator, .flexibleSpace, .reload, .updateAll]
+	}
+	
+	func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
+		return self.toolbarDefaultItemIdentifiers(toolbar) + [.progress]
+	}
+	
+	func toolbar(_ toolbar: NSToolbar, itemForItemIdentifier itemIdentifier: NSToolbarItem.Identifier, willBeInsertedIntoToolbar flag: Bool) -> NSToolbarItem? {
+		switch itemIdentifier {
+		case .progress:
+			let item = NSToolbarItem(itemIdentifier: itemIdentifier)
+			item.view = self.progressIndicator
+			item.label = NSLocalizedString("CheckingForUpdatesStatus", comment: "Label of the progress indicator shown while checking for updates.")
+			
+			return item
+			
+		case .reload:
+			let title = NSLocalizedString("ReloadAction", comment: "Action to check all apps for updates again. Used as label of the toolbar button.")
+			
+			let item = NSToolbarItem(itemIdentifier: itemIdentifier)
+			item.image = NSImage(systemSymbolName: "arrow.clockwise", accessibilityDescription: title)
+			item.label = title
+			item.toolTip = title
+			item.isBordered = true
+			item.target = self
+			item.action = #selector(reload(_:))
+			item.autovalidates = false
+			item.isEnabled = !self.isCheckingForUpdates
+			self.reloadItem = item
+			
+			return item
+			
+		case .updateAll:
+			let item = NSToolbarItem(itemIdentifier: itemIdentifier)
+			item.isBordered = true
+			item.target = self
+			item.autovalidates = false
+			self.updateAllItem = item
+			self.updateUpdateAllButton()
+			
+			return item
+			
+		default:
+			return nil
+		}
+	}
+	
 }

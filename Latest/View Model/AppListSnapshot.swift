@@ -42,32 +42,21 @@ struct AppListSnapshot {
 	
 	/// Sorts and filters all available apps based on the given filter criteria.
 	private static func generateEntries(from apps: [App], filterQuery: String?) -> [Entry] {
-		// Mutable copy
-		var visibleApps = apps
+		let settings = AppListSettings.shared
 		
-		visibleApps = visibleApps.filter { app in
+		let visibleApps = apps.filter { app in
 			// Apply filter query
 			if let filterQuery = filterQuery, !app.name.localizedCaseInsensitiveContains(filterQuery) {
 				return false
 			}
 
-			// Filter installed updates
-			if !AppListSettings.shared.showInstalledUpdates && !(app.updateAvailable || app.isIgnored) {
-				return false
-			}
-						
-			// Filter ignored apps
-			if !AppListSettings.shared.showIgnoredUpdates && app.isIgnored {
-				return false
-			}
-
 			// Filter unsupported apps
-			if !AppListSettings.shared.includeUnsupportedApps && !app.supported {
+			if !settings.includeUnsupportedApps && !app.supported {
 				return false
 			}
 			
 			// Filter apps not using the builtin updater
-			if !AppListSettings.shared.includeAppsWithLimitedSupport && app.updateAvailable && !app.usesBuiltInUpdater {
+			if !settings.includeAppsWithLimitedSupport && app.updateAvailable && !app.usesBuiltInUpdater {
 				return false
 			}
 			
@@ -75,8 +64,8 @@ struct AppListSnapshot {
 		}
 		
 		// Sort apps based on setting
-		let filteredApps = visibleApps.sorted(by: { (app1, app2) -> Bool in
-			switch AppListSettings.shared.sortOrder {
+		let sortedApps = visibleApps.sorted(by: { (app1, app2) -> Bool in
+			switch settings.sortOrder {
 			case .updateDate:
 				return app1.updateDate > app2.updateDate
 			case .name:
@@ -84,23 +73,28 @@ struct AppListSnapshot {
 			}
 		})
 		
-		// Build final list. This is a very inefficient solution. Find a better one
-		var availableUpdates = filteredApps.filter({ $0.updateAvailable && !$0.isIgnored }).map({ Entry.app($0) })
-		if !availableUpdates.isEmpty {
-			availableUpdates = [.section(Self.updatableAppsSection(withCount: availableUpdates.count))] + availableUpdates
-		}
+		// Group apps into sections
+		let groupedApps = Dictionary(grouping: sortedApps, by: { Section.Kind(of: $0) })
 		
-		var installedUpdates = filteredApps.filter({ !$0.updateAvailable && !$0.isIgnored }).map({ Entry.app($0) })
-		if !installedUpdates.isEmpty {
-			installedUpdates = [.section(Self.updatedAppsSection(withCount: installedUpdates.count))] + installedUpdates
-		}
+		// While searching, all results are shown
+		let isSearching = !(filterQuery?.isEmpty ?? true)
 		
-		var ignoredUpdates = filteredApps.filter({ $0.isIgnored }).map({ Entry.app($0) })
-		if !ignoredUpdates.isEmpty {
-			ignoredUpdates = [.section(Self.ignoredAppsSection(withCount: ignoredUpdates.count))] + ignoredUpdates
+		return Section.Kind.allCases.flatMap { kind -> [Entry] in
+			guard let apps = groupedApps[kind], !apps.isEmpty else { return [] }
+			
+			let isCollapsed: Bool
+			switch kind {
+			case .upToDate:
+				isCollapsed = !isSearching && !settings.showInstalledUpdates
+			case .ignored:
+				isCollapsed = !isSearching && !settings.showIgnoredUpdates
+			default:
+				isCollapsed = false
+			}
+			
+			let section = Section(kind: kind, numberOfApps: apps.count, isCollapsed: isCollapsed)
+			return [.section(section)] + (isCollapsed ? [] : apps.map { .app($0) })
 		}
-		
-		return availableUpdates + installedUpdates + ignoredUpdates
 	}
 	
 
@@ -131,27 +125,6 @@ struct AppListSnapshot {
 		
 		return false
 	}
-	
-	
-	// MARK: - Section Builder
-	
-	private static func updatableAppsSection(withCount numberOfApps: Int) -> Section {
-		let title = NSLocalizedString("AvailableUpdatesSection", comment: "Table Section Header for available updates")
-		let shortTitle = NSLocalizedString("AvailableSection", comment: "Touch Bar section title for available updates")
-		return Section(title: title, shortTitle: shortTitle, numberOfApps: numberOfApps)
-	}
-	
-	private static func updatedAppsSection(withCount numberOfApps: Int) -> Section {
-		let title = NSLocalizedString("InstalledAppsSection", comment: "Table Section Header for already installed apps")
-		let shortTitle = NSLocalizedString("InstalledSection", comment: "Touch Bar section title for installed apps")
-		return Section(title: title, shortTitle: shortTitle, numberOfApps: numberOfApps)
-	}
-
-	private static func ignoredAppsSection(withCount numberOfApps: Int) -> Section {
-		let title = NSLocalizedString("IgnoredAppsSection", comment: "Table Section Header for ignored apps")
-		let shortTitle = NSLocalizedString("IgnoredSection", comment: "Touch Bar section title for ignored apps")
-		return Section(title: title, shortTitle: shortTitle, numberOfApps: numberOfApps)
-	}
 
 }
 
@@ -174,7 +147,7 @@ extension AppListSnapshot {
 				}
 			case .section(let section):
 				if case .section(let other) = entry {
-					return section.title == other.title
+					return section.kind == other.kind
 				}
 			}
 			
@@ -186,26 +159,121 @@ extension AppListSnapshot {
 	/// A section used for grouping multiple results.
 	struct Section: Equatable, Hashable {
 		
-		/// The title of the section.
-		let title: String
+		/// The kinds of sections, in the order they appear in the list.
+		enum Kind: CaseIterable {
+			/// Apps that are currently being updated.
+			case updating
+			
+			/// Apps whose last update failed.
+			case failed
+			
+			/// Apps that can be updated from within Latest.
+			case ready
+			
+			/// Apps that are updated outside of Latest, usually by opening them.
+			case external
+			
+			/// Apps that have been updated recently.
+			case recentlyUpdated
+			
+			/// Apps that are up to date.
+			case upToDate
+			
+			/// Apps the user chose to ignore.
+			case ignored
+			
+			/// Returns the section the given app belongs to.
+			init(of app: App) {
+				let queue = UpdateQueue.shared
+				
+				if app.isUpdating {
+					self = .updating
+				} else if app.isIgnored {
+					self = .ignored
+				} else if queue.wasRecentlyUpdated(app.identifier) {
+					self = .recentlyUpdated
+				} else if app.updateAvailable {
+					if queue.failure(for: app.identifier) != nil {
+						self = .failed
+					} else {
+						self = app.usesBuiltInUpdater ? .ready : .external
+					}
+				} else {
+					self = .upToDate
+				}
+			}
+			
+			/// Whether the section can be collapsed by the user.
+			var isCollapsible: Bool {
+				switch self {
+				case .upToDate, .ignored:
+					return true
+				default:
+					return false
+				}
+			}
+		}
 		
-		/// A shorter representation of the sections title.
-		let shortTitle: String
+		/// The kind of the section.
+		let kind: Kind
 		
 		/// The number of apps this section encloses.
 		let numberOfApps: Int
 		
+		/// Whether the apps of this section are hidden.
+		let isCollapsed: Bool
+		
+		/// The title of the section.
+		var title: String {
+			switch kind {
+			case .updating:
+				return NSLocalizedString("UpdatingSection", comment: "Table Section Header for apps that are currently being updated")
+			case .failed:
+				return NSLocalizedString("FailedUpdatesSection", comment: "Table Section Header for apps whose update failed")
+			case .ready:
+				return NSLocalizedString("AvailableUpdatesSection", comment: "Table Section Header for available updates")
+			case .external:
+				return NSLocalizedString("ExternalUpdatesSection", comment: "Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app")
+			case .recentlyUpdated:
+				return NSLocalizedString("RecentlyUpdatedSection", comment: "Table Section Header for apps that have just been updated")
+			case .upToDate:
+				return NSLocalizedString("InstalledAppsSection", comment: "Table Section Header for already installed apps")
+			case .ignored:
+				return NSLocalizedString("IgnoredAppsSection", comment: "Table Section Header for ignored apps")
+			}
+		}
+		
+		/// A shorter representation of the sections title.
+		var shortTitle: String {
+			switch kind {
+			case .updating:
+				return NSLocalizedString("UpdatingShortSection", comment: "Touch Bar section title for apps that are currently being updated")
+			case .failed:
+				return NSLocalizedString("FailedUpdatesShortSection", comment: "Touch Bar section title for apps whose update failed")
+			case .ready:
+				return NSLocalizedString("AvailableSection", comment: "Touch Bar section title for available updates")
+			case .external:
+				return NSLocalizedString("ExternalUpdatesShortSection", comment: "Touch Bar section title for apps with updates that are installed outside of Latest")
+			case .recentlyUpdated:
+				return NSLocalizedString("RecentlyUpdatedShortSection", comment: "Touch Bar section title for apps that have just been updated")
+			case .upToDate:
+				return NSLocalizedString("InstalledSection", comment: "Touch Bar section title for installed apps")
+			case .ignored:
+				return NSLocalizedString("IgnoredSection", comment: "Touch Bar section title for ignored apps")
+			}
+		}
+		
 		
 		// MARK: - Protocol Overrides
 		
-		/// Exclude the number of apps from the function
+		/// Sections are equal if they have the same kind and display the same content.
 		static func ==(lhs: Section, rhs: Section) -> Bool {
-			return lhs.title == rhs.title && lhs.numberOfApps == rhs.numberOfApps
+			return lhs.kind == rhs.kind && lhs.numberOfApps == rhs.numberOfApps && lhs.isCollapsed == rhs.isCollapsed
 		}
 		
 		/// Exclude the number of apps from the function
 		func hash(into hasher: inout Hasher) {
-			hasher.combine(title)
+			hasher.combine(kind)
 		}
 		
 	}

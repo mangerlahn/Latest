@@ -16,6 +16,12 @@ class UpdateQueue: OperationQueue, @unchecked Sendable {
 		super.init()
 		
 		self.maxConcurrentOperationCount = 3
+		
+		// Remember apps that have been updated successfully
+		NotificationCenter.default.addObserver(forName: UpdateOperation.didFinishUpdateNotification, object: nil, queue: .main) { [weak self] notification in
+			guard let identifier = notification.userInfo?[UpdateOperation.appIdentifierUserInfoKey] as? App.Bundle.Identifier else { return }
+			self?.markAsRecentlyUpdated(identifier)
+		}
 	}
 	
 	/// The shared instance of the queue.
@@ -39,8 +45,23 @@ class UpdateQueue: OperationQueue, @unchecked Sendable {
 	}
 	
 	/// Returns the state for a given app.
+	///
+	/// The error of a failed update is reported until the app is updated again.
 	func state(for identifier: App.Bundle.Identifier) -> UpdateOperation.ProgressState {
-		return self.operation(for: identifier)?.progressState ?? .none
+		if let state = self.operation(for: identifier)?.progressState {
+			return state
+		}
+		
+		if let error = self.failure(for: identifier) {
+			return .error(error)
+		}
+		
+		return .none
+	}
+	
+	/// The number of apps that are currently being updated.
+	var numberOfUpdatingApps: Int {
+		return self.operations.filter { !$0.isFinished }.count
 	}
 	
 	override func addOperation(_ op: Operation) {
@@ -52,6 +73,7 @@ class UpdateQueue: OperationQueue, @unchecked Sendable {
 		
 		// Abort if the app is already in the queue
 		if !self.contains(operation.appIdentifier) {
+			self.clearHistory(for: operation.appIdentifier)
 			super.addOperation(op)
 			
 			operation.progressHandler = { identifier in
@@ -99,11 +121,88 @@ class UpdateQueue: OperationQueue, @unchecked Sendable {
 	private func notifyObservers(for identifier: App.Bundle.Identifier) {
 		let state = self.state(for: identifier)
 		
+		// Remember failed updates, unless the user cancelled them
+		if case .error(let error) = state, !(self.operation(for: identifier)?.isCancelled ?? false) {
+			self.recordFailure(error, for: identifier)
+		}
+		
 		DispatchQueue.main.async {
 			self.observers[identifier]?.forEach { (key: NSObject, handler: UpdateQueue.ObserverHandler) in
 				handler(state)
 			}
 			
+			NotificationCenter.default.post(name: Self.didChangeNotification, object: self)
+		}
+	}
+	
+	
+	// MARK: - Update History
+	
+	/// Protects the update history, which is accessed from multiple threads.
+	private let historyLock = NSLock()
+	
+	/// Errors of failed updates, by app.
+	private var failures = [App.Bundle.Identifier: Error]()
+	
+	/// Apps that have been updated successfully since the history was last cleared.
+	private var recentlyUpdatedIdentifiers = Set<App.Bundle.Identifier>()
+	
+	/// Returns the error of the last update of the given app, if it failed.
+	func failure(for identifier: App.Bundle.Identifier) -> Error? {
+		historyLock.lock()
+		defer { historyLock.unlock() }
+		
+		return failures[identifier]
+	}
+	
+	/// Whether the given app has been updated successfully since the history was last cleared.
+	func wasRecentlyUpdated(_ identifier: App.Bundle.Identifier) -> Bool {
+		historyLock.lock()
+		defer { historyLock.unlock() }
+		
+		return recentlyUpdatedIdentifiers.contains(identifier)
+	}
+	
+	/// Records that updating the given app failed.
+	func recordFailure(_ error: Error, for identifier: App.Bundle.Identifier) {
+		historyLock.lock()
+		failures[identifier] = error
+		historyLock.unlock()
+	}
+	
+	/// Records that the given app has been updated successfully.
+	func markAsRecentlyUpdated(_ identifier: App.Bundle.Identifier) {
+		historyLock.lock()
+		recentlyUpdatedIdentifiers.insert(identifier)
+		failures.removeValue(forKey: identifier)
+		historyLock.unlock()
+		
+		self.postChangeNotification()
+	}
+	
+	/// Forgets which apps have been updated recently. Failed updates are kept, until the app is updated again.
+	func clearRecentlyUpdatedApps() {
+		historyLock.lock()
+		let hadRecentUpdates = !recentlyUpdatedIdentifiers.isEmpty
+		recentlyUpdatedIdentifiers.removeAll()
+		historyLock.unlock()
+		
+		if hadRecentUpdates {
+			self.postChangeNotification()
+		}
+	}
+	
+	/// Removes all history of the given app, as it is about to be updated again.
+	private func clearHistory(for identifier: App.Bundle.Identifier) {
+		historyLock.lock()
+		failures.removeValue(forKey: identifier)
+		recentlyUpdatedIdentifiers.remove(identifier)
+		historyLock.unlock()
+	}
+	
+	/// Posts the change notification on the main thread.
+	private func postChangeNotification() {
+		DispatchQueue.main.async {
 			NotificationCenter.default.post(name: Self.didChangeNotification, object: self)
 		}
 	}

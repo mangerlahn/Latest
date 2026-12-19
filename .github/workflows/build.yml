@@ -33,6 +33,8 @@ jobs:
           grep -q "BUILD SUCCEEDED" build.log
 
       - name: Test
+        env:
+          TEST_RUNNER_LATEST_SNAPSHOT_DIR: ${{ github.workspace }}/snapshots
         run: |
           set -o pipefail
           xcodebuild test \
@@ -58,6 +60,38 @@ jobs:
               done
             done
           done
+
+      - name: Print interface snapshots
+        if: always()
+        run: |
+          [ -d snapshots ] || { echo "No snapshots were rendered."; exit 0; }
+          cd snapshots
+          for image in *.png; do
+            [ -f "$image" ] || continue
+            sips -s format jpeg -s formatOptions 80 "$image" --out "${image%.png}.jpg" > /dev/null && rm "$image"
+          done
+          for text in *.txt; do
+            [ -f "$text" ] || continue
+            echo "::group::$text"
+            cat "$text"
+            echo "::endgroup::"
+          done
+          for image in *.jpg; do
+            [ -f "$image" ] || continue
+            echo "::group::$image"
+            echo "=== BEGIN SNAPSHOT $image ==="
+            base64 -i "$image" | fold -w 76
+            echo "=== END SNAPSHOT $image ==="
+            echo "::endgroup::"
+          done
+
+      - name: Upload interface snapshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: interface-snapshots
+          path: snapshots
+          if-no-files-found: ignore
 
       - name: Upload logs
         if: always()

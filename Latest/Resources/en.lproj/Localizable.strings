@@ -14,7 +14,7 @@
 "AvailableSection" = "Available";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "Available Updates";
+"AvailableUpdatesSection" = "Ready to Update";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "Cancel";
@@ -37,9 +37,6 @@
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
 "ExternalUpdateAction" = "Update in %@";
 
-/* An explanatory text indicating where the update will be performed. The placeholder will be filled with the name of the external updater (App Store, App Name). The text will appear below the Update button, so that it reads: "Update in XY" */
-"ExternalUpdateActionWithAppName" = "in %@";
-
 /* Update progress state of extracting the downloaded update */
 "ExtractingUpdateStatus" = "Extracting Update";
 
@@ -59,7 +56,7 @@
 "InitializingUpdateStatus" = "Initializing";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "Installed Apps";
+"InstalledAppsSection" = "Up to Date";
 
 /* Touch Bar section title for installed apps */
 "InstalledSection" = "Installed";
@@ -145,9 +142,6 @@
 /* A label used for apps which are not supported by Latest. */
 "UnsupportedLabel" = "No support";
 
-/* Label of the setting for automatic update checks, followed by a menu of intervals like 'Every Day'. */
-"CheckForUpdatesSettingLabel" = "Check for updates:";
-
 /* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
 "NeverCheckInterval" = "Manually";
 
@@ -183,3 +177,129 @@
 
 /* Error shown when Homebrew did not install an update because it considers the app up to date. */
 "HomebrewSkippedUpgradeError" = "Homebrew did not install the update.";
+
+/* Action to check all apps for updates again. Used as label of the toolbar button. */
+"ReloadAction" = "Reload";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "Apps with limited support";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "List apps with limited support. Update information may be outdated or inaccurate, and updates cannot be performed directly in Latest.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "Unsupported apps";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "Show apps without any available update information.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "Updating";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "Needs Attention";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "Update by Opening the App";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "Just Updated";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "Updating";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "Failed";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "External";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "Updated";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "Show Apps";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "Hide Apps";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "Stop";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "Stop All";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "Updated to %@";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "Upgrading with Homebrew…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "Downloading";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ of %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "checked %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "just now";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "Automatic checks are off";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "Checks every hour";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "Checks every day";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "Checks every week";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "next %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "How well Latest supports updating this app";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "Ignore";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "Don’t Ignore";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "Released %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "Update to %@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "Version %1$@ is available. You have %2$@.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "You have the latest version, %@.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "Update Failed";
+
+/* Label of the progress indicator shown while checking for updates. */
+"CheckingForUpdatesStatus" = "Checking for Updates";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "Check for updates";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "Automatic Checks";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "Updating";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "App List";

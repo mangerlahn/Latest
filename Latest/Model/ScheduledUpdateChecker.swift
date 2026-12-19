@@ -28,6 +28,17 @@ final class ScheduledUpdateChecker: Observer {
 	/// Observation of finished update checks.
 	private var checkObservation: NSObjectProtocol?
 
+	/// The date the current scheduling period started, either when checks were scheduled or when the last scheduled check ran.
+	private var periodStartDate: Date?
+	
+	/// The approximate date of the next automatic check, if automatic checks are enabled.
+	///
+	/// The system picks the exact moment of each check, so it may happen a bit later.
+	var nextCheckDate: Date? {
+		guard let periodStartDate, let scheduledInterval else { return nil }
+		return periodStartDate.addingTimeInterval(scheduledInterval)
+	}
+
 	/// Whether updates are checked automatically.
 	var isEnabled: Bool {
 		UpdateCheckSettings.shared.automaticallyChecksForUpdates
@@ -74,8 +85,10 @@ final class ScheduledUpdateChecker: Observer {
 		scheduler?.invalidate()
 		scheduler = nil
 		scheduledInterval = interval
+		periodStartDate = nil
 
 		guard let interval else { return }
+		periodStartDate = Date()
 
 		let scheduler = NSBackgroundActivityScheduler(identifier: (Bundle.main.bundleIdentifier ?? "Latest") + ".ScheduledUpdateCheck")
 		scheduler.repeats = true
@@ -95,6 +108,7 @@ final class ScheduledUpdateChecker: Observer {
 					return
 				}
 
+				self.periodStartDate = Date()
 				self.performCheck {
 					completion(.finished)
 				}

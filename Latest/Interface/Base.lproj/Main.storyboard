@@ -429,53 +429,6 @@
                         <rect key="contentRect" x="549" y="334" width="1004" height="495"/>
                         <rect key="screenRect" x="0.0" y="0.0" width="2560" height="1415"/>
                         <value key="minSize" type="size" width="350" height="300"/>
-                        <toolbar key="toolbar" implicitIdentifier="DF48FE56-E2C5-4C10-9902-E95C4C7EE57B" autosavesConfiguration="NO" allowsUserCustomization="NO" showsBaselineSeparator="NO" displayMode="iconOnly" sizeMode="regular" id="lw0-Zu-kOT">
-                            <allowedToolbarItems>
-                                <toolbarItem implicitItemIdentifier="NSToolbarSpaceItem" id="6dc-Xr-FRW"/>
-                                <toolbarItem implicitItemIdentifier="NSToolbarFlexibleSpaceItem" id="sgB-XA-UzA"/>
-                                <toolbarItem implicitItemIdentifier="8B9D4DF6-7C34-490B-A523-757D80785B85" label="Reload" paletteLabel="Reload" image="NSRefreshTemplate" sizingBehavior="auto" id="ZWx-q6-TJz">
-                                    <nil key="toolTip"/>
-                                    <button key="view" toolTip="Reload" verticalHuggingPriority="750" id="FM4-aR-lhK">
-                                        <rect key="frame" x="9" y="14" width="26" height="23"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                        <buttonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" image="NSRefreshTemplate" imagePosition="only" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="BmP-cD-p7E">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                        <connections>
-                                            <action selector="reload:" target="B8D-0N-5wS" id="rFX-tF-Prr"/>
-                                        </connections>
-                                    </button>
-                                </toolbarItem>
-                                <toolbarItem implicitItemIdentifier="61C82154-9A7F-4754-850C-BB9D8EF16208" label="Progress" paletteLabel="Progress" tag="-1" sizingBehavior="auto" id="2cr-nD-7M6">
-                                    <nil key="toolTip"/>
-                                    <progressIndicator key="view" maxValue="100" doubleValue="65" controlSize="small" style="spinning" id="ZTZ-78-jVy">
-                                        <rect key="frame" x="19" y="14" width="16" height="16"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                    </progressIndicator>
-                                </toolbarItem>
-                                <toolbarItem implicitItemIdentifier="5B354B41-598E-4279-9FD9-F493AEA477C5" label="Update All" paletteLabel="Update All" image="NSTouchBarDownloadTemplate" sizingBehavior="auto" id="qS5-vO-h2j">
-                                    <nil key="toolTip"/>
-                                    <button key="view" toolTip="Update All" verticalHuggingPriority="750" id="wmL-ks-XSr">
-                                        <rect key="frame" x="18" y="14" width="27" height="23"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                        <buttonCell key="cell" type="roundTextured" bezelStyle="texturedRounded" image="NSTouchBarDownloadTemplate" imagePosition="only" alignment="center" enabled="NO" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="LPH-XM-HRa">
-                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                            <font key="font" metaFont="system"/>
-                                        </buttonCell>
-                                        <connections>
-                                            <action selector="updateAll:" target="Oky-zY-oP4" id="Hii-Jj-PVy"/>
-                                        </connections>
-                                    </button>
-                                </toolbarItem>
-                            </allowedToolbarItems>
-                            <defaultToolbarItems>
-                                <toolbarItem reference="sgB-XA-UzA"/>
-                                <toolbarItem reference="2cr-nD-7M6"/>
-                                <toolbarItem reference="ZWx-q6-TJz"/>
-                                <toolbarItem reference="qS5-vO-h2j"/>
-                            </defaultToolbarItems>
-                        </toolbar>
                         <connections>
                             <outlet property="delegate" destination="B8D-0N-5wS" id="5kS-Vl-rlN"/>
                         </connections>
@@ -518,10 +471,7 @@
                         </touchBarItems>
                     </touchBar>
                     <connections>
-                        <outlet property="progressIndicator" destination="ZTZ-78-jVy" id="4xC-Xl-5nc"/>
-                        <outlet property="reloadButton" destination="FM4-aR-lhK" id="eb4-jN-US4"/>
                         <outlet property="reloadTouchBarButton" destination="XDV-N5-XxD" id="tCc-NF-xZ1"/>
-                        <outlet property="updateAllButton" destination="wmL-ks-XSr" id="zKx-P2-Mvw"/>
                         <segue destination="RAb-Ag-jja" kind="relationship" relationship="window.shadowedContentViewController" id="8Lr-Po-xG2"/>
                     </connections>
                 </windowController>
@@ -571,7 +521,6 @@
                                             <rect key="frame" x="0.0" y="0.0" width="400" height="194"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <color key="backgroundColor" white="1" alpha="0.0" colorSpace="calibratedWhite"/>
-                                            <tableViewGridLines key="gridStyleMask" horizontal="YES"/>
                                             <color key="gridColor" name="gridColor" catalog="System" colorSpace="catalog"/>
                                             <tableColumns>
                                                 <tableColumn editable="NO" width="368" minWidth="40" maxWidth="1000" id="kmD-6A-dIK">
@@ -585,173 +534,6 @@
                                                         <color key="backgroundColor" name="controlBackgroundColor" catalog="System" colorSpace="catalog"/>
                                                     </textFieldCell>
                                                     <tableColumnResizingMask key="resizingMask" resizeWithTable="YES"/>
-                                                    <prototypeCellViews>
-                                                        <tableCellView identifier="MLMUpdateCellSectionIdentifier" misplaced="YES" id="ZtS-Z9-Cu9" customClass="UpdateGroupCellView" customModule="Latest" customModuleProvider="target">
-                                                            <rect key="frame" x="10" y="0.0" width="389" height="26"/>
-                                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                                            <subviews>
-                                                                <visualEffectView blendingMode="behindWindow" material="sidebar" state="followsWindowActiveState" translatesAutoresizingMaskIntoConstraints="NO" id="DVj-Eq-QBv">
-                                                                    <rect key="frame" x="0.0" y="0.0" width="389" height="28"/>
-                                                                    <subviews>
-                                                                        <textField wantsLayer="YES" focusRingType="none" horizontalHuggingPriority="20" verticalHuggingPriority="750" horizontalCompressionResistancePriority="20" textCompletion="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xhF-6m-YCA">
-                                                                            <rect key="frame" x="18" y="6" width="333" height="16"/>
-                                                                            <textFieldCell key="cell" lineBreakMode="truncatingTail" title="&lt;dnl&gt;" allowsEditingTextAttributes="YES" id="NNm-bC-QYz">
-                                                                                <font key="font" metaFont="system"/>
-                                                                                <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
-                                                                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
-                                                                            </textFieldCell>
-                                                                        </textField>
-                                                                    </subviews>
-                                                                    <constraints>
-                                                                        <constraint firstItem="xhF-6m-YCA" firstAttribute="top" secondItem="DVj-Eq-QBv" secondAttribute="top" constant="6" id="Bvy-aH-476"/>
-                                                                        <constraint firstItem="xhF-6m-YCA" firstAttribute="leading" secondItem="DVj-Eq-QBv" secondAttribute="leading" constant="20" id="WgZ-5m-bcs"/>
-                                                                        <constraint firstAttribute="bottom" secondItem="xhF-6m-YCA" secondAttribute="bottom" constant="6" id="X00-7l-vwQ"/>
-                                                                        <constraint firstAttribute="trailing" secondItem="xhF-6m-YCA" secondAttribute="trailing" constant="40" id="p42-fq-g7h"/>
-                                                                    </constraints>
-                                                                </visualEffectView>
-                                                            </subviews>
-                                                            <constraints>
-                                                                <constraint firstAttribute="trailing" secondItem="DVj-Eq-QBv" secondAttribute="trailing" id="QhD-5H-yqc"/>
-                                                                <constraint firstAttribute="bottom" secondItem="DVj-Eq-QBv" secondAttribute="bottom" id="chm-Rk-jh3"/>
-                                                                <constraint firstItem="DVj-Eq-QBv" firstAttribute="leading" secondItem="ZtS-Z9-Cu9" secondAttribute="leading" id="ltP-EW-8at"/>
-                                                                <constraint firstItem="DVj-Eq-QBv" firstAttribute="top" secondItem="ZtS-Z9-Cu9" secondAttribute="top" id="zDi-if-AoH"/>
-                                                            </constraints>
-                                                            <connections>
-                                                                <outlet property="titleField" destination="xhF-6m-YCA" id="LiU-5J-UIh"/>
-                                                            </connections>
-                                                        </tableCellView>
-                                                        <tableCellView identifier="MLMUpdateCellIdentifier" id="c4D-Nt-dk9" customClass="UpdateCell" customModule="Latest" customModuleProvider="target">
-                                                            <rect key="frame" x="10" y="26" width="389" height="65"/>
-                                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                                            <subviews>
-                                                                <stackView distribution="equalSpacing" orientation="vertical" alignment="trailing" spacing="0.0" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="xEj-uF-Wqu">
-                                                                    <rect key="frame" x="334" y="6" width="55" height="61"/>
-                                                                    <subviews>
-                                                                        <textField focusRingType="none" horizontalHuggingPriority="900" verticalHuggingPriority="900" translatesAutoresizingMaskIntoConstraints="NO" id="5eq-hm-UOt">
-                                                                            <rect key="frame" x="20" y="43" width="37" height="18"/>
-                                                                            <textFieldCell key="cell" lineBreakMode="clipping" title="&lt;dnl&gt;" id="jLw-y7-vqv">
-                                                                                <font key="font" textStyle="callout" name=".SFNS-Regular"/>
-                                                                                <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
-                                                                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
-                                                                            </textFieldCell>
-                                                                        </textField>
-                                                                        <button verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="hnT-Rb-bdR" customClass="UpdateButton" customModule="Latest" customModuleProvider="target">
-                                                                            <rect key="frame" x="-7" y="13" width="69" height="32"/>
-                                                                            <buttonCell key="cell" type="push" title="&lt;dnl&gt;" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="Gw7-NE-1lh" customClass="UpdateButtonCell" customModule="Latest" customModuleProvider="target">
-                                                                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                                                                <font key="font" metaFont="system"/>
-                                                                            </buttonCell>
-                                                                            <color key="contentTintColor" name="controlAccentColor" catalog="System" colorSpace="catalog"/>
-                                                                            <userDefinedRuntimeAttributes>
-                                                                                <userDefinedRuntimeAttribute type="boolean" keyPath="showActionButton" value="NO"/>
-                                                                            </userDefinedRuntimeAttributes>
-                                                                        </button>
-                                                                        <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Bw8-Av-de6">
-                                                                            <rect key="frame" x="39" y="0.0" width="16" height="16"/>
-                                                                            <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyDown" image="NSStatusAvailable" id="Ms2-mQ-S6S"/>
-                                                                        </imageView>
-                                                                    </subviews>
-                                                                    <visibilityPriorities>
-                                                                        <integer value="1000"/>
-                                                                        <integer value="1000"/>
-                                                                        <integer value="1000"/>
-                                                                    </visibilityPriorities>
-                                                                    <customSpacing>
-                                                                        <real value="3.4028234663852886e+38"/>
-                                                                        <real value="3.4028234663852886e+38"/>
-                                                                        <real value="3.4028234663852886e+38"/>
-                                                                    </customSpacing>
-                                                                </stackView>
-                                                                <stackView distribution="fill" orientation="horizontal" alignment="centerY" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="aYW-KW-d10">
-                                                                    <rect key="frame" x="10" y="5" width="379" height="61"/>
-                                                                    <subviews>
-                                                                        <imageView horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="Oqi-sq-lFG">
-                                                                            <rect key="frame" x="0.0" y="6" width="50" height="50"/>
-                                                                            <constraints>
-                                                                                <constraint firstAttribute="width" constant="50" id="OcP-jm-bZl"/>
-                                                                                <constraint firstAttribute="height" priority="900" constant="50" id="gtH-0k-v5L"/>
-                                                                            </constraints>
-                                                                            <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyUpOrDown" id="mrm-RY-uqi"/>
-                                                                        </imageView>
-                                                                        <stackView orientation="vertical" alignment="leading" spacing="0.0" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="g5b-Ys-0LZ">
-                                                                            <rect key="frame" x="58" y="6" width="321" height="50"/>
-                                                                            <middleViews>
-                                                                                <textField focusRingType="none" verticalHuggingPriority="900" horizontalCompressionResistancePriority="250" misplaced="YES" translatesAutoresizingMaskIntoConstraints="NO" id="K1m-1T-h1l">
-                                                                                    <rect key="frame" x="-2" y="31" width="41" height="16"/>
-                                                                                    <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="&lt;dnl&gt;" allowsEditingTextAttributes="YES" id="SVA-bh-cUe">
-                                                                                        <font key="font" metaFont="systemSemibold" size="13"/>
-                                                                                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
-                                                                                        <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                                                    </textFieldCell>
-                                                                                </textField>
-                                                                                <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="NDE-WY-fgE">
-                                                                                    <rect key="frame" x="-2" y="17" width="35" height="14"/>
-                                                                                    <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="&lt;dnl&gt;" id="h6g-FG-nGh">
-                                                                                        <font key="font" metaFont="controlContent" size="11"/>
-                                                                                        <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
-                                                                                        <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                                                    </textFieldCell>
-                                                                                </textField>
-                                                                                <textField focusRingType="none" verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="JkL-bF-Me7">
-                                                                                    <rect key="frame" x="-2" y="3" width="35" height="14"/>
-                                                                                    <textFieldCell key="cell" lineBreakMode="truncatingTail" sendsActionOnEndEditing="YES" title="&lt;dnl&gt;" id="6YS-DP-XWA">
-                                                                                        <font key="font" metaFont="controlContent" size="11"/>
-                                                                                        <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
-                                                                                        <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                                                                    </textFieldCell>
-                                                                                </textField>
-                                                                            </middleViews>
-                                                                            <visibilityPriorities>
-                                                                                <integer value="1000"/>
-                                                                                <integer value="1000"/>
-                                                                                <integer value="1000"/>
-                                                                            </visibilityPriorities>
-                                                                            <customSpacing>
-                                                                                <real value="3.4028234663852886e+38"/>
-                                                                                <real value="3.4028234663852886e+38"/>
-                                                                                <real value="3.4028234663852886e+38"/>
-                                                                            </customSpacing>
-                                                                        </stackView>
-                                                                    </subviews>
-                                                                    <constraints>
-                                                                        <constraint firstItem="g5b-Ys-0LZ" firstAttribute="top" secondItem="aYW-KW-d10" secondAttribute="top" constant="5" id="wiw-RZ-8XZ"/>
-                                                                        <constraint firstAttribute="bottom" secondItem="g5b-Ys-0LZ" secondAttribute="bottom" constant="6" id="z5K-aw-euc"/>
-                                                                    </constraints>
-                                                                    <visibilityPriorities>
-                                                                        <integer value="1000"/>
-                                                                        <integer value="1000"/>
-                                                                    </visibilityPriorities>
-                                                                    <customSpacing>
-                                                                        <real value="3.4028234663852886e+38"/>
-                                                                        <real value="3.4028234663852886e+38"/>
-                                                                    </customSpacing>
-                                                                </stackView>
-                                                            </subviews>
-                                                            <constraints>
-                                                                <constraint firstItem="aYW-KW-d10" firstAttribute="leading" secondItem="c4D-Nt-dk9" secondAttribute="leading" constant="10" id="0Mk-1x-5cn"/>
-                                                                <constraint firstItem="5eq-hm-UOt" firstAttribute="leading" secondItem="K1m-1T-h1l" secondAttribute="trailing" constant="10" id="4lZ-9N-Gul"/>
-                                                                <constraint firstItem="hnT-Rb-bdR" firstAttribute="centerY" secondItem="Oqi-sq-lFG" secondAttribute="centerY" priority="250" id="H8e-qg-fK6"/>
-                                                                <constraint firstAttribute="trailing" secondItem="aYW-KW-d10" secondAttribute="trailing" id="Hii-Pa-KcE"/>
-                                                                <constraint firstItem="aYW-KW-d10" firstAttribute="centerY" secondItem="c4D-Nt-dk9" secondAttribute="centerY" id="XgV-bZ-9fY"/>
-                                                                <constraint firstItem="5eq-hm-UOt" firstAttribute="top" secondItem="c4D-Nt-dk9" secondAttribute="top" constant="4" id="fJw-3i-cUW"/>
-                                                                <constraint firstAttribute="bottom" secondItem="aYW-KW-d10" secondAttribute="bottom" constant="5" id="gAG-7i-hvV"/>
-                                                                <constraint firstItem="aYW-KW-d10" firstAttribute="top" secondItem="c4D-Nt-dk9" secondAttribute="top" constant="5" id="tpr-ij-0gd"/>
-                                                                <constraint firstAttribute="trailing" secondItem="xEj-uF-Wqu" secondAttribute="trailing" id="yHR-oP-E6l"/>
-                                                            </constraints>
-                                                            <connections>
-                                                                <outlet property="contentStackView" destination="aYW-KW-d10" id="wRK-n6-BjA"/>
-                                                                <outlet property="currentVersionTextField" destination="NDE-WY-fgE" id="dth-6g-C7b"/>
-                                                                <outlet property="dateTextField" destination="5eq-hm-UOt" id="BMW-MC-Pcn"/>
-                                                                <outlet property="imageView" destination="Oqi-sq-lFG" id="XXX-VF-qY9"/>
-                                                                <outlet property="leadingConstraint" destination="0Mk-1x-5cn" id="zCa-7J-0JT"/>
-                                                                <outlet property="nameTextField" destination="K1m-1T-h1l" id="VjW-hc-6Zq"/>
-                                                                <outlet property="newVersionTextField" destination="JkL-bF-Me7" id="0rh-Zg-BpN"/>
-                                                                <outlet property="supportStateImageView" destination="Bw8-Av-de6" id="9IP-nF-jXC"/>
-                                                                <outlet property="trailingConstraint" destination="yHR-oP-E6l" id="LTD-4L-0F0"/>
-                                                                <outlet property="updateButton" destination="hnT-Rb-bdR" id="BLC-h0-nRi"/>
-                                                            </connections>
-                                                        </tableCellView>
-                                                    </prototypeCellViews>
                                                 </tableColumn>
                                             </tableColumns>
                                             <connections>
@@ -889,170 +671,7 @@
                     <view key="view" id="d3c-S1-m3j">
                         <rect key="frame" x="0.0" y="0.0" width="452" height="296"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <visualEffectView wantsLayer="YES" blendingMode="withinWindow" material="headerView" state="followsWindowActiveState" translatesAutoresizingMaskIntoConstraints="NO" id="eIJ-dI-FWU">
-                                <rect key="frame" x="0.0" y="177" width="452" height="119"/>
-                                <subviews>
-                                    <stackView verifyAmbiguity="off" distribution="fill" orientation="horizontal" alignment="centerY" spacing="5" horizontalStackHuggingPriority="247.99998474121094" verticalStackHuggingPriority="248.99998474121094" horizontalHuggingPriority="249" verticalHuggingPriority="249" horizontalCompressionResistancePriority="749" verticalCompressionResistancePriority="748" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="eK7-6F-FDn">
-                                        <rect key="frame" x="20" y="15" width="412" height="64"/>
-                                        <subviews>
-                                            <imageView wantsLayer="YES" horizontalHuggingPriority="1000" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Y4U-TI-bJq">
-                                                <rect key="frame" x="0.0" y="0.0" width="64" height="64"/>
-                                                <constraints>
-                                                    <constraint firstAttribute="width" constant="64" id="Se1-u6-BQ1"/>
-                                                    <constraint firstAttribute="width" secondItem="Y4U-TI-bJq" secondAttribute="height" multiplier="1:1" id="aWq-WK-xqZ"/>
-                                                </constraints>
-                                                <imageCell key="cell" refusesFirstResponder="YES" alignment="left" imageScaling="proportionallyUpOrDown" id="gW4-ur-MIN"/>
-                                            </imageView>
-                                            <stackView distribution="fill" orientation="vertical" alignment="leading" spacing="0.0" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="lZx-W4-mBM">
-                                                <rect key="frame" x="69" y="9" width="283" height="47"/>
-                                                <subviews>
-                                                    <stackView distribution="fill" orientation="horizontal" alignment="firstBaseline" spacing="10" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" horizontalHuggingPriority="1000" verticalHuggingPriority="1000" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="QFd-sB-6dK">
-                                                        <rect key="frame" x="0.0" y="28" width="111" height="19"/>
-                                                        <subviews>
-                                                            <textField wantsLayer="YES" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="i3z-7y-cNC">
-                                                                <rect key="frame" x="-2" y="2" width="41" height="16"/>
-                                                                <textFieldCell key="cell" lineBreakMode="clipping" title="&lt;dnl&gt;" id="UPY-HP-f2p">
-                                                                    <font key="font" metaFont="systemSemibold" size="13"/>
-                                                                    <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
-                                                                    <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
-                                                                </textFieldCell>
-                                                            </textField>
-                                                            <button wantsLayer="YES" imageHugsTitle="YES" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="vZx-eE-eAD">
-                                                                <rect key="frame" x="47" y="0.0" width="64" height="19"/>
-                                                                <buttonCell key="cell" type="inline" title="&lt;dnl&gt;" bezelStyle="inline" image="NSStatusAvailable" imagePosition="leading" alignment="left" scrollable="YES" lineBreakMode="clipping" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="NvM-TY-Zhn" customClass="SupportStatusButtonCell" customModule="Latest" customModuleProvider="target">
-                                                                    <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                                                    <font key="font" metaFont="smallSystemBold"/>
-                                                                </buttonCell>
-                                                                <constraints>
-                                                                    <constraint firstAttribute="height" constant="19" id="x4G-44-WJ5"/>
-                                                                </constraints>
-                                                                <connections>
-                                                                    <segue destination="FG1-bm-xzA" kind="popover" identifier="presentSupportStateInfo" popoverAnchorView="vZx-eE-eAD" popoverBehavior="t" preferredEdge="maxY" id="zX0-ij-tHf"/>
-                                                                </connections>
-                                                            </button>
-                                                        </subviews>
-                                                        <visibilityPriorities>
-                                                            <integer value="1000"/>
-                                                            <integer value="1000"/>
-                                                        </visibilityPriorities>
-                                                        <customSpacing>
-                                                            <real value="3.4028234663852886e+38"/>
-                                                            <real value="3.4028234663852886e+38"/>
-                                                        </customSpacing>
-                                                    </stackView>
-                                                    <textField wantsLayer="YES" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Myo-SG-802" userLabel="App Version Text Field">
-                                                        <rect key="frame" x="-2" y="14" width="35" height="14"/>
-                                                        <textFieldCell key="cell" lineBreakMode="clipping" title="&lt;dnl&gt;" id="uWn-a0-oM2">
-                                                            <font key="font" metaFont="controlContent" size="11"/>
-                                                            <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
-                                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
-                                                        </textFieldCell>
-                                                    </textField>
-                                                    <textField wantsLayer="YES" focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="bCy-gi-UaH">
-                                                        <rect key="frame" x="-2" y="0.0" width="35" height="14"/>
-                                                        <textFieldCell key="cell" lineBreakMode="clipping" title="&lt;dnl&gt;" id="6va-ld-AXD">
-                                                            <font key="font" metaFont="controlContent" size="11"/>
-                                                            <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
-                                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
-                                                        </textFieldCell>
-                                                    </textField>
-                                                </subviews>
-                                                <visibilityPriorities>
-                                                    <integer value="1000"/>
-                                                    <integer value="1000"/>
-                                                    <integer value="1000"/>
-                                                </visibilityPriorities>
-                                                <customSpacing>
-                                                    <real value="3.4028234663852886e+38"/>
-                                                    <real value="3.4028234663852886e+38"/>
-                                                    <real value="3.4028234663852886e+38"/>
-                                                </customSpacing>
-                                            </stackView>
-                                            <stackView distribution="fill" orientation="vertical" alignment="trailing" spacing="5" horizontalStackHuggingPriority="249.99998474121094" verticalStackHuggingPriority="249.99998474121094" horizontalHuggingPriority="1000" verticalHuggingPriority="1000" detachesHiddenViews="YES" translatesAutoresizingMaskIntoConstraints="NO" id="4uE-dW-3UA">
-                                                <rect key="frame" x="357" y="21" width="55" height="36"/>
-                                                <subviews>
-                                                    <button wantsLayer="YES" horizontalHuggingPriority="1000" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="n5Y-7Z-cEd" customClass="UpdateButton" customModule="Latest" customModuleProvider="target">
-                                                        <rect key="frame" x="-7" y="9" width="69" height="32"/>
-                                                        <buttonCell key="cell" type="push" title="&lt;dnl&gt;" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="QRR-k0-TZ4" customClass="UpdateButtonCell" customModule="Latest" customModuleProvider="target">
-                                                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
-                                                            <font key="font" metaFont="system"/>
-                                                        </buttonCell>
-                                                        <userDefinedRuntimeAttributes>
-                                                            <userDefinedRuntimeAttribute type="boolean" keyPath="showActionButton" value="YES"/>
-                                                        </userDefinedRuntimeAttributes>
-                                                    </button>
-                                                    <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="1m1-dh-wzF">
-                                                        <rect key="frame" x="-2" y="0.0" width="59" height="11"/>
-                                                        <textFieldCell key="cell" alignment="center" title="&lt;dnl&gt;" id="V9u-cb-GDY">
-                                                            <font key="font" metaFont="miniSystem"/>
-                                                            <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
-                                                            <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
-                                                        </textFieldCell>
-                                                    </textField>
-                                                </subviews>
-                                                <constraints>
-                                                    <constraint firstAttribute="width" secondItem="n5Y-7Z-cEd" secondAttribute="width" priority="500" id="Agg-Kr-X0m"/>
-                                                    <constraint firstItem="1m1-dh-wzF" firstAttribute="centerX" secondItem="n5Y-7Z-cEd" secondAttribute="centerX" priority="300" id="t6T-JT-LO8"/>
-                                                    <constraint firstAttribute="trailing" secondItem="n5Y-7Z-cEd" secondAttribute="trailing" id="tiE-Oe-bT6"/>
-                                                </constraints>
-                                                <visibilityPriorities>
-                                                    <integer value="1000"/>
-                                                    <integer value="1000"/>
-                                                </visibilityPriorities>
-                                                <customSpacing>
-                                                    <real value="3.4028234663852886e+38"/>
-                                                    <real value="3.4028234663852886e+38"/>
-                                                </customSpacing>
-                                            </stackView>
-                                        </subviews>
-                                        <constraints>
-                                            <constraint firstItem="n5Y-7Z-cEd" firstAttribute="top" secondItem="Y4U-TI-bJq" secondAttribute="top" constant="7" id="A51-mf-TcJ"/>
-                                        </constraints>
-                                        <visibilityPriorities>
-                                            <integer value="1000"/>
-                                            <integer value="1000"/>
-                                            <integer value="1000"/>
-                                        </visibilityPriorities>
-                                        <customSpacing>
-                                            <real value="3.4028234663852886e+38"/>
-                                            <real value="3.4028234663852886e+38"/>
-                                            <real value="3.4028234663852886e+38"/>
-                                        </customSpacing>
-                                    </stackView>
-                                    <box verticalHuggingPriority="750" boxType="separator" translatesAutoresizingMaskIntoConstraints="NO" id="LmN-p8-kx5">
-                                        <rect key="frame" x="0.0" y="-2" width="452" height="5"/>
-                                    </box>
-                                </subviews>
-                                <constraints>
-                                    <constraint firstAttribute="trailing" secondItem="LmN-p8-kx5" secondAttribute="trailing" id="6gI-bo-lEU"/>
-                                    <constraint firstItem="eK7-6F-FDn" firstAttribute="leading" secondItem="eIJ-dI-FWU" secondAttribute="leading" constant="20" id="BAc-jX-mPZ"/>
-                                    <constraint firstAttribute="bottom" secondItem="LmN-p8-kx5" secondAttribute="bottom" id="EAM-Vu-Mjn"/>
-                                    <constraint firstItem="eK7-6F-FDn" firstAttribute="top" secondItem="eIJ-dI-FWU" secondAttribute="top" constant="40" placeholder="YES" id="RMM-vi-4sB"/>
-                                    <constraint firstItem="LmN-p8-kx5" firstAttribute="leading" secondItem="eIJ-dI-FWU" secondAttribute="leading" id="aqd-zt-no0"/>
-                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="400" id="fnm-I8-FXw"/>
-                                    <constraint firstAttribute="trailing" secondItem="eK7-6F-FDn" secondAttribute="trailing" constant="20" symbolic="YES" id="hkn-Gc-IzT"/>
-                                    <constraint firstAttribute="bottom" secondItem="eK7-6F-FDn" secondAttribute="bottom" constant="15" id="qqs-K3-9Yl"/>
-                                </constraints>
-                            </visualEffectView>
-                        </subviews>
-                        <constraints>
-                            <constraint firstAttribute="trailing" secondItem="eIJ-dI-FWU" secondAttribute="trailing" id="VlB-WG-qXQ"/>
-                            <constraint firstItem="eIJ-dI-FWU" firstAttribute="top" secondItem="d3c-S1-m3j" secondAttribute="top" id="Xg7-6s-qdr"/>
-                            <constraint firstItem="eIJ-dI-FWU" firstAttribute="leading" secondItem="d3c-S1-m3j" secondAttribute="leading" id="wLv-0U-ihb"/>
-                        </constraints>
                     </view>
-                    <connections>
-                        <outlet property="appDateTextField" destination="bCy-gi-UaH" id="T5s-M0-fJA"/>
-                        <outlet property="appIconImageView" destination="Y4U-TI-bJq" id="nVx-fR-zF3"/>
-                        <outlet property="appInfoBackgroundView" destination="eIJ-dI-FWU" id="z88-WV-2hU"/>
-                        <outlet property="appInfoContentView" destination="eK7-6F-FDn" id="enY-AO-ooj"/>
-                        <outlet property="appNameTextField" destination="i3z-7y-cNC" id="JLS-lq-Df0"/>
-                        <outlet property="appVersionTextField" destination="Myo-SG-802" id="qvd-ps-deD"/>
-                        <outlet property="externalUpdateLabel" destination="1m1-dh-wzF" id="onu-CG-PbP"/>
-                        <outlet property="supportStateButton" destination="vZx-eE-eAD" id="EcX-To-DQE"/>
-                        <outlet property="updateButton" destination="n5Y-7Z-cEd" id="qFs-Dh-mdW"/>
-                    </connections>
                 </viewController>
                 <customObject id="fhi-aa-PXT" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -1061,7 +680,7 @@
         <!--Support Status Info View Controller-->
         <scene sceneID="s4I-BI-F75">
             <objects>
-                <viewController id="FG1-bm-xzA" customClass="SupportStatusInfoViewController" customModule="Latest" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController storyboardIdentifier="SupportStatusInfoViewController" id="FG1-bm-xzA" customClass="SupportStatusInfoViewController" customModule="Latest" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" horizontalHuggingPriority="1000" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="z9I-Pr-VMQ">
                         <rect key="frame" x="0.0" y="0.0" width="325" height="92"/>
                         <subviews>
@@ -1304,125 +923,12 @@
         <scene sceneID="d1P-e9-H2I">
             <objects>
                 <viewController title="General" showSeguePresentationStyle="single" id="JNL-bS-gzr" customClass="GeneralSettingsViewController" customModule="Latest" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" misplaced="YES" id="4Hf-JC-45B">
+                    <view key="view" id="4Hf-JC-45B">
                         <rect key="frame" x="0.0" y="0.0" width="440" height="168"/>
                         <autoresizingMask key="autoresizingMask"/>
-                        <subviews>
-                            <gridView horizontalHuggingPriority="1000" verticalHuggingPriority="1000" xPlacement="leading" yPlacement="top" rowAlignment="firstBaseline" translatesAutoresizingMaskIntoConstraints="NO" id="crg-Gw-gZ5">
-                                <rect key="frame" x="20" y="20" width="400" height="120"/>
-                                <constraints>
-                                    <constraint firstItem="wFA-25-IF0" firstAttribute="leading" secondItem="Kg6-de-pO8" secondAttribute="leading" id="NZc-9d-pHq"/>
-                                    <constraint firstItem="Kg6-de-pO8" firstAttribute="leading" secondItem="cHy-Zs-llx" secondAttribute="leading" constant="20" id="kQk-rf-nIe"/>
-                                    <constraint firstAttribute="width" constant="400" id="tQU-4c-Pvd"/>
-                                </constraints>
-                                <rows>
-                                    <gridRow rowAlignment="none" id="AG2-lk-oHh"/>
-                                    <gridRow id="mkf-7m-YLP"/>
-                                    <gridRow id="Kfw-oY-iJg"/>
-                                    <gridRow id="xdM-ZL-dNR"/>
-                                </rows>
-                                <columns>
-                                    <gridColumn xPlacement="trailing" id="dMS-4w-aVX"/>
-                                    <gridColumn xPlacement="trailing" id="XhW-KT-4zm"/>
-                                </columns>
-                                <gridCells>
-                                    <gridCell row="AG2-lk-oHh" column="dMS-4w-aVX" id="WjR-3P-sJ9">
-                                        <textField key="contentView" focusRingType="none" horizontalHuggingPriority="1000" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="14O-gW-rim">
-                                            <rect key="frame" x="-2" y="104" width="52" height="16"/>
-                                            <textFieldCell key="cell" lineBreakMode="clipping" title="Include:" id="Aeb-LJ-TzL">
-                                                <font key="font" usesAppearanceFont="YES"/>
-                                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
-                                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
-                                            </textFieldCell>
-                                        </textField>
-                                    </gridCell>
-                                    <gridCell row="AG2-lk-oHh" column="XhW-KT-4zm" id="R3U-J6-Ami">
-                                        <button key="contentView" horizontalHuggingPriority="750" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="cHy-Zs-llx">
-                                            <rect key="frame" x="52" y="103" width="348" height="18"/>
-                                            <buttonCell key="cell" type="check" title="Apps with limited support" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="Ntm-I4-heJ">
-                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
-                                                <font key="font" metaFont="system"/>
-                                            </buttonCell>
-                                            <connections>
-                                                <binding destination="JNL-bS-gzr" name="value" keyPath="self.includeAppsWithLimitedSupport" id="ZeZ-4C-7HF"/>
-                                            </connections>
-                                        </button>
-                                    </gridCell>
-                                    <gridCell row="mkf-7m-YLP" column="dMS-4w-aVX" id="jlX-DI-hqS"/>
-                                    <gridCell row="mkf-7m-YLP" column="XhW-KT-4zm" id="VBO-5W-952">
-                                        <customView key="contentView" translatesAutoresizingMaskIntoConstraints="NO" id="2nL-Vc-MEo">
-                                            <rect key="frame" x="54" y="42" width="346" height="56"/>
-                                            <subviews>
-                                                <textField focusRingType="none" horizontalHuggingPriority="1000" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="500" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Kg6-de-pO8">
-                                                    <rect key="frame" x="18" y="0.0" width="330" height="56"/>
-                                                    <textFieldCell key="cell" id="rG3-x9-kec">
-                                                        <font key="font" metaFont="smallSystem"/>
-                                                        <string key="title">List apps with limited support. Update information may be outdated or inaccurate, and updates cannot be performed directly in Latest.
-</string>
-                                                        <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
-                                                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
-                                                    </textFieldCell>
-                                                </textField>
-                                            </subviews>
-                                            <constraints>
-                                                <constraint firstAttribute="trailing" secondItem="Kg6-de-pO8" secondAttribute="trailing" id="0WO-Kc-vEC"/>
-                                                <constraint firstItem="Kg6-de-pO8" firstAttribute="top" secondItem="2nL-Vc-MEo" secondAttribute="top" id="mw6-pD-drA"/>
-                                                <constraint firstAttribute="bottom" secondItem="Kg6-de-pO8" secondAttribute="bottom" id="yC4-oP-zN3"/>
-                                            </constraints>
-                                        </customView>
-                                    </gridCell>
-                                    <gridCell row="Kfw-oY-iJg" column="dMS-4w-aVX" id="RjP-hG-NjI"/>
-                                    <gridCell row="Kfw-oY-iJg" column="XhW-KT-4zm" id="xGd-Az-tbD">
-                                        <button key="contentView" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="iZa-ii-6NG">
-                                            <rect key="frame" x="52" y="19" width="348" height="18"/>
-                                            <buttonCell key="cell" type="check" title="Unsupported apps" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="HfB-8a-u7P">
-                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
-                                                <font key="font" metaFont="system"/>
-                                            </buttonCell>
-                                            <connections>
-                                                <binding destination="JNL-bS-gzr" name="value" keyPath="self.includeUnsupportedApps" id="wTc-jg-0oJ"/>
-                                            </connections>
-                                        </button>
-                                    </gridCell>
-                                    <gridCell row="xdM-ZL-dNR" column="dMS-4w-aVX" id="hds-Oa-hCN"/>
-                                    <gridCell row="xdM-ZL-dNR" column="XhW-KT-4zm" id="KL2-1h-1lj">
-                                        <customView key="contentView" translatesAutoresizingMaskIntoConstraints="NO" id="ffT-8D-RuJ">
-                                            <rect key="frame" x="54" y="0.0" width="346" height="14"/>
-                                            <subviews>
-                                                <textField focusRingType="none" horizontalHuggingPriority="5" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="500" verticalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="wFA-25-IF0">
-                                                    <rect key="frame" x="18" y="0.0" width="330" height="14"/>
-                                                    <textFieldCell key="cell" title="Show apps without any available update information." id="Mdn-MF-57Q">
-                                                        <font key="font" metaFont="smallSystem"/>
-                                                        <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
-                                                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
-                                                    </textFieldCell>
-                                                </textField>
-                                            </subviews>
-                                            <constraints>
-                                                <constraint firstItem="wFA-25-IF0" firstAttribute="top" secondItem="ffT-8D-RuJ" secondAttribute="top" id="Orc-Hw-cTO"/>
-                                                <constraint firstAttribute="trailing" secondItem="wFA-25-IF0" secondAttribute="trailing" id="UY2-EW-LjW"/>
-                                                <constraint firstAttribute="bottom" secondItem="wFA-25-IF0" secondAttribute="bottom" id="s6A-nu-UyJ"/>
-                                            </constraints>
-                                        </customView>
-                                    </gridCell>
-                                </gridCells>
-                            </gridView>
-                        </subviews>
-                        <constraints>
-                            <constraint firstAttribute="bottom" secondItem="crg-Gw-gZ5" secondAttribute="bottom" constant="20" symbolic="YES" id="k4U-VR-rMz"/>
-                            <constraint firstItem="crg-Gw-gZ5" firstAttribute="top" secondItem="4Hf-JC-45B" secondAttribute="top" constant="20" symbolic="YES" id="kh5-R2-oHV"/>
-                            <constraint firstItem="crg-Gw-gZ5" firstAttribute="leading" secondItem="4Hf-JC-45B" secondAttribute="leading" constant="20" symbolic="YES" id="tcN-Ue-Dgt"/>
-                            <constraint firstAttribute="trailing" secondItem="crg-Gw-gZ5" secondAttribute="trailing" constant="20" symbolic="YES" id="unh-aR-t5g"/>
-                        </constraints>
                     </view>
-                    <connections>
-                        <outlet property="animatingBottomConstraint" destination="k4U-VR-rMz" id="zB1-BE-eSB"/>
-                        <outlet property="animatingTrailingConstraint" destination="unh-aR-t5g" id="aXT-Rg-kTg"/>
-                        <outlet property="gridView" destination="crg-Gw-gZ5" id="LtG-rd-Vw1"/>
-                    </connections>
                 </viewController>
                 <customObject id="P9G-Ah-AWe" userLabel="First Responder" customClass="NSResponder" sceneMemberID="firstResponder"/>
-                <userDefaultsController representsSharedInstance="YES" id="K4d-o1-apG"/>
             </objects>
             <point key="canvasLocation" x="2340" y="76.5"/>
         </scene>

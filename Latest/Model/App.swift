@@ -256,6 +256,16 @@ extension App {
 			}
 		}
 		
+		/// The version of the app present on the computer, without any description.
+		var currentVersion: String {
+			return rawCurrent
+		}
+		
+		/// The newest version available for the app, without any description.
+		var newVersion: String? {
+			return rawNew
+		}
+		
 		fileprivate var rawCurrent: String
 		fileprivate var rawNew: String?
 		

@@ -108,9 +108,6 @@
 /* The source name for apps checked via the Homebrew package manager. */
 "HomebrewSource" = "Homebrew";
 
-/* An explanatory text indicating where the update will be performed. The placeholder will be filled with the name of the external updater (App Store, App Name). The text will appear below the Update button, so that it reads: "Update in XY" */
-"ExternalUpdateActionWithAppName" = "u %@";
-
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
 "ExternalUpdateAction" = "Aktualiziraj u %@";
 "UnsupportedLabel" = "Nepodržano";
@@ -124,3 +121,21 @@
 "LimitedSupportDescription" = "Informacije o novim verzijama su općenito dostupne ali mogu biti zastarjele ili netočne. Aktualiziranja se ne mogu izvršiti ovdje.";
 "FullSupportDescription" = "Potpuno podržano. Pouzdane informacije o verziji su dostupne i aktualiziranja se mogu sprovesti izravno unutar aplikacije.\n\nAko prikazane informacije o verziji nisu točne, slobodno napiši izvještaj o problemu.";
 "CombinedVersionFormat" = "Verzija: %1$@ → %2$@";
+
+/* Action to update all apps that can be updated from within Latest. */
+"UpdateAllAction" = "Aktualiziraj sve";
+
+/* Action to check all apps for updates again. Used as label of the toolbar button. */
+"ReloadAction" = "Učitaj ponovo";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "Aplikacije s ograničenom podrškom";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "Prikaži popis aplikacija s ograničenom podrškom. Informacije o novim verzijama mogu biti zastarjele ili netočne i aktualiziranja se ne mogu izvršiti izravno u aplikaciji „Najnovije”.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "Nepodržane aplikacije";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "Prikaži aplikacije koje nemaju informacije o novim verzijama.";

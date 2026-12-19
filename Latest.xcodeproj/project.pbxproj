@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		993A60EE328D2B26702C4035 /* InterfaceSnapshotTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31F1DE6345423B41B655D7D5 /* InterfaceSnapshotTest.swift */; };
+		D033D57345589ED9C6779B83 /* SettingsFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9765B3BBA73B88740B589339 /* SettingsFormView.swift */; };
+		834B260C856990939B6D0258 /* AppInfoHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 452E7A9E4E705A23C2335F59 /* AppInfoHeaderView.swift */; };
+		3BE0134E5D6F8409AA4E7942 /* SectionHeaderCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 050985F8E33FC00557D2600D /* SectionHeaderCellView.swift */; };
+		D6946E07EADFA27CC4EC36E7 /* AppRowCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EC19A2A29240378A78C5236 /* AppRowCellView.swift */; };
+		400E6551033D6613C722FAAE /* UpdateProgressDescription.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33BA460BCE613AAD7C3E0618 /* UpdateProgressDescription.swift */; };
+		9B00DF5CD693A47BBB51297A /* CapsuleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0BC21379A52BEB29ECCF18 /* CapsuleButton.swift */; };
 		00CE39A24C2F4C7B3A3ADCEC /* UpdateRepositoryEntryTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20FAD00EC605B90CA03FEC99 /* UpdateRepositoryEntryTest.swift */; };
 		CC3A352B88E0D87C5D9686D9 /* ElectronUpdateFeedTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65BFD2938D1C0704529A24DF /* ElectronUpdateFeedTest.swift */; };
 		02DACABE4231912F606515F1 /* HomebrewUpdateOperation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 729E12AE898226E7FC1392B5 /* HomebrewUpdateOperation.swift */; };
@@ -16,7 +23,6 @@
 		3F450B83D88AB35EE2EB3B80 /* AppUpdateStateTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12312A786E3EF9DFB156D361 /* AppUpdateStateTest.swift */; };
 		E598CE699B365F8C918E789E /* UpdateNotifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E84AC5A8097A4CA54C8B5F3 /* UpdateNotifier.swift */; };
 		FA57915CC798B7BDAF928CAD /* ScheduledUpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0551FE582336590E4005CBAD /* ScheduledUpdateChecker.swift */; };
-		50037513245EA9FA00D3BB0D /* UpdateGroupCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50037512245EA9FA00D3BB0D /* UpdateGroupCellView.swift */; };
 		501EA9821EB1BA4400D05821 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 501EA9841EB1BA4400D05821 /* Localizable.strings */; };
 		501EA98A1EB1BD8B00D05821 /* Localizable.stringsdict in Resources */ = {isa = PBXBuildFile; fileRef = 501EA98C1EB1BD8B00D05821 /* Localizable.stringsdict */; };
 		501EF8ED2B9A665A00F0D759 /* BundleCollector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 501EF8EC2B9A665A00F0D759 /* BundleCollector.swift */; };
@@ -47,17 +53,12 @@
 		5073753F278998A300F371D8 /* AppLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5073753E278998A300F371D8 /* AppLibrary.swift */; };
 		507375572789AB0300F371D8 /* AppListSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 507375562789AB0300F371D8 /* AppListSnapshot.swift */; };
 		50737559278B0A7400F371D8 /* AppListSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50737558278B0A7400F371D8 /* AppListSettings.swift */; };
-		508323E3257824AA000BBA13 /* DisplayLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508323E0257824A9000BBA13 /* DisplayLink.swift */; };
-		508323E4257824AA000BBA13 /* UpdateButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508323E1257824A9000BBA13 /* UpdateButton.swift */; };
-		508323E5257824AA000BBA13 /* UpdateButtonCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508323E2257824AA000BBA13 /* UpdateButtonCell.swift */; };
 		5087CD2D22F6E06B0013354C /* SparkleUpdateOperation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5087CD2C22F6E06B0013354C /* SparkleUpdateOperation.swift */; };
-		508A40552D56962400A02DF1 /* SupportStatusButtonCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 508A40542D56961400A02DF1 /* SupportStatusButtonCell.swift */; };
 		5093EF9C2B913A1C0041E6C1 /* AppDirectoryCellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5093EF9B2B913A1C0041E6C1 /* AppDirectoryCellView.swift */; };
 		509512141FF362A1003D2D7F /* Version.swift in Sources */ = {isa = PBXBuildFile; fileRef = 509512101FF362A1003D2D7F /* Version.swift */; };
 		509512151FF362A1003D2D7F /* Update.swift in Sources */ = {isa = PBXBuildFile; fileRef = 509512111FF362A1003D2D7F /* Update.swift */; };
 		509512221FF36301003D2D7F /* Bundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5095121F1FF36301003D2D7F /* Bundle.swift */; };
 		509512281FF3631D003D2D7F /* UpdateCheckCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 509512251FF3631D003D2D7F /* UpdateCheckCoordinator.swift */; };
-		509512301FF36378003D2D7F /* UpdateCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5095122F1FF36378003D2D7F /* UpdateCell.swift */; };
 		509512331FF36380003D2D7F /* ReleaseNotesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 509512311FF36380003D2D7F /* ReleaseNotesViewController.swift */; };
 		509512341FF36380003D2D7F /* UpdateTableViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 509512321FF36380003D2D7F /* UpdateTableViewController.swift */; };
 		509512361FF36388003D2D7F /* MainWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 509512351FF36388003D2D7F /* MainWindowController.swift */; };
@@ -102,6 +103,13 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		31F1DE6345423B41B655D7D5 /* InterfaceSnapshotTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterfaceSnapshotTest.swift; sourceTree = "<group>"; };
+		9765B3BBA73B88740B589339 /* SettingsFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsFormView.swift; sourceTree = "<group>"; };
+		452E7A9E4E705A23C2335F59 /* AppInfoHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfoHeaderView.swift; sourceTree = "<group>"; };
+		050985F8E33FC00557D2600D /* SectionHeaderCellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SectionHeaderCellView.swift; sourceTree = "<group>"; };
+		1EC19A2A29240378A78C5236 /* AppRowCellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRowCellView.swift; sourceTree = "<group>"; };
+		33BA460BCE613AAD7C3E0618 /* UpdateProgressDescription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateProgressDescription.swift; sourceTree = "<group>"; };
+		AA0BC21379A52BEB29ECCF18 /* CapsuleButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapsuleButton.swift; sourceTree = "<group>"; };
 		20FAD00EC605B90CA03FEC99 /* UpdateRepositoryEntryTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateRepositoryEntryTest.swift; sourceTree = "<group>"; };
 		65BFD2938D1C0704529A24DF /* ElectronUpdateFeedTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElectronUpdateFeedTest.swift; sourceTree = "<group>"; };
 		729E12AE898226E7FC1392B5 /* HomebrewUpdateOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomebrewUpdateOperation.swift; sourceTree = "<group>"; };
@@ -115,7 +123,6 @@
 		29A88F89296B7DC2000A5EDE /* fa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fa; path = fa.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		29A88F8A296B7DC2000A5EDE /* fa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = fa; path = fa.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
 		29A88F8B296B7DC2000A5EDE /* fa */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fa; path = fa.lproj/Localizable.strings; sourceTree = "<group>"; };
-		50037512245EA9FA00D3BB0D /* UpdateGroupCellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateGroupCellView.swift; sourceTree = "<group>"; };
 		5009D5D727F4FF9A00CBDBE6 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Main.strings; sourceTree = "<group>"; };
 		500A89272924F91C004008F6 /* nb */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nb; path = nb.lproj/Main.strings; sourceTree = "<group>"; };
 		500A89282924F91C004008F6 /* nb */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nb; path = nb.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -223,11 +230,7 @@
 		507AEF05284E0F1500A5CCBC /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		507AEF06284E0F1800A5CCBC /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.stringsdict; name = ru; path = ru.lproj/Localizable.stringsdict; sourceTree = "<group>"; };
 		507AEF07284E0F1D00A5CCBC /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
-		508323E0257824A9000BBA13 /* DisplayLink.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DisplayLink.swift; sourceTree = "<group>"; };
-		508323E1257824A9000BBA13 /* UpdateButton.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UpdateButton.swift; sourceTree = "<group>"; };
-		508323E2257824AA000BBA13 /* UpdateButtonCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UpdateButtonCell.swift; sourceTree = "<group>"; };
 		5087CD2C22F6E06B0013354C /* SparkleUpdateOperation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SparkleUpdateOperation.swift; sourceTree = "<group>"; };
-		508A40542D56961400A02DF1 /* SupportStatusButtonCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportStatusButtonCell.swift; sourceTree = "<group>"; };
 		5093EF9B2B913A1C0041E6C1 /* AppDirectoryCellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDirectoryCellView.swift; sourceTree = "<group>"; };
 		5094821C27C19E4A00EC6B6B /* CFBundle_Private.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CFBundle_Private.h; sourceTree = "<group>"; };
 		5094823327C19F5800EC6B6B /* Latest Bridging_Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Latest Bridging_Header.h"; sourceTree = "<group>"; };
@@ -235,7 +238,6 @@
 		509512111FF362A1003D2D7F /* Update.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Update.swift; sourceTree = "<group>"; };
 		5095121F1FF36301003D2D7F /* Bundle.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Bundle.swift; sourceTree = "<group>"; };
 		509512251FF3631D003D2D7F /* UpdateCheckCoordinator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = UpdateCheckCoordinator.swift; path = Latest/Model/UpdateCheckCoordinator.swift; sourceTree = SOURCE_ROOT; };
-		5095122F1FF36378003D2D7F /* UpdateCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UpdateCell.swift; sourceTree = "<group>"; };
 		509512311FF36380003D2D7F /* ReleaseNotesViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ReleaseNotesViewController.swift; sourceTree = "<group>"; };
 		509512321FF36380003D2D7F /* UpdateTableViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UpdateTableViewController.swift; sourceTree = "<group>"; };
 		509512351FF36388003D2D7F /* MainWindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MainWindowController.swift; sourceTree = "<group>"; };
@@ -506,6 +508,7 @@
 		5058BA36211F9F49003F332B /* Release Notes */ = {
 			isa = PBXGroup;
 			children = (
+				452E7A9E4E705A23C2335F59 /* AppInfoHeaderView.swift */,
 				506A77152D6099E700A69579 /* SupportState */,
 				509512311FF36380003D2D7F /* ReleaseNotesViewController.swift */,
 				502929F8212062A100F00D1C /* Controller */,
@@ -517,7 +520,6 @@
 			isa = PBXGroup;
 			children = (
 				506A77162D6099F400A69579 /* SupportStatusInfoViewController.swift */,
-				508A40542D56961400A02DF1 /* SupportStatusButtonCell.swift */,
 			);
 			path = SupportState;
 			sourceTree = "<group>";
@@ -535,8 +537,7 @@
 		508323C825782483000BBA13 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				508323E1257824A9000BBA13 /* UpdateButton.swift */,
-				508323E2257824AA000BBA13 /* UpdateButtonCell.swift */,
+				AA0BC21379A52BEB29ECCF18 /* CapsuleButton.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -544,7 +545,7 @@
 		508323DF25782490000BBA13 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
-				508323E0257824A9000BBA13 /* DisplayLink.swift */,
+				33BA460BCE613AAD7C3E0618 /* UpdateProgressDescription.swift */,
 			);
 			path = Utilities;
 			sourceTree = "<group>";
@@ -655,6 +656,7 @@
 		50C59D6A2D1F1AEE005BC36B /* General */ = {
 			isa = PBXGroup;
 			children = (
+				9765B3BBA73B88740B589339 /* SettingsFormView.swift */,
 				50C59D6C2D1F54B5005BC36B /* GeneralSettingsViewController.swift */,
 			);
 			path = General;
@@ -672,6 +674,7 @@
 		50C81D6A1FBADC5900324C2E /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				31F1DE6345423B41B655D7D5 /* InterfaceSnapshotTest.swift */,
 				20FAD00EC605B90CA03FEC99 /* UpdateRepositoryEntryTest.swift */,
 				65BFD2938D1C0704529A24DF /* ElectronUpdateFeedTest.swift */,
 				12312A786E3EF9DFB156D361 /* AppUpdateStateTest.swift */,
@@ -724,9 +727,9 @@
 		50DAEF4221047F1300B32E8A /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				5095122F1FF36378003D2D7F /* UpdateCell.swift */,
+				050985F8E33FC00557D2600D /* SectionHeaderCellView.swift */,
+				1EC19A2A29240378A78C5236 /* AppRowCellView.swift */,
 				50DAEF4321047FA900B32E8A /* UpdateItemView.swift */,
-				50037512245EA9FA00D3BB0D /* UpdateGroupCellView.swift */,
 				50B5A50321246E2500E96AEC /* UpdateGroupRowView.swift */,
 				506DF7772125580400D792FC /* UpdateTableView.swift */,
 			);
@@ -965,6 +968,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D033D57345589ED9C6779B83 /* SettingsFormView.swift in Sources */,
+				834B260C856990939B6D0258 /* AppInfoHeaderView.swift in Sources */,
+				3BE0134E5D6F8409AA4E7942 /* SectionHeaderCellView.swift in Sources */,
+				D6946E07EADFA27CC4EC36E7 /* AppRowCellView.swift in Sources */,
+				400E6551033D6613C722FAAE /* UpdateProgressDescription.swift in Sources */,
+				9B00DF5CD693A47BBB51297A /* CapsuleButton.swift in Sources */,
 				02DACABE4231912F606515F1 /* HomebrewUpdateOperation.swift in Sources */,
 				7A0D9AA9EEEE51B6F428142A /* Homebrew.swift in Sources */,
 				FC56512779F2C7A4DC866730 /* ElectronCheckerOperation.swift in Sources */,
@@ -976,15 +985,12 @@
 				50737559278B0A7400F371D8 /* AppListSettings.swift in Sources */,
 				504FB4A92B76CA28009C73E9 /* UpdateCheckSettings.swift in Sources */,
 				509512361FF36388003D2D7F /* MainWindowController.swift in Sources */,
-				508323E4257824AA000BBA13 /* UpdateButton.swift in Sources */,
 				50BEF14C2AC2CB110052C417 /* WebContentLoader.swift in Sources */,
 				50BEF14E2AC972B40052C417 /* UpdateRepository.swift in Sources */,
 				50B5A50421246E2500E96AEC /* UpdateGroupRowView.swift in Sources */,
 				5058E9C327863FC80028F564 /* App.swift in Sources */,
 				50C59D692D1F182B005BC36B /* SettingsTabViewController.swift in Sources */,
 				509512221FF36301003D2D7F /* Bundle.swift in Sources */,
-				508323E3257824AA000BBA13 /* DisplayLink.swift in Sources */,
-				508A40552D56962400A02DF1 /* SupportStatusButtonCell.swift in Sources */,
 				5058BA3A21202BA7003F332B /* IconCache.swift in Sources */,
 				5040D45C28DBB753009BF379 /* HomebrewCheckerOperation.swift in Sources */,
 				5093EF9C2B913A1C0041E6C1 /* AppDirectoryCellView.swift in Sources */,
@@ -1000,7 +1006,6 @@
 				50ACE3F221D58DAD002FB72D /* UpdateTableView+Search.swift in Sources */,
 				502929EF2120621B00F00D1C /* ReleaseNotesTextViewController.swift in Sources */,
 				501EF8EF2B9A77B400F0D759 /* AppDirectory.swift in Sources */,
-				508323E5257824AA000BBA13 /* UpdateButtonCell.swift in Sources */,
 				509512331FF36380003D2D7F /* ReleaseNotesViewController.swift in Sources */,
 				502929FB21206BC800F00D1C /* ReleaseNotesContentProtocol.swift in Sources */,
 				5039DE8B22CA39ED0088B39B /* StatefulOperation.swift in Sources */,
@@ -1017,10 +1022,8 @@
 				50BBF3FF2B21120200AB4D26 /* UpdateRepository+Entry.swift in Sources */,
 				5039DE8522CA396F0088B39B /* UpdateQueue.swift in Sources */,
 				50DAEF4421047FA900B32E8A /* UpdateItemView.swift in Sources */,
-				50037513245EA9FA00D3BB0D /* UpdateGroupCellView.swift in Sources */,
 				50DAEF4021047E5100B32E8A /* UpdateTableView+TouchBar.swift in Sources */,
 				506DF7782125580400D792FC /* UpdateTableView.swift in Sources */,
-				509512301FF36378003D2D7F /* UpdateCell.swift in Sources */,
 				50366E5227DFD14100D4E247 /* Source.swift in Sources */,
 				50B016982C38986300590339 /* AppDirectoryStore.swift in Sources */,
 				509512151FF362A1003D2D7F /* Update.swift in Sources */,
@@ -1036,6 +1039,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				993A60EE328D2B26702C4035 /* InterfaceSnapshotTest.swift in Sources */,
 				00CE39A24C2F4C7B3A3ADCEC /* UpdateRepositoryEntryTest.swift in Sources */,
 				CC3A352B88E0D87C5D9686D9 /* ElectronUpdateFeedTest.swift in Sources */,
 				3F450B83D88AB35EE2EB3B80 /* AppUpdateStateTest.swift in Sources */,

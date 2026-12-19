@@ -108,9 +108,6 @@
 /* The source name for apps checked via the Homebrew package manager. */
 "HomebrewSource" = "Homebrew";
 
-/* An explanatory text indicating where the update will be performed. The placeholder will be filled with the name of the external updater (App Store, App Name). The text will appear below the Update button, so that it reads: "Update in XY" */
-"ExternalUpdateActionWithAppName" = "у %@";
-
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
 "ExternalUpdateAction" = "Оновити у %@";
 "UnsupportedLabel" = "Без підтримки";
@@ -124,3 +121,21 @@
 "LimitedSupportDescription" = "Інформація про оновлення зазвичай доступна, але іноді може бути застарілою або неточною. Оновлення не можна виконувати безпосередньо тут.";
 "FullSupportDescription" = "Повністю підтримується. Доступна надійна інформація про версію, а оновленнями можна керувати безпосередньо в програмі.\n\nЯкщо показана інформація про версію є неточною, не соромтеся написати звіт про проблему.";
 "CombinedVersionFormat" = "Версія: %1$@ → %2$@";
+
+/* Action to update all apps that can be updated from within Latest. */
+"UpdateAllAction" = "Оновити все";
+
+/* Action to check all apps for updates again. Used as label of the toolbar button. */
+"ReloadAction" = "Перезавантажити";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "Програми з обмеженою підтримкою";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "Список додатків з обмеженою підтримкою. Інформація про оновлення може бути застарілою або неточною, і оновлення не можна виконати безпосередньо в Latest.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "Непідтримувані програми";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "Показувати програми без доступної інформації про оновлення.";

@@ -108,9 +108,6 @@
 /* The source name for apps checked via the Homebrew package manager. */
 "HomebrewSource" = "Homebrew";
 
-/* An explanatory text indicating where the update will be performed. The placeholder will be filled with the name of the external updater (App Store, App Name). The text will appear below the Update button, so that it reads: "Update in XY" */
-"ExternalUpdateActionWithAppName" = "en %@";
-
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
 "ExternalUpdateAction" = "Actualizar en %@";
 "UnsupportedLabel" = "Sin soporte";
@@ -124,3 +121,9 @@
 "LimitedSupportDescription" = "La información de actualización generalmente está disponible, pero a veces puede estar desactualizada o ser inexacta. No se pueden realizar actualizaciones directamente desde aquí.";
 "FullSupportDescription" = "Totalmente compatible. La información de versión es confiable y las actualizaciones pueden gestionarse directamente desde la aplicación.\n\nSi la información de la versión mostrada es incorrecta, no dudes en enviar un informe de problema.";
 "CombinedVersionFormat" = "Version: %1$@ → %2$@";
+
+/* Action to update all apps that can be updated from within Latest. */
+"UpdateAllAction" = "Actualizar todo";
+
+/* Action to check all apps for updates again. Used as label of the toolbar button. */
+"ReloadAction" = "Recargar";
