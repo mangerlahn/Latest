@@ -1,5 +1,40 @@
 # Unreleased Changes
 
+- Automatic update checks:
+	- Check for updates every hour, day or week. Latest keeps running in the background while automatic checks are enabled.
+	- Get notified about new updates, and update all apps right from the notification.
+	- Open Latest at login.
+
+- Menu bar extra:
+	- Shows the number of available updates in the menu bar, lists the apps and updates all of them without opening the main window. It can be turned on in the settings.
+	- Latest hides its Dock icon after its window is closed, and stays in the menu bar when it opens at login.
+
+- Support for more apps:
+	- Apps installed with Homebrew can be updated within Latest. This can be turned off in the settings.
+	- Version information for Electron apps that update themselves using electron-builder.
+	- Sparkle apps that set their update feed at runtime.
+	- Homebrew apps whose name differs from the one listed in Homebrew.
+
+- Refreshed interface:
+	- Apps are grouped by what needs to be done: updating, needs attention, ready to update, update outside Latest, just updated, up to date and ignored. Up to date and ignored apps can be collapsed.
+	- Update, open, retry or stop right from the list, with progress shown in each row.
+	- A new header for the selected app shows the version change, release date, source and support state.
+	- The window shows when updates were last checked and when the next automatic check runs.
+	- Update All turns into Stop All while updates are running.
+	- Settings are grouped into sections with switches.
+
+- Translations:
+	- New text is translated into all languages.
+	- Fills in texts that were still in English, including the support states in many languages.
+	- Fixes placeholders in Belarusian, Catalan, Hindi and Japanese, plural texts in Arabic, Belarusian, Hindi and Serbian, and a duplicate text in German.
+
+- Fixes updated apps remaining in the list of available updates.
+- Fixes apps missing from the list after it changed.
+- Fixes release notes showing two bullets per list item on macOS 26.
+- Fixes Mac App Store updates failing with “The installation could not be started” on macOS 26.1, 15.7.2, 14.8.2 and later. macOS no longer lets other apps install them, so Latest opens the app in the App Store instead.
+- The Update All button reflects apps that can currently be updated.
+- Latest now requires macOS 12 Monterey or later.
+
 # 0.10.3
 Fixes a crash that may occur after updating to 0.10.2.
 
