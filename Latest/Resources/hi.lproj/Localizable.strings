@@ -10,7 +10,7 @@
 "AvailableSection" = "उपलब्ध";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "उपलब्ध अपडेट";
+"AvailableUpdatesSection" = "अपडेट के लिए तैयार";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "कैंसल करे";
@@ -19,7 +19,7 @@
 "CancellingUpdateStatus" = "कैंसल हो रहा है";
 
 /* Update progress state of downloading an update. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes. One expected output would be 'Downloading 3 MB of 21 MB' */
-"DownloadingUpdateStatus" = "डाउनलोड %a का %a";
+"DownloadingUpdateStatus" = "%2$@ में से %1$@ डाउनलोड हो रहा है";
 
 /* Action to open the app. */
 "OpenAction" = "खोलें";
@@ -43,7 +43,7 @@
 "InstalledSection" = "इंस्टॉल किया गया";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "इंस्टॉल किए गए एप";
+"InstalledAppsSection" = "अप-टू-डेट";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "इंस्टॉल किया जा रहा है";
@@ -82,16 +82,16 @@
 "LocalVersionFormat" = "आपका वर्ज़न : %@";
 
 /* Error description when the attempt to update an app from the App Store failed because the user is not signed in with their App Store account. */
-"AppStoreNotSignedInError" = "Not Signed In";
+"AppStoreNotSignedInError" = "साइन इन नहीं है";
 
 /* Sorting option to list by app names alphabetically. Displayed in menu with title: 'Sort By' -> 'Name' */
-"NameSortOption" = "Name";
+"NameSortOption" = "नाम";
 
 /* Update date sorting option. Displayed in menu with title: 'Sort By' -> 'Date' */
-"DateSortOption" = "Date";
+"DateSortOption" = "तारीख";
 
 /* Short description of error stating that update info could not be retrieved for a given app. */
-"UpdateInfoUnavailableError" = "Update Information Unavailable";
+"UpdateInfoUnavailableError" = "अपडेट की जानकारी उपलब्ध नहीं";
 
 /* Error description when the attempt to update an app from the App Store failed because the user is not signed in with their App Store account. */
 "AppStoreNotSignedInErrorRecoverySuggestion" = "Sign in to the Mac App Store to update this app।";
@@ -100,7 +100,7 @@
 "UpdateInfoUnavailableErrorFailureReason" = "Update information could not be retrieved for this app।";
 
 /* Short description of error that no release notes were found. */
-"ReleaseNotesUnavailableError" = "No Release Notes";
+"ReleaseNotesUnavailableError" = "कोई रिलीज़ नोट्स नहीं";
 
 /* Error message that no release notes were found. */
 "ReleaseNotesUnavailableErrorFailureReason" = "Release notes are not available for this app।";
@@ -109,15 +109,198 @@
 "HomebrewSource" = "Homebrew";
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
-"ExternalUpdateAction" = "Update in %@";
+"ExternalUpdateAction" = "%@ में अपडेट करें";
 "NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates।";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
+"SupportedCompactLabel" = "समर्थित";
+"LimitedSupportCompactLabel" = "सीमित";
+"UnsupportedLabel" = "कोई सपोर्ट नहीं";
+"LimitedSupportLabel" = "सीमित सपोर्ट";
+"SupportedLabel" = "समर्थित";
+"UnsupportedCompactLabel" = "असमर्थित";
+"SingleCombinedVersionFormat" = "वर्ज़न: %@";
 "LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here।";
 "FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report।";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"CombinedVersionFormat" = "वर्ज़न: %1$@ → %2$@";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "मैन्युअल";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "हर घंटे";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "हर दिन";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "हर हफ़्ते";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "अपने-आप जाँच करने पर, विंडो बंद होने के बाद भी Latest बैकग्राउंड में चलता रहता है।";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "नए अपडेट की सूचना दें";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "लॉग इन करने पर Latest खोलें";
+
+/* Action to update all apps that can be updated from within Latest. */
+"UpdateAllAction" = "सभी अपडेट करें";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "Homebrew से इंस्टॉल किए गए ऐप अपडेट करें";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest इन ऐप के लिए “brew upgrade” चलाता है। जिन ऐप को इंस्टॉलर की ज़रूरत होती है, वे पहले की तरह खुद अपडेट होते हैं।";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew ऐप को अपडेट नहीं कर सका।";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew ने अपडेट इंस्टॉल नहीं किया।";
+
+/* Action to check all apps for updates again. Used as label of the toolbar button. */
+"ReloadAction" = "फिर से लोड करें";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "सीमित सपोर्ट वाले ऐप";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "सीमित सपोर्ट वाले ऐप दिखाएँ। अपडेट की जानकारी पुरानी या गलत हो सकती है, और इन्हें सीधे Latest में अपडेट नहीं किया जा सकता।";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "असमर्थित ऐप";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "ऐसे ऐप दिखाएँ जिनकी अपडेट जानकारी उपलब्ध नहीं है।";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "अपडेट हो रहे हैं";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "ध्यान देने की ज़रूरत";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "Latest के बाहर अपडेट करें";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "अभी अपडेट हुए";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "अपडेट हो रहे हैं";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "विफल";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "बाहरी";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "अपडेट हुए";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "ऐप दिखाएँ";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "ऐप छिपाएँ";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "रोकें";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "सभी रोकें";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "%@ पर अपडेट किया गया";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "Homebrew से अपडेट हो रहा है…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "डाउनलोड हो रहा है";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ / %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "जाँचा गया %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "अभी";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "अपने-आप जाँच बंद है";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "हर घंटे जाँच";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "हर दिन जाँच";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "हर हफ़्ते जाँच";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "अगली जाँच %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "Latest इस ऐप को अपडेट करने में कितना सपोर्ट करता है";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "नज़रअंदाज़ करें";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "नज़रअंदाज़ न करें";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "%@ को जारी";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "%@ पर अपडेट करें";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "वर्ज़न %1$@ उपलब्ध है। आपका वर्ज़न %2$@ है।";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "आपके पास सबसे नया वर्ज़न %@ है।";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "अपडेट विफल रहा";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "अपडेट की जाँच हो रही है…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "अपडेट की जाँच करें";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "अपने-आप जाँच";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "अपडेट करना";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "ऐप सूची";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "मेनू बार में दिखाएँ";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "विंडो बंद होने के बाद Latest, Dock आइकन के बिना, मेनू बार में चलता रहता है।";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "Latest खोलें";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "अपडेट की जाँच करें";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "सेटिंग्स…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "Latest बंद करें";

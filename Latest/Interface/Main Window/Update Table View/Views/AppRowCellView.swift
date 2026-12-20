@@ -123,6 +123,9 @@ class AppRowCellView: NSTableCellView {
 		detailField.lineBreakMode = .byTruncatingTail
 		detailField.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 
+		// The details combine version numbers with the name of the source. Follow the direction of the interface, rather than the one of the first word.
+		detailField.baseWritingDirection = NSApp.userInterfaceLayoutDirection == .rightToLeft ? .rightToLeft : .leftToRight
+
 		progressIndicator.style = .bar
 		progressIndicator.controlSize = .small
 		progressIndicator.minValue = 0

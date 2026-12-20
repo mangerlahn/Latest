@@ -11,13 +11,93 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>zero</key>
-			<string>Wszystko Zaktualizowane!</string>
+			<string>Wszystko zaktualizowane</string>
 			<key>one</key>
 			<string>%d Dostępnych Aktualizacji</string>
 			<key>few</key>
 			<string>%d Dostępnych Aktualizacji</string>
 			<key>other</key>
 			<string>%d Dostępnych Aktualizacji</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>UpdateAllToolTip</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Zaktualizuj %d aplikację</string>
+			<key>few</key>
+			<string>Zaktualizuj %d aplikacje</string>
+			<key>many</key>
+			<string>Zaktualizuj %d aplikacji</string>
+			<key>other</key>
+			<string>Zaktualizuj %d aplikacji</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfOtherApps</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d inna aplikacja</string>
+			<key>few</key>
+			<string>%d inne aplikacje</string>
+			<key>many</key>
+			<string>%d innych aplikacji</string>
+			<key>other</key>
+			<string>%d innych aplikacji</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfAppsUpdating</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Aktualizowanie %d aplikacji</string>
+			<key>few</key>
+			<string>Aktualizowanie %d aplikacji</string>
+			<key>many</key>
+			<string>Aktualizowanie %d aplikacji</string>
+			<key>other</key>
+			<string>Aktualizowanie %d aplikacji</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>MoreAppsAction</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Jeszcze %d aplikacja</string>
+			<key>few</key>
+			<string>Jeszcze %d aplikacje</string>
+			<key>many</key>
+			<string>Jeszcze %d aplikacji</string>
+			<key>other</key>
+			<string>Jeszcze %d aplikacji</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@value@</string>

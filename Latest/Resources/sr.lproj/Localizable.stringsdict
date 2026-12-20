@@ -10,8 +10,86 @@
 			<string>NSStringPluralRuleType</string>
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
+			<key>zero</key>
+			<string>Sve je ažurno</string>
+			<key>one</key>
+			<string>Dostupno je %d ažuriranje</string>
+			<key>few</key>
+			<string>Dostupna su %d ažuriranja</string>
 			<key>other</key>
-			<string>%d Poboljšati</string>
+			<string>Dostupno je %d ažuriranja</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>UpdateAllToolTip</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Ažuriraj %d program</string>
+			<key>few</key>
+			<string>Ažuriraj %d programa</string>
+			<key>other</key>
+			<string>Ažuriraj %d programa</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfOtherApps</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Još %d program</string>
+			<key>few</key>
+			<string>Još %d programa</string>
+			<key>other</key>
+			<string>Još %d programa</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfAppsUpdating</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Ažurira se %d program</string>
+			<key>few</key>
+			<string>Ažuriraju se %d programa</string>
+			<key>other</key>
+			<string>Ažurira se %d programa</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>MoreAppsAction</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Još %d program</string>
+			<key>few</key>
+			<string>Još %d programa</string>
+			<key>other</key>
+			<string>Još %d programa</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@value@</string>

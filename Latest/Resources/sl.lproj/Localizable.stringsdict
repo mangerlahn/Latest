@@ -2,5 +2,107 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
     <dict>
-    </dict>
+    	<key>NumberOfUpdatesAvailable</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>zero</key>
+			<string>Vse je posodobljeno</string>
+			<key>one</key>
+			<string>Na voljo je %d posodobitev</string>
+			<key>two</key>
+			<string>Na voljo sta %d posodobitvi</string>
+			<key>few</key>
+			<string>Na voljo so %d posodobitve</string>
+			<key>other</key>
+			<string>Na voljo je %d posodobitev</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>UpdateAllToolTip</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Posodobi %d aplikacijo</string>
+			<key>two</key>
+			<string>Posodobi %d aplikaciji</string>
+			<key>few</key>
+			<string>Posodobi %d aplikacije</string>
+			<key>other</key>
+			<string>Posodobi %d aplikacij</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfOtherApps</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Še %d aplikacija</string>
+			<key>two</key>
+			<string>Še %d aplikaciji</string>
+			<key>few</key>
+			<string>Še %d aplikacije</string>
+			<key>other</key>
+			<string>Še %d aplikacij</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfAppsUpdating</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Posodabljanje %d aplikacije</string>
+			<key>two</key>
+			<string>Posodabljanje %d aplikacij</string>
+			<key>few</key>
+			<string>Posodabljanje %d aplikacij</string>
+			<key>other</key>
+			<string>Posodabljanje %d aplikacij</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>MoreAppsAction</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Še %d aplikacija</string>
+			<key>two</key>
+			<string>Še %d aplikaciji</string>
+			<key>few</key>
+			<string>Še %d aplikacije</string>
+			<key>other</key>
+			<string>Še %d aplikacij</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+</dict>
 </plist>

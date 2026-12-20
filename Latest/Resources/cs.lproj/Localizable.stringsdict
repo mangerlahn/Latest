@@ -13,7 +13,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>zero</key>
-			<string>Aktualizováno!</string>
+			<string>Vše aktuální</string>
 			<key>one</key>
 			<string>%d aktualizace k dispozici</string>
 			<key>few</key>
@@ -21,6 +21,86 @@
 			<key>other</key>
 			<string>%d aktualizací k dispozici</string>
 		</dict>
+	</dict>
+	<key>UpdateAllToolTip</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Aktualizovat %d aplikaci</string>
+			<key>few</key>
+			<string>Aktualizovat %d aplikace</string>
+			<key>many</key>
+			<string>Aktualizovat %d aplikace</string>
+			<key>other</key>
+			<string>Aktualizovat %d aplikací</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfOtherApps</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d další aplikace</string>
+			<key>few</key>
+			<string>%d další aplikace</string>
+			<key>many</key>
+			<string>%d další aplikace</string>
+			<key>other</key>
+			<string>%d dalších aplikací</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfAppsUpdating</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Aktualizuje se %d aplikace</string>
+			<key>few</key>
+			<string>Aktualizují se %d aplikace</string>
+			<key>many</key>
+			<string>Aktualizuje se %d aplikace</string>
+			<key>other</key>
+			<string>Aktualizuje se %d aplikací</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>MoreAppsAction</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d další aplikace</string>
+			<key>few</key>
+			<string>%d další aplikace</string>
+			<key>many</key>
+			<string>%d další aplikace</string>
+			<key>other</key>
+			<string>%d dalších aplikací</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
 	</dict>
 </dict>
 </plist>

@@ -11,7 +11,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>zero</key>
-			<string>מעודכן!</string>
+			<string>הכול מעודכן</string>
 			<key>one</key>
 			<string>עדכון %d זמין</string>
 			<key>two</key>
@@ -20,6 +20,86 @@
 			<string>%d עדכונים זמינים</string>
 			<key>other</key>
 			<string>%d עדכונים זמינים</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>UpdateAllToolTip</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>עדכן %d אפליקציה</string>
+			<key>two</key>
+			<string>עדכן %d אפליקציות</string>
+			<key>many</key>
+			<string>עדכן %d אפליקציות</string>
+			<key>other</key>
+			<string>עדכן %d אפליקציות</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfOtherApps</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>עוד %d אפליקציה</string>
+			<key>two</key>
+			<string>עוד %d אפליקציות</string>
+			<key>many</key>
+			<string>עוד %d אפליקציות</string>
+			<key>other</key>
+			<string>עוד %d אפליקציות</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfAppsUpdating</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>מעדכן %d אפליקציה</string>
+			<key>two</key>
+			<string>מעדכן %d אפליקציות</string>
+			<key>many</key>
+			<string>מעדכן %d אפליקציות</string>
+			<key>other</key>
+			<string>מעדכן %d אפליקציות</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>MoreAppsAction</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>עוד %d אפליקציה</string>
+			<key>two</key>
+			<string>עוד %d אפליקציות</string>
+			<key>many</key>
+			<string>עוד %d אפליקציות</string>
+			<key>other</key>
+			<string>עוד %d אפליקציות</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@value@</string>

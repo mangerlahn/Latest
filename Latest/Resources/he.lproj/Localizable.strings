@@ -10,7 +10,7 @@
 "UpdateErrorAlertTitle" = "אירעה שגיאה במהלך עדכון %@.";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "עדכונים זמינים";
+"AvailableUpdatesSection" = "מוכנות לעדכון";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "בטל";
@@ -40,7 +40,7 @@
 "InstalledSection" = "מותקן";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "אפליקציות מותקנות";
+"InstalledAppsSection" = "מעודכנות";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "מתקין";
@@ -110,20 +110,197 @@
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
 "ExternalUpdateAction" = "עדכן ב-%@";
-"SupportedLabel" = "Supported";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"SupportedLabel" = "נתמכת";
+"UnsupportedLabel" = "ללא תמיכה";
+"LimitedSupportLabel" = "תמיכה מוגבלת";
+"NoSupportDescription" = "אין מידע זמין על עדכונים. נהל את העדכונים דרך האפליקציה או אתר האינטרנט שלה.";
+"SupportedCompactLabel" = "נתמכת";
+"LimitedSupportCompactLabel" = "מוגבלת";
+"UnsupportedCompactLabel" = "לא נתמכת";
+"SingleCombinedVersionFormat" = "גרסה: %@";
+"LimitedSupportDescription" = "מידע על עדכונים זמין בדרך כלל, אך לעיתים הוא עשוי להיות מיושן או לא מדויק. לא ניתן לעדכן ישירות מכאן.";
+"FullSupportDescription" = "תמיכה מלאה. מידע אמין על גרסאות זמין, וניתן לנהל עדכונים ישירות מתוך האפליקציה.\n\nאם מידע הגרסה המוצג שגוי, אל תהסס לדווח על הבעיה.";
+"CombinedVersionFormat" = "גרסה: %1$@ ← %2$@";
 
 /* Action to update all apps that can be updated from within Latest. */
 "UpdateAllAction" = "עדכן הכל";
 
 /* Action to check all apps for updates again. Used as label of the toolbar button. */
 "ReloadAction" = "טעינה מחדש";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "ידנית";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "כל שעה";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "כל יום";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "כל שבוע";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "בבדיקה אוטומטית, Latest ממשיך לפעול ברקע לאחר סגירת החלון.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "הודע לי על עדכונים חדשים";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "פתח את Latest בהתחברות";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "עדכן אפליקציות שהותקנו עם Homebrew";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest מריץ ״brew upgrade״ עבור אפליקציות אלה. אפליקציות שזקוקות למתקין ממשיכות להתעדכן מתוך האפליקציה עצמה.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew לא הצליח לעדכן את האפליקציה.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew לא התקין את העדכון.";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "אפליקציות עם תמיכה מוגבלת";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "הצג אפליקציות עם תמיכה מוגבלת. מידע העדכונים עשוי להיות מיושן או לא מדויק, ולא ניתן לעדכן אותן ישירות ב-Latest.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "אפליקציות לא נתמכות";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "הצג אפליקציות ללא מידע זמין על עדכונים.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "מתעדכנות";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "דורשות טיפול";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "עדכון מחוץ ל-Latest";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "עודכנו זה עתה";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "מתעדכנות";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "נכשלו";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "חיצוניות";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "עודכנו";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "הצג אפליקציות";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "הסתר אפליקציות";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "עצור";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "עצור הכל";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ ← %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "עודכנה ל-%@";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "מעדכן עם Homebrew…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "מוריד";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ מתוך %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "נבדק %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "זה עתה";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "בדיקה אוטומטית כבויה";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "בדיקה כל שעה";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "בדיקה כל יום";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "בדיקה כל שבוע";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "הבדיקה הבאה %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "עד כמה Latest תומך בעדכון אפליקציה זו";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "התעלם";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "אל תתעלם";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "פורסמה %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "עדכן ל-%@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "גרסה %1$@ זמינה. הגרסה שלך היא %2$@.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "יש לך את הגרסה החדשה ביותר, %@.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "העדכון נכשל";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "בודק אם יש עדכונים…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "בדוק אם יש עדכונים";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "בדיקה אוטומטית";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "עדכון";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "רשימת אפליקציות";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "הצג בשורת התפריטים";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "לאחר סגירת החלון, Latest ממשיך לפעול בשורת התפריטים, ללא צלמית ב-Dock.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "פתח את Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "בדוק אם יש עדכונים";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "הגדרות…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "סיים את Latest";

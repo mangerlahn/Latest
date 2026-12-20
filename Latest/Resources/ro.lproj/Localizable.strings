@@ -10,7 +10,7 @@
 "AvailableSection" = "Disponibile";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "Actualizari disponibile";
+"AvailableUpdatesSection" = "Gata de actualizare";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "Anulare";
@@ -40,7 +40,7 @@
 "InstalledSection" = "Instalate";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "Aplicatii instalate";
+"InstalledAppsSection" = "La zi";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "In curs de instalare";
@@ -110,20 +110,197 @@
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
 "ExternalUpdateAction" = "Actualizare in %@";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"UnsupportedLabel" = "Fără suport";
+"LimitedSupportLabel" = "Suport limitat";
+"NoSupportDescription" = "Nu sunt disponibile informații despre actualizări. Gestionați actualizările din aplicație sau de pe site-ul ei.";
+"SupportedCompactLabel" = "Acceptată";
+"LimitedSupportCompactLabel" = "Limitat";
+"SupportedLabel" = "Acceptată";
+"UnsupportedCompactLabel" = "Neacceptată";
+"SingleCombinedVersionFormat" = "Versiune: %@";
+"LimitedSupportDescription" = "Informațiile despre actualizări sunt de obicei disponibile, dar uneori pot fi învechite sau inexacte. Actualizarea nu se poate face direct aici.";
+"FullSupportDescription" = "Suport complet. Sunt disponibile informații de versiune fiabile, iar actualizările pot fi gestionate direct în aplicație.\n\nDacă informațiile de versiune afișate sunt greșite, nu ezitați să raportați problema.";
+"CombinedVersionFormat" = "Versiune: %1$@ → %2$@";
 
 /* Action to update all apps that can be updated from within Latest. */
 "UpdateAllAction" = "Actualizeaza Toate";
 
 /* Action to check all apps for updates again. Used as label of the toolbar button. */
 "ReloadAction" = "Reincarcare";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "Manual";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "În fiecare oră";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "Zilnic";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "Săptămânal";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "La verificarea automată, Latest continuă să ruleze în fundal după închiderea ferestrei.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "Anunță-mă despre actualizări noi";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "Deschide Latest la autentificare";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "Actualizează aplicațiile instalate cu Homebrew";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest rulează „brew upgrade” pentru aceste aplicații. Aplicațiile care necesită un program de instalare se actualizează în continuare singure.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew nu a putut actualiza aplicația.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew nu a instalat actualizarea.";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "Aplicații cu suport limitat";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "Afișează aplicațiile cu suport limitat. Informațiile despre actualizări pot fi învechite sau inexacte, iar actualizarea nu se poate face direct în Latest.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "Aplicații neacceptate";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "Afișează aplicațiile fără informații despre actualizări.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "Se actualizează";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "Necesită atenție";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "Actualizare în afara Latest";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "Actualizate recent";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "Se actualizează";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "Eșuate";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "Externe";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "Actualizate";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "Afișează aplicațiile";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "Ascunde aplicațiile";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "Oprește";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "Oprește toate";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "Actualizat la %@";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "Se actualizează cu Homebrew…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "Se descarcă";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ din %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "verificat %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "chiar acum";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "Verificarea automată este dezactivată";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "Verificare în fiecare oră";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "Verificare zilnică";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "Verificare săptămânală";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "următoarea verificare %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "Cât de bine acceptă Latest actualizarea acestei aplicații";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "Ignoră";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "Nu ignora";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "Lansat %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "Actualizează la %@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "Versiunea %1$@ este disponibilă. Aveți %2$@.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "Aveți cea mai nouă versiune, %@.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "Actualizarea a eșuat";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "Se caută actualizări…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "Caută actualizări";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "Verificare automată";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "Actualizare";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "Lista de aplicații";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "Afișează în bara de meniu";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "După închiderea ferestrei, Latest continuă să ruleze în bara de meniu, fără pictogramă în Dock.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "Deschide Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "Caută actualizări";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "Configurări…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "Ieși din Latest";

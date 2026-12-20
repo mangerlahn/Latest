@@ -4,8 +4,6 @@
 <dict>
 	<key>NumberOfUpdatesAvailable</key>
 	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@value@</string>
 		<key>value</key>
 		<dict>
 			<key>NSStringFormatSpecTypeKey</key>
@@ -17,14 +15,104 @@
 			<key>one</key>
 			<string>%d تحديث متاح</string>
 			<key>two</key>
-			<string>%d تحديثين متاحين</string>
+			<string>%d تحديثان متاحان</string>
 			<key>few</key>
-			<string>%d بعض التحديثات متاحة</string>
+			<string>%d تحديثات متاحة</string>
 			<key>many</key>
-			<string>%d تحديثات متاحة</string>
+			<string>%d تحديثًا متاحًا</string>
 			<key>other</key>
-			<string>%d تحديثات متاحة</string>
+			<string>%d تحديث متاح</string>
 		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>UpdateAllToolTip</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>تحديث %d تطبيق</string>
+			<key>two</key>
+			<string>تحديث %d تطبيقين</string>
+			<key>few</key>
+			<string>تحديث %d تطبيقات</string>
+			<key>many</key>
+			<string>تحديث %d تطبيقًا</string>
+			<key>other</key>
+			<string>تحديث %d تطبيق</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfOtherApps</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d تطبيق آخر</string>
+			<key>two</key>
+			<string>%d تطبيقان آخران</string>
+			<key>few</key>
+			<string>%d تطبيقات أخرى</string>
+			<key>many</key>
+			<string>%d تطبيقًا آخر</string>
+			<key>other</key>
+			<string>%d تطبيق آخر</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfAppsUpdating</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>جارٍ تحديث %d تطبيق</string>
+			<key>two</key>
+			<string>جارٍ تحديث %d تطبيقين</string>
+			<key>few</key>
+			<string>جارٍ تحديث %d تطبيقات</string>
+			<key>many</key>
+			<string>جارٍ تحديث %d تطبيقًا</string>
+			<key>other</key>
+			<string>جارٍ تحديث %d تطبيق</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>MoreAppsAction</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d تطبيق إضافي</string>
+			<key>two</key>
+			<string>%d تطبيقان إضافيان</string>
+			<key>few</key>
+			<string>%d تطبيقات إضافية</string>
+			<key>many</key>
+			<string>%d تطبيقًا إضافيًا</string>
+			<key>other</key>
+			<string>%d تطبيق إضافي</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
 	</dict>
 </dict>
 </plist>

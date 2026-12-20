@@ -10,7 +10,7 @@
 "AvailableSection" = "متاح";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "التحديثات المتاحة";
+"AvailableUpdatesSection" = "جاهزة للتحديث";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "الغاء";
@@ -40,7 +40,7 @@
 "InstalledSection" = "مثبت";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "البرامج المثبتة";
+"InstalledAppsSection" = "محدّثة";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "جاري التثبيت";
@@ -120,10 +120,187 @@
 "SupportedLabel" = "مدعوم";
 "UnsupportedCompactLabel" = "غير مدعوم";
 "SingleCombinedVersionFormat" = "الإصدار: %@";
-"CombinedVersionFormat" = "الإصدار: %1$$@ → %2$$@";
+"CombinedVersionFormat" = "الإصدار: %1$@ ← %2$@";
 
 /* Action to update all apps that can be updated from within Latest. */
 "UpdateAllAction" = "تحديث الكل";
 
 /* Action to check all apps for updates again. Used as label of the toolbar button. */
 "ReloadAction" = "إعادة التحميل";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "يدويًا";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "كل ساعة";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "كل يوم";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "كل أسبوع";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "عند البحث التلقائي، يستمر Latest في العمل في الخلفية بعد إغلاق النافذة.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "أعلمني بالتحديثات الجديدة";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "فتح Latest عند تسجيل الدخول";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "تحديث التطبيقات المثبتة باستخدام Homebrew";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "يشغّل Latest الأمر ”brew upgrade“ لهذه التطبيقات. التطبيقات التي تحتاج إلى مثبّت تستمر في التحديث من داخلها.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "تعذّر على Homebrew تحديث التطبيق.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "لم يثبّت Homebrew التحديث.";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "التطبيقات ذات الدعم المحدود";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "إظهار التطبيقات ذات الدعم المحدود. قد تكون معلومات التحديث قديمة أو غير دقيقة، ولا يمكن تحديثها مباشرة في Latest.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "التطبيقات غير المدعومة";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "إظهار التطبيقات التي لا تتوفر لها معلومات تحديث.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "جارٍ التحديث";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "تحتاج إلى انتباه";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "التحديث خارج Latest";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "حُدّثت للتو";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "جارٍ التحديث";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "فشلت";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "خارجية";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "حُدّثت";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "إظهار التطبيقات";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "إخفاء التطبيقات";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "إيقاف";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "إيقاف الكل";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ ← %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "حُدّث إلى %@";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "جارٍ التحديث باستخدام Homebrew…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "جارٍ التنزيل";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ من %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "آخر بحث %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "الآن";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "البحث التلقائي متوقف";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "البحث كل ساعة";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "البحث كل يوم";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "البحث كل أسبوع";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "البحث التالي %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "مدى دعم Latest لتحديث هذا التطبيق";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "تجاهل";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "لا تتجاهل";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "صدر %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "التحديث إلى %@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "الإصدار %1$@ متاح. الإصدار الخاص بك هو %2$@.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "لديك أحدث إصدار، %@.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "فشل التحديث";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "جارٍ البحث عن تحديثات…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "البحث عن تحديثات";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "البحث التلقائي";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "التحديث";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "قائمة التطبيقات";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "إظهار في شريط القائمة";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "بعد إغلاق النافذة، يستمر Latest في العمل في شريط القائمة، دون أيقونة في Dock.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "فتح Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "البحث عن تحديثات";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "الإعدادات…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "إنهاء Latest";

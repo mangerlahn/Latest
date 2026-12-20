@@ -13,13 +13,13 @@
 "AvailableSection" = "Disponible";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "Actualitzacions disponibles";
+"AvailableUpdatesSection" = "A punt per actualitzar";
 
 /* Update progress state of cancelling an update */
 "CancellingUpdateStatus" = "S'està cancel·lant";
 
 /* Update progress state of downloading an update. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes. One expected output would be 'Downloading 3 MB of 21 MB' */
-"DownloadingUpdateStatus" = "S'està descarregant %@ de % @";
+"DownloadingUpdateStatus" = "S'està descarregant %@ de %@";
 
 /* Reveal in Finder Row action */
 "RevealAction" = "Revelar";
@@ -46,7 +46,7 @@
 "AppSource" = "Font: %@";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "Aplicacions instal·lades";
+"InstalledAppsSection" = "Al dia";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "Instal·lació";
@@ -88,42 +88,219 @@
 "LocalVersionFormat" = "La teva versió: %@";
 
 /* Error description when the attempt to update an app from the App Store failed because the user is not signed in with their App Store account. */
-"AppStoreNotSignedInError" = "Not Signed In";
+"AppStoreNotSignedInError" = "No has iniciat sessió";
 
 /* Sorting option to list by app names alphabetically. Displayed in menu with title: 'Sort By' -> 'Name' */
-"NameSortOption" = "Name";
+"NameSortOption" = "Nom";
 
 /* Update date sorting option. Displayed in menu with title: 'Sort By' -> 'Date' */
-"DateSortOption" = "Date";
+"DateSortOption" = "Data";
 
 /* Error description when the attempt to update an app from the App Store failed because the user is not signed in with their App Store account. */
 "AppStoreNotSignedInErrorRecoverySuggestion" = "Inicia sessió a l'App Store de Mac per a actualitzar aquesta app.";
 
 /* Error message stating that update info could not be retrieved for a given app. */
-"UpdateInfoUnavailableErrorFailureReason" = "Update information could not be retrieved for this app.";
+"UpdateInfoUnavailableErrorFailureReason" = "No s’ha pogut obtenir la informació d’actualització d’aquesta aplicació.";
 
 /* Error message that no release notes were found. */
-"ReleaseNotesUnavailableErrorFailureReason" = "Release notes are not available for this app.";
+"ReleaseNotesUnavailableErrorFailureReason" = "No hi ha notes de la versió per a aquesta aplicació.";
 
 /* The source name for apps checked via the Homebrew package manager. */
 "HomebrewSource" = "Homebrew";
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
-"ExternalUpdateAction" = "Update in %@";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"ExternalUpdateAction" = "Actualitzar a %@";
+"UnsupportedLabel" = "No compatible";
+"LimitedSupportLabel" = "Compatibilitat limitada";
+"NoSupportDescription" = "No hi ha informació d’actualització disponible. Consulta l’aplicació o el seu lloc web per gestionar les actualitzacions.";
+"SupportedCompactLabel" = "Compatible";
+"LimitedSupportCompactLabel" = "Limitada";
+"SupportedLabel" = "Compatible";
+"UnsupportedCompactLabel" = "No compatible";
+"SingleCombinedVersionFormat" = "Versió: %@";
+"LimitedSupportDescription" = "La informació d’actualització sol estar disponible, però de vegades pot estar desfasada o ser inexacta. No es pot actualitzar directament des d’aquí.";
+"FullSupportDescription" = "Totalment compatible. Hi ha informació de versió fiable i les actualitzacions es poden gestionar directament a l’aplicació.\n\nSi la informació de versió que es mostra és incorrecta, no dubtis a informar del problema.";
+"CombinedVersionFormat" = "Versió: %1$@ → %2$@";
 
 /* Action to update all apps that can be updated from within Latest. */
 "UpdateAllAction" = "Actualitzar-ho tot";
 
 /* Action to check all apps for updates again. Used as label of the toolbar button. */
 "ReloadAction" = "Recarregar";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "Manualment";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "Cada hora";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "Cada dia";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "Cada setmana";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "Amb la comprovació automàtica, Latest continua funcionant en segon pla després de tancar la finestra.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "Avisa’m de les actualitzacions noves";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "Obrir Latest en iniciar sessió";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "Actualitzar les aplicacions instal·lades amb Homebrew";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest executa «brew upgrade» per a aquestes aplicacions. Les aplicacions que necessiten un instal·lador continuen actualitzant-se des de la mateixa aplicació.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew no ha pogut actualitzar l’aplicació.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew no ha instal·lat l’actualització.";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "Aplicacions amb compatibilitat limitada";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "Mostrar les aplicacions amb compatibilitat limitada. La informació d’actualització pot estar desfasada o ser inexacta, i no es poden actualitzar directament a Latest.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "Aplicacions no compatibles";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "Mostrar les aplicacions sense informació d’actualització.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "S’estan actualitzant";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "Requereixen atenció";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "Actualitzar fora de Latest";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "Acabades d’actualitzar";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "Actualitzant";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "Fallades";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "Externes";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "Actualitzades";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "Mostrar les aplicacions";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "Amagar les aplicacions";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "Aturar";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "Aturar-ho tot";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "Actualitzada a %@";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "Actualitzant amb Homebrew…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "Baixant";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ de %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "comprovat %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "ara mateix";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "La comprovació automàtica està desactivada";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "Comprovació cada hora";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "Comprovació cada dia";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "Comprovació cada setmana";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "propera comprovació %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "Fins a quin punt Latest pot actualitzar aquesta aplicació";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "Ignorar";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "No ignorar";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "Publicada %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "Actualitzar a %@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "La versió %1$@ està disponible. Tens la %2$@.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "Tens la versió més recent, %@.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "L’actualització ha fallat";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "Buscant actualitzacions…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "Buscar actualitzacions";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "Comprovació automàtica";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "Actualització";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "Llista d’aplicacions";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "Mostrar a la barra de menús";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "Després de tancar la finestra, Latest continua funcionant a la barra de menús, sense icona al Dock.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "Obrir Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "Buscar actualitzacions";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "Configuració…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "Sortir de Latest";

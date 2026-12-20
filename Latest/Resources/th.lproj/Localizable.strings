@@ -10,7 +10,7 @@
 "AvailableSection" = "รายการที่มี";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "รายการอัปเดตที่มี";
+"AvailableUpdatesSection" = "พร้อมอัปเดต";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "ยกเลิก";
@@ -40,7 +40,7 @@
 "InstalledSection" = "ติดตั้งแล้ว";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "แอปที่ติดตั้งแล้ว";
+"InstalledAppsSection" = "เป็นปัจจุบัน";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "กำลังติดตั้ง";
@@ -110,14 +110,197 @@
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
 "ExternalUpdateAction" = "อัปเดตจาก %@";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"UnsupportedLabel" = "ไม่รองรับ";
+"LimitedSupportLabel" = "รองรับแบบจำกัด";
+"NoSupportDescription" = "ไม่มีข้อมูลอัปเดต ตรวจสอบที่แอปหรือเว็บไซต์ของแอปเพื่อจัดการอัปเดต";
+"SupportedCompactLabel" = "รองรับ";
+"LimitedSupportCompactLabel" = "จำกัด";
+"SupportedLabel" = "รองรับ";
+"UnsupportedCompactLabel" = "ไม่รองรับ";
+"SingleCombinedVersionFormat" = "เวอร์ชัน: %@";
+"LimitedSupportDescription" = "โดยปกติจะมีข้อมูลอัปเดต แต่บางครั้งอาจเก่าหรือไม่ถูกต้อง ไม่สามารถอัปเดตได้โดยตรงที่นี่";
+"FullSupportDescription" = "รองรับเต็มรูปแบบ มีข้อมูลเวอร์ชันที่เชื่อถือได้ และจัดการอัปเดตได้โดยตรงภายในแอป\n\nหากข้อมูลเวอร์ชันที่แสดงไม่ถูกต้อง โปรดรายงานปัญหา";
+"CombinedVersionFormat" = "เวอร์ชัน: %1$@ → %2$@";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "ด้วยตนเอง";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "ทุกชั่วโมง";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "ทุกวัน";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "ทุกสัปดาห์";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "เมื่อตรวจสอบอัตโนมัติ Latest จะยังทำงานอยู่เบื้องหลังหลังจากปิดหน้าต่าง";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "แจ้งเตือนเมื่อมีอัปเดตใหม่";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "เปิด Latest เมื่อเข้าสู่ระบบ";
+
+/* Action to update all apps that can be updated from within Latest. */
+"UpdateAllAction" = "อัปเดตทั้งหมด";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "อัปเดตแอปที่ติดตั้งด้วย Homebrew";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest จะเรียกใช้ “brew upgrade” สำหรับแอปเหล่านี้ แอปที่ต้องใช้ตัวติดตั้งจะยังอัปเดตจากตัวแอปเอง";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew ไม่สามารถอัปเดตแอปได้";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew ไม่ได้ติดตั้งอัปเดต";
+
+/* Action to check all apps for updates again. Used as label of the toolbar button. */
+"ReloadAction" = "โหลดใหม่";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "แอปที่รองรับแบบจำกัด";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "แสดงแอปที่รองรับแบบจำกัด ข้อมูลอัปเดตอาจเก่าหรือไม่ถูกต้อง และไม่สามารถอัปเดตได้โดยตรงใน Latest";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "แอปที่ไม่รองรับ";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "แสดงแอปที่ไม่มีข้อมูลอัปเดต";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "กำลังอัปเดต";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "ต้องดำเนินการ";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "อัปเดตนอก Latest";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "เพิ่งอัปเดต";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "กำลังอัปเดต";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "ล้มเหลว";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "ภายนอก";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "อัปเดตแล้ว";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "แสดงแอป";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "ซ่อนแอป";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "หยุด";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "หยุดทั้งหมด";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "อัปเดตเป็น %@ แล้ว";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "กำลังอัปเดตด้วย Homebrew…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "กำลังดาวน์โหลด";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ จาก %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "ตรวจสอบ %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "เมื่อสักครู่";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "ปิดการตรวจสอบอัตโนมัติ";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "ตรวจสอบทุกชั่วโมง";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "ตรวจสอบทุกวัน";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "ตรวจสอบทุกสัปดาห์";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "ตรวจสอบครั้งถัดไป %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "Latest รองรับการอัปเดตแอปนี้ได้ดีเพียงใด";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "ละเว้น";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "ไม่ละเว้น";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "เผยแพร่ %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "อัปเดตเป็น %@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "มีเวอร์ชัน %1$@ แล้ว เวอร์ชันที่ใช้คือ %2$@";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "คุณใช้เวอร์ชันล่าสุดแล้ว (%@)";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "อัปเดตไม่สำเร็จ";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "กำลังตรวจสอบอัปเดต…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "ตรวจสอบอัปเดต";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "การตรวจสอบอัตโนมัติ";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "การอัปเดต";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "รายการแอป";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "แสดงในแถบเมนู";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "หลังจากปิดหน้าต่าง Latest จะยังทำงานอยู่ในแถบเมนูโดยไม่มีไอคอนใน Dock";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "เปิด Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "ตรวจสอบอัปเดต";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "การตั้งค่า…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "ออกจาก Latest";

@@ -11,13 +11,95 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>zero</key>
-			<string>Няма абнаўленняў!</string>
+			<string>Усё абноўлена</string>
 			<key>one</key>
-			<string>У курсе падзей!</string>
+			<string>Даступна %d абнаўленне</string>
 			<key>few</key>
-			<string>Даступна абнаўленне %d</string>
+			<string>Даступна %d абнаўленні</string>
+			<key>many</key>
+			<string>Даступна %d абнаўленняў</string>
 			<key>other</key>
-			<string>Даступны абнаўленні %d</string>
+			<string>Даступна %d абнаўлення</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>UpdateAllToolTip</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Абнавіць %d дадатак</string>
+			<key>few</key>
+			<string>Абнавіць %d дадаткі</string>
+			<key>many</key>
+			<string>Абнавіць %d дадаткаў</string>
+			<key>other</key>
+			<string>Абнавіць %d дадатка</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfOtherApps</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Яшчэ %d дадатак</string>
+			<key>few</key>
+			<string>Яшчэ %d дадаткі</string>
+			<key>many</key>
+			<string>Яшчэ %d дадаткаў</string>
+			<key>other</key>
+			<string>Яшчэ %d дадатка</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfAppsUpdating</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Абнаўляецца %d дадатак</string>
+			<key>few</key>
+			<string>Абнаўляюцца %d дадаткі</string>
+			<key>many</key>
+			<string>Абнаўляюцца %d дадаткаў</string>
+			<key>other</key>
+			<string>Абнаўляюцца %d дадатка</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>MoreAppsAction</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Яшчэ %d дадатак</string>
+			<key>few</key>
+			<string>Яшчэ %d дадаткі</string>
+			<key>many</key>
+			<string>Яшчэ %d дадаткаў</string>
+			<key>other</key>
+			<string>Яшчэ %d дадатка</string>
 		</dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@value@</string>

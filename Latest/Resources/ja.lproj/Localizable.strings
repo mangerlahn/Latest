@@ -2,7 +2,7 @@
 
 
 /* New Version String */
-"RemoteVersionFormat" = "新しいバージョン： ％@";
+"RemoteVersionFormat" = "新しいバージョン： %@";
 
 /* Title of release notes empty state */
 "NoAppSelectedTitle" = "アプリが選択されていません";
@@ -11,7 +11,7 @@
 "RetryAction" = "リトライ";
 
 /* The description of the app's source. e.g. 'Source: Mac App Store' */
-"AppSource" = "出典：％＠";
+"AppSource" = "出典：%@";
 
 /* Update String */
 "UpdateAction" = "更新";
@@ -28,7 +28,7 @@
 "AvailableSection" = "利用可能";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "利用可能なアップデート";
+"AvailableUpdatesSection" = "アップデート可能";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "キャンセル";
@@ -37,7 +37,7 @@
 "CancellingUpdateStatus" = "キャンセルする";
 
 /* Update progress state of downloading an update. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes. One expected output would be 'Downloading 3 MB of 21 MB' */
-"DownloadingUpdateStatus" = "%@の%@をダウンロードする";
+"DownloadingUpdateStatus" = "ダウンロード中：%1$@ / %2$@";
 
 /* Description of button that opens an error dialogue. */
 "ErrorButtonAccessibilityTitle" = "アプリの更新中にエラーが発生しました";
@@ -58,7 +58,7 @@
 "InstalledSection" = "インストール済み";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "インストールされているアプリ";
+"InstalledAppsSection" = "最新";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "インストール";
@@ -109,21 +109,198 @@
 "HomebrewSource" = "Homebrew";
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
-"ExternalUpdateAction" = "%@に更新";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"ExternalUpdateAction" = "%@でアップデート";
+"UnsupportedLabel" = "サポートなし";
+"LimitedSupportLabel" = "限定的なサポート";
+"NoSupportDescription" = "アップデート情報がありません。アップデートの管理については、アプリまたはそのWebサイトを確認してください。";
+"SupportedCompactLabel" = "対応";
+"LimitedSupportCompactLabel" = "限定的";
+"SupportedLabel" = "対応";
+"UnsupportedCompactLabel" = "非対応";
+"SingleCombinedVersionFormat" = "バージョン: %@";
+"LimitedSupportDescription" = "アップデート情報は通常利用できますが、古いか不正確な場合があります。ここで直接アップデートすることはできません。";
+"FullSupportDescription" = "完全に対応しています。信頼できるバージョン情報があり、アプリ内で直接アップデートを管理できます。\n\n表示されているバージョン情報が正しくない場合は、お気軽に問題を報告してください。";
+"CombinedVersionFormat" = "バージョン: %1$@ → %2$@";
 
 /* Action to update all apps that can be updated from within Latest. */
 "UpdateAllAction" = "全て更新";
 
 /* Action to check all apps for updates again. Used as label of the toolbar button. */
 "ReloadAction" = "再読み込み";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "手動";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "1時間ごと";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "毎日";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "毎週";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "自動で確認する場合、ウインドウを閉じた後もLatestはバックグラウンドで動作し続けます。";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "新しいアップデートを通知";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "ログイン時にLatestを開く";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "Homebrewでインストールしたアプリをアップデート";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latestはこれらのアプリに対して「brew upgrade」を実行します。インストーラが必要なアプリは、引き続きアプリ自体からアップデートされます。";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrewでアプリをアップデートできませんでした。";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrewはアップデートをインストールしませんでした。";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "サポートが限定的なアプリ";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "サポートが限定的なアプリを表示します。アップデート情報が古いか不正確な場合があり、Latestで直接アップデートすることはできません。";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "サポートされていないアプリ";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "アップデート情報がないアプリを表示します。";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "アップデート中";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "要対応";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "Latestの外でアップデート";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "アップデート完了";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "アップデート中";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "失敗";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "外部";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "完了";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "アプリを表示";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "アプリを隠す";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "停止";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "すべて停止";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "%@にアップデート済み";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "Homebrewでアップデート中…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "ダウンロード中";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ / %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "確認: %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "たった今";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "自動確認はオフです";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "1時間ごとに確認";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "毎日確認";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "毎週確認";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "次回: %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "このアプリのアップデートにLatestがどの程度対応しているか";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "無視";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "無視しない";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "リリース日: %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "%@にアップデート";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "バージョン%1$@が利用可能です。現在のバージョンは%2$@です。";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "最新バージョン（%@）を使用しています。";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "アップデートに失敗しました";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "アップデートを確認中…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "アップデートを確認";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "自動確認";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "アップデート";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "アプリリスト";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "メニューバーに表示";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "ウインドウを閉じた後も、LatestはDockにアイコンを表示せずにメニューバーで動作し続けます。";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "Latestを開く";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "アップデートを確認";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "設定…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "Latestを終了";

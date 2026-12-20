@@ -10,7 +10,7 @@
 "AvailableSection" = "Tersedia";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "Kemaskini Tersedia";
+"AvailableUpdatesSection" = "Sedia Dikemas Kini";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "Batal";
@@ -40,7 +40,7 @@
 "InstalledSection" = "Dipasang";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "Apps Dipasang";
+"InstalledAppsSection" = "Terkini";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "Memasang";
@@ -88,7 +88,7 @@
 "LocalVersionFormat" = "Versi anda: %@";
 
 /* Error description when the attempt to update an app from the App Store failed because the user is not signed in with their App Store account. */
-"AppStoreNotSignedInError" = "Not Signed In";
+"AppStoreNotSignedInError" = "Belum Log Masuk";
 
 /* Sorting option to list by app names alphabetically. Displayed in menu with title: 'Sort By' -> 'Name' */
 "NameSortOption" = "Nama";
@@ -100,27 +100,27 @@
 "AppStoreNotSignedInErrorRecoverySuggestion" = "Daftar masuk ke Mac App Store untuk mengemas kini applikasi ini.";
 
 /* Error message stating that update info could not be retrieved for a given app. */
-"UpdateInfoUnavailableErrorFailureReason" = "Update information could not be retrieved for this app.";
+"UpdateInfoUnavailableErrorFailureReason" = "Maklumat kemaskini untuk app ini tidak dapat diperoleh.";
 
 /* Error message that no release notes were found. */
-"ReleaseNotesUnavailableErrorFailureReason" = "Release notes are not available for this app.";
+"ReleaseNotesUnavailableErrorFailureReason" = "Nota keluaran tidak tersedia untuk app ini.";
 
 /* The source name for apps checked via the Homebrew package manager. */
 "HomebrewSource" = "Homebrew";
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
-"ExternalUpdateAction" = "Update in %@";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"ExternalUpdateAction" = "Kemaskini dalam %@";
+"UnsupportedLabel" = "Tiada sokongan";
+"LimitedSupportLabel" = "Sokongan terhad";
+"NoSupportDescription" = "Maklumat kemaskini tidak tersedia. Semak app atau laman webnya untuk mengurus kemaskini.";
+"SupportedCompactLabel" = "Disokong";
+"LimitedSupportCompactLabel" = "Terhad";
+"SupportedLabel" = "Disokong";
+"UnsupportedCompactLabel" = "Tidak disokong";
+"SingleCombinedVersionFormat" = "Versi: %@";
+"LimitedSupportDescription" = "Maklumat kemaskini biasanya tersedia, tetapi kadangkala mungkin lapuk atau tidak tepat. Kemaskini tidak boleh dilakukan terus di sini.";
+"FullSupportDescription" = "Disokong sepenuhnya. Maklumat versi yang boleh dipercayai tersedia, dan kemaskini boleh diurus terus dalam app.\n\nJika maklumat versi yang dipaparkan tidak betul, sila laporkan isu tersebut.";
+"CombinedVersionFormat" = "Versi: %1$@ → %2$@";
 
 /* Action to update all apps that can be updated from within Latest. */
 "UpdateAllAction" = "Kemaskini Semua";
@@ -139,3 +139,168 @@
 
 /* Description of the setting to include apps without update information in the app list. */
 "IncludeUnsupportedAppsDescription" = "Tunjukkan applikasi tanpa sebarang maklumat sedia ada dikemas kini.";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "Secara manual";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "Setiap jam";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "Setiap hari";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "Setiap minggu";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "Dengan semakan automatik, Latest terus berjalan di latar belakang selepas tetingkapnya ditutup.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "Maklumkan saya tentang kemaskini baharu";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "Buka Latest semasa log masuk";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "Kemaskini apps yang dipasang dengan Homebrew";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest menjalankan “brew upgrade” untuk apps ini. Apps yang memerlukan pemasang masih dikemas kini dari dalam app itu sendiri.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew tidak dapat mengemas kini app.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew tidak memasang kemaskini.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "Sedang Dikemas Kini";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "Perlu Perhatian";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "Kemaskini di Luar Latest";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "Baru Dikemas Kini";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "Dikemas Kini";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "Gagal";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "Luaran";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "Selesai";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "Tunjukkan apps";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "Sembunyikan apps";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "Hentikan";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "Hentikan Semua";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "Dikemas kini ke %@";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "Mengemas kini dengan Homebrew…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "Memuat turun";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ daripada %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "disemak %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "sebentar tadi";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "Semakan automatik dimatikan";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "Menyemak setiap jam";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "Menyemak setiap hari";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "Menyemak setiap minggu";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "semakan seterusnya %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "Sejauh mana Latest menyokong kemaskini app ini";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "Abaikan";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "Jangan Abaikan";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "Dikeluarkan %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "Kemaskini ke %@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "Versi %1$@ tersedia. Versi anda %2$@.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "Anda mempunyai versi terkini, %@.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "Kemaskini Gagal";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "Menyemak kemaskini…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "Semak kemaskini";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "Semakan Automatik";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "Kemaskini";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "Senarai Apps";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "Tunjukkan dalam bar menu";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "Selepas tetingkapnya ditutup, Latest terus berjalan dalam bar menu, tanpa ikon di Dock.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "Buka Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "Semak Kemaskini";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "Seting…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "Keluar Latest";

@@ -16,7 +16,7 @@
 "AvailableSection" = "Beschikbaar";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "Beschikbare updates";
+"AvailableUpdatesSection" = "Klaar om bij te werken";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "Annuleer";
@@ -46,7 +46,7 @@
 "InstalledSection" = "Geïnstalleerd";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "Geïnstalleerde apps";
+"InstalledAppsSection" = "Up-to-date";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "Installeren";
@@ -110,20 +110,197 @@
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
 "ExternalUpdateAction" = "In %@ updaten";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"NoSupportDescription" = "Er is geen update-informatie beschikbaar. Kijk in de app of op de website ervan om updates te beheren.";
+"UnsupportedLabel" = "Geen ondersteuning";
+"LimitedSupportLabel" = "Beperkte ondersteuning";
+"SupportedCompactLabel" = "Ondersteund";
+"LimitedSupportCompactLabel" = "Beperkt";
+"SupportedLabel" = "Ondersteund";
+"UnsupportedCompactLabel" = "Niet ondersteund";
+"SingleCombinedVersionFormat" = "Versie: %@";
+"LimitedSupportDescription" = "Update-informatie is meestal beschikbaar, maar kan soms verouderd of onjuist zijn. Updates kunnen hier niet direct worden uitgevoerd.";
+"FullSupportDescription" = "Volledig ondersteund. Er is betrouwbare versie-informatie beschikbaar en updates kunnen direct in de app worden beheerd.\n\nAls de getoonde versie-informatie onjuist is, meld dan gerust een probleem.";
+"CombinedVersionFormat" = "Versie: %1$@ → %2$@";
 
 /* Action to update all apps that can be updated from within Latest. */
 "UpdateAllAction" = "Werk alle bij";
 
 /* Action to check all apps for updates again. Used as label of the toolbar button. */
 "ReloadAction" = "Laad opnieuw";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "Handmatig";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "Elk uur";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "Elke dag";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "Elke week";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "Bij automatisch controleren blijft Latest op de achtergrond actief nadat het venster is gesloten.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "Meld nieuwe updates";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "Open Latest bij inloggen";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "Werk met Homebrew geïnstalleerde apps bij";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest voert voor deze apps ‘brew upgrade’ uit. Apps die een installatieprogramma nodig hebben, worden nog steeds vanuit de app zelf bijgewerkt.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew kon de app niet bijwerken.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew heeft de update niet geïnstalleerd.";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "Apps met beperkte ondersteuning";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "Toon apps met beperkte ondersteuning. Update-informatie kan verouderd of onjuist zijn, en updates kunnen niet direct in Latest worden uitgevoerd.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "Niet-ondersteunde apps";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "Toon apps zonder beschikbare update-informatie.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "Wordt bijgewerkt";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "Vereist aandacht";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "Buiten Latest bijwerken";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "Zojuist bijgewerkt";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "Bezig";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "Mislukt";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "Extern";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "Bijgewerkt";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "Toon apps";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "Verberg apps";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "Stop";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "Stop alle";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "Bijgewerkt naar %@";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "Bijwerken met Homebrew…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "Downloaden";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ van %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "gecontroleerd %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "zojuist";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "Automatisch controleren staat uit";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "Controleert elk uur";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "Controleert elke dag";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "Controleert elke week";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "volgende controle %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "Hoe goed Latest het bijwerken van deze app ondersteunt";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "Negeer";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "Negeer niet";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "Uitgebracht op %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "Werk bij naar %@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "Versie %1$@ is beschikbaar. Je hebt %2$@.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "Je hebt de nieuwste versie, %@.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "Bijwerken mislukt";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "Zoeken naar updates…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "Zoek naar updates";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "Automatisch controleren";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "Bijwerken";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "Lijst met apps";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "Toon in menubalk";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "Latest blijft na het sluiten van het venster actief in de menubalk, zonder symbool in het Dock.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "Open Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "Zoek naar updates";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "Instellingen…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "Stop Latest";

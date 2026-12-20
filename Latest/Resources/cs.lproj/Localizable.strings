@@ -13,7 +13,7 @@
 "AvailableSection" = "Dostupné";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "Dostupné aktualizace";
+"AvailableUpdatesSection" = "Připraveno k aktualizaci";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "Zrušit";
@@ -40,7 +40,7 @@
 "InstalledSection" = "Nainstalované";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "Nainstalované aplikace";
+"InstalledAppsSection" = "Aktuální";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "Instalace";
@@ -109,21 +109,198 @@
 "HomebrewSource" = "Homebrew";
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
-"ExternalUpdateAction" = "Update in %@";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"ExternalUpdateAction" = "Aktualizovat v %@";
+"UnsupportedLabel" = "Bez podpory";
+"LimitedSupportLabel" = "Omezená podpora";
+"NoSupportDescription" = "Informace o aktualizacích nejsou k dispozici. Aktualizace spravujte v aplikaci nebo na jejím webu.";
+"SupportedCompactLabel" = "Podporováno";
+"LimitedSupportCompactLabel" = "Omezeno";
+"SupportedLabel" = "Podporováno";
+"UnsupportedCompactLabel" = "Nepodporováno";
+"SingleCombinedVersionFormat" = "Verze: %@";
+"LimitedSupportDescription" = "Informace o aktualizacích jsou obvykle k dispozici, ale někdy mohou být zastaralé nebo nepřesné. Aktualizovat přímo zde nelze.";
+"FullSupportDescription" = "Plně podporováno. Jsou k dispozici spolehlivé informace o verzích a aktualizace lze spravovat přímo v aplikaci.\n\nPokud jsou zobrazené informace o verzi nesprávné, nahlaste prosím problém.";
+"CombinedVersionFormat" = "Verze: %1$@ → %2$@";
 
 /* Action to update all apps that can be updated from within Latest. */
 "UpdateAllAction" = "Aktualizovat vše";
 
 /* Action to check all apps for updates again. Used as label of the toolbar button. */
 "ReloadAction" = "Načíst znovu";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "Ručně";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "Každou hodinu";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "Každý den";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "Každý týden";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "Při automatické kontrole Latest po zavření okna dál běží na pozadí.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "Upozorňovat na nové aktualizace";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "Otevírat Latest po přihlášení";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "Aktualizovat aplikace nainstalované přes Homebrew";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest pro tyto aplikace spouští „brew upgrade“. Aplikace, které potřebují instalátor, se dál aktualizují samy.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew nemohl aplikaci aktualizovat.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew aktualizaci nenainstaloval.";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "Aplikace s omezenou podporou";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "Zobrazovat aplikace s omezenou podporou. Informace o aktualizacích mohou být zastaralé nebo nepřesné a aktualizovat je přímo v Latest nelze.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "Nepodporované aplikace";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "Zobrazovat aplikace bez dostupných informací o aktualizacích.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "Aktualizuje se";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "Vyžaduje pozornost";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "Aktualizace mimo Latest";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "Právě aktualizováno";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "Aktualizuje se";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "Selhalo";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "Externí";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "Aktualizováno";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "Zobrazit aplikace";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "Skrýt aplikace";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "Zastavit";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "Zastavit vše";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "Aktualizováno na %@";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "Aktualizace přes Homebrew…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "Stahování";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ z %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "zkontrolováno %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "právě teď";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "Automatická kontrola je vypnutá";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "Kontrola každou hodinu";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "Kontrola každý den";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "Kontrola každý týden";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "další kontrola %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "Jak dobře Latest podporuje aktualizaci této aplikace";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "Ignorovat";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "Neignorovat";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "Vydáno %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "Aktualizovat na %@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "Je k dispozici verze %1$@. Máte verzi %2$@.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "Máte nejnovější verzi, %@.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "Aktualizace selhala";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "Kontrola aktualizací…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "Kontrolovat aktualizace";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "Automatická kontrola";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "Aktualizace";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "Seznam aplikací";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "Zobrazovat na řádku nabídek";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "Po zavření okna Latest dál běží na řádku nabídek, bez ikony v Docku.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "Otevřít Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "Zkontrolovat aktualizace";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "Nastavení…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "Ukončit Latest";

@@ -2,122 +2,305 @@
 
 
 /* Cancel button in an update dialogue */
-"CancelAction" = "Cancel";
+"CancelAction" = "Hủy";
 /* Describes how many apps are in a section, number of apps is inserted in placeholder. */
 "SectionTitle" = "%1$@ <u>(%2$@)</u>";
 
 /* Title of alert stating that an error occurred during an app update. The placeholder %@ will be replaced with the name of the app. */
-"UpdateErrorAlertTitle" = "An error occurred while updating %@.";
+"UpdateErrorAlertTitle" = "Đã xảy ra lỗi khi cập nhật %@.";
 
 /* Touch Bar section title for available updates */
-"AvailableSection" = "Available";
+"AvailableSection" = "Có sẵn";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "Available Updates";
+"AvailableUpdatesSection" = "Sẵn sàng cập nhật";
 
 /* Update progress state of cancelling an update */
-"CancellingUpdateStatus" = "Cancelling";
+"CancellingUpdateStatus" = "Đang hủy";
 
 /* Update progress state of downloading an update. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes. One expected output would be 'Downloading 3 MB of 21 MB' */
-"DownloadingUpdateStatus" = "Downloading %@ of %@";
+"DownloadingUpdateStatus" = "Đang tải về %@ / %@";
 
 /* Description of button that opens an error dialogue. */
-"ErrorButtonAccessibilityTitle" = "Error while updating app";
+"ErrorButtonAccessibilityTitle" = "Lỗi khi cập nhật ứng dụng";
 
 /* Update progress state of extracting the downloaded update */
-"ExtractingUpdateStatus" = "Extracting Update";
+"ExtractingUpdateStatus" = "Đang giải nén bản cập nhật";
 
 /* Touch Bar section title for ignored apps */
-"IgnoredSection" = "Ignored";
+"IgnoredSection" = "Bị bỏ qua";
 
 /* Table Section Header for ignored apps */
-"IgnoredAppsSection" = "Ignored Apps";
+"IgnoredAppsSection" = "Ứng dụng bị bỏ qua";
 
 /* Update progress state of initializing an update */
-"InitializingUpdateStatus" = "Initializing";
+"InitializingUpdateStatus" = "Đang khởi tạo";
 
 /* Touch Bar section title for installed apps */
-"InstalledSection" = "Installed";
+"InstalledSection" = "Đã cài đặt";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "Installed Apps";
+"InstalledAppsSection" = "Đã mới nhất";
 
 /* Update progress state of installing an update */
-"InstallingUpdateStatus" = "Installing";
+"InstallingUpdateStatus" = "Đang cài đặt";
 
 /* The source name of apps loaded from the App Store. */
 "AppStoreSource" = "Mac App Store";
 
 /* New Version String */
-"RemoteVersionFormat" = "New version: %@";
+"RemoteVersionFormat" = "Phiên bản mới: %@";
 
 /* Title of release notes empty state */
 "NoAppSelectedTitle" = "No app selected.";
 
 /* Button to retry an update in an error dialogue */
-"RetryAction" = "Retry";
+"RetryAction" = "Thử lại";
 
 /* Reveal in Finder Row action */
-"RevealAction" = "Reveal";
+"RevealAction" = "Hiện";
 
 /* Action to open the app. */
-"OpenAction" = "Open";
+"OpenAction" = "Mở";
 
 /* Description of release notes empty state */
-"NoAppSelectedDescription" = "Select an app from the list to read its release notes.";
+"NoAppSelectedDescription" = "Chọn một ứng dụng trong danh sách để đọc ghi chú phát hành.";
 
 /* Update String */
-"UpdateAction" = "Update";
+"UpdateAction" = "Cập nhật";
 
 /* The description of the app's source. e.g. 'Source: Mac App Store' */
-"AppSource" = "Source: %@";
+"AppSource" = "Nguồn: %@";
 
 /* Update progress state of waiting to start an update */
-"WaitingUpdateStatus" = "Waiting";
+"WaitingUpdateStatus" = "Đang chờ";
 
 /* The source name for apps loaded from third-party websites. */
 "WebSource" = "Web";
 
 /* Current Version String */
-"LocalVersionFormat" = "Your version: %@";
+"LocalVersionFormat" = "Phiên bản của bạn: %@";
 
 /* Error description when the attempt to update an app from the App Store failed because the user is not signed in with their App Store account. */
-"AppStoreNotSignedInError" = "Not Signed In";
+"AppStoreNotSignedInError" = "Chưa đăng nhập";
 
 /* Sorting option to list by app names alphabetically. Displayed in menu with title: 'Sort By' -> 'Name' */
-"NameSortOption" = "Name";
+"NameSortOption" = "Tên";
 
 /* Update date sorting option. Displayed in menu with title: 'Sort By' -> 'Date' */
-"DateSortOption" = "Date";
+"DateSortOption" = "Ngày";
 
 /* Short description of error stating that update info could not be retrieved for a given app. */
-"UpdateInfoUnavailableError" = "Update Information Unavailable";
+"UpdateInfoUnavailableError" = "Không có thông tin cập nhật";
 
 /* Error description when the attempt to update an app from the App Store failed because the user is not signed in with their App Store account. */
-"AppStoreNotSignedInErrorRecoverySuggestion" = "Sign in to the Mac App Store to update this app.";
+"AppStoreNotSignedInErrorRecoverySuggestion" = "Đăng nhập vào Mac App Store để cập nhật ứng dụng này.";
 
 /* Error message stating that update info could not be retrieved for a given app. */
-"UpdateInfoUnavailableErrorFailureReason" = "Update information could not be retrieved for this app.";
+"UpdateInfoUnavailableErrorFailureReason" = "Không thể lấy thông tin cập nhật cho ứng dụng này.";
 
 /* Short description of error that no release notes were found. */
-"ReleaseNotesUnavailableError" = "No Release Notes";
+"ReleaseNotesUnavailableError" = "Không có ghi chú phát hành";
 
 /* Error message that no release notes were found. */
-"ReleaseNotesUnavailableErrorFailureReason" = "Release notes are not available for this app.";
+"ReleaseNotesUnavailableErrorFailureReason" = "Ứng dụng này không có ghi chú phát hành.";
 
 /* The source name for apps checked via the Homebrew package manager. */
 "HomebrewSource" = "Homebrew";
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
-"ExternalUpdateAction" = "Update in %@";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"ExternalUpdateAction" = "Cập nhật trong %@";
+"UnsupportedLabel" = "Không hỗ trợ";
+"LimitedSupportLabel" = "Hỗ trợ hạn chế";
+"NoSupportDescription" = "Không có thông tin cập nhật. Hãy kiểm tra ứng dụng hoặc trang web của ứng dụng để quản lý bản cập nhật.";
+"SupportedCompactLabel" = "Được hỗ trợ";
+"LimitedSupportCompactLabel" = "Hạn chế";
+"SupportedLabel" = "Được hỗ trợ";
+"UnsupportedCompactLabel" = "Không hỗ trợ";
+"SingleCombinedVersionFormat" = "Phiên bản: %@";
+"LimitedSupportDescription" = "Thông tin cập nhật thường có sẵn nhưng đôi khi có thể đã cũ hoặc không chính xác. Không thể cập nhật trực tiếp tại đây.";
+"FullSupportDescription" = "Hỗ trợ đầy đủ. Có thông tin phiên bản đáng tin cậy và có thể quản lý bản cập nhật trực tiếp trong ứng dụng.\n\nNếu thông tin phiên bản hiển thị không chính xác, vui lòng báo cáo sự cố.";
+"CombinedVersionFormat" = "Phiên bản: %1$@ → %2$@";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "Thủ công";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "Mỗi giờ";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "Mỗi ngày";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "Mỗi tuần";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "Khi kiểm tra tự động, Latest vẫn chạy ở chế độ nền sau khi đóng cửa sổ.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "Thông báo cho tôi về bản cập nhật mới";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "Mở Latest khi đăng nhập";
+
+/* Action to update all apps that can be updated from within Latest. */
+"UpdateAllAction" = "Cập nhật tất cả";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "Cập nhật ứng dụng được cài bằng Homebrew";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest chạy “brew upgrade” cho các ứng dụng này. Các ứng dụng cần trình cài đặt vẫn tự cập nhật từ bên trong ứng dụng.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew không thể cập nhật ứng dụng.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew đã không cài đặt bản cập nhật.";
+
+/* Action to check all apps for updates again. Used as label of the toolbar button. */
+"ReloadAction" = "Tải lại";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "Ứng dụng được hỗ trợ hạn chế";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "Hiển thị ứng dụng được hỗ trợ hạn chế. Thông tin cập nhật có thể đã cũ hoặc không chính xác, và không thể cập nhật trực tiếp trong Latest.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "Ứng dụng không được hỗ trợ";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "Hiển thị ứng dụng không có thông tin cập nhật.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "Đang cập nhật";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "Cần chú ý";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "Cập nhật bên ngoài Latest";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "Vừa cập nhật";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "Đang cập nhật";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "Thất bại";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "Bên ngoài";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "Đã cập nhật";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "Hiện ứng dụng";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "Ẩn ứng dụng";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "Dừng";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "Dừng tất cả";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "Đã cập nhật lên %@";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "Đang cập nhật bằng Homebrew…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "Đang tải về";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ / %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "đã kiểm tra %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "vừa xong";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "Kiểm tra tự động đang tắt";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "Kiểm tra mỗi giờ";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "Kiểm tra mỗi ngày";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "Kiểm tra mỗi tuần";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "lần kiểm tra tiếp theo %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "Mức độ Latest hỗ trợ cập nhật ứng dụng này";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "Bỏ qua";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "Không bỏ qua";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "Phát hành %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "Cập nhật lên %@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "Đã có phiên bản %1$@. Phiên bản của bạn là %2$@.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "Bạn đang dùng phiên bản mới nhất, %@.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "Cập nhật thất bại";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "Đang kiểm tra bản cập nhật…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "Kiểm tra bản cập nhật";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "Kiểm tra tự động";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "Cập nhật";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "Danh sách ứng dụng";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "Hiển thị trên thanh menu";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "Sau khi đóng cửa sổ, Latest vẫn chạy trên thanh menu, không có biểu tượng trên Dock.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "Mở Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "Kiểm tra bản cập nhật";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "Cài đặt…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "Thoát Latest";

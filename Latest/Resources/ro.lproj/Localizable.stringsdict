@@ -13,7 +13,7 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>zero</key>
-			<string>La zi!</string>
+			<string>La zi</string>
 			<key>one</key>
 			<string>%d actualizare disponibila</string>
 			<key>few</key>
@@ -21,6 +21,78 @@
 			<key>other</key>
 			<string>%d actualizari disponibile</string>
 		</dict>
+	</dict>
+	<key>UpdateAllToolTip</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Actualizează %d aplicație</string>
+			<key>few</key>
+			<string>Actualizează %d aplicații</string>
+			<key>other</key>
+			<string>Actualizează %d de aplicații</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfOtherApps</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Încă %d aplicație</string>
+			<key>few</key>
+			<string>Încă %d aplicații</string>
+			<key>other</key>
+			<string>Încă %d de aplicații</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfAppsUpdating</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Se actualizează %d aplicație</string>
+			<key>few</key>
+			<string>Se actualizează %d aplicații</string>
+			<key>other</key>
+			<string>Se actualizează %d de aplicații</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>MoreAppsAction</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Încă %d aplicație</string>
+			<key>few</key>
+			<string>Încă %d aplicații</string>
+			<key>other</key>
+			<string>Încă %d de aplicații</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
 	</dict>
 </dict>
 </plist>

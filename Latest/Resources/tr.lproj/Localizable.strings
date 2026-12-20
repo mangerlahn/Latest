@@ -10,7 +10,7 @@
 "AvailableSection" = "Mevcut";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "Mevcut Güncellemeler";
+"AvailableUpdatesSection" = "Güncellemeye Hazır";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "İptal";
@@ -40,7 +40,7 @@
 "InstalledSection" = "Yüklendi";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "Yüklenmiş Uygulamalar";
+"InstalledAppsSection" = "Güncel";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "Yükleniyor";
@@ -110,20 +110,197 @@
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
 "ExternalUpdateAction" = "%@ ile güncelle";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"UnsupportedLabel" = "Destek yok";
+"LimitedSupportLabel" = "Sınırlı destek";
+"NoSupportDescription" = "Güncelleme bilgisi mevcut değil. Güncellemeleri yönetmek için uygulamaya veya web sitesine bakın.";
+"SupportedCompactLabel" = "Destekleniyor";
+"LimitedSupportCompactLabel" = "Sınırlı";
+"SupportedLabel" = "Destekleniyor";
+"UnsupportedCompactLabel" = "Desteklenmiyor";
+"SingleCombinedVersionFormat" = "Versiyon: %@";
+"LimitedSupportDescription" = "Güncelleme bilgileri genellikle mevcuttur ancak bazen eski veya hatalı olabilir. Buradan doğrudan güncelleme yapılamaz.";
+"FullSupportDescription" = "Tam destek. Güvenilir versiyon bilgileri mevcuttur ve güncellemeler doğrudan uygulama içinden yönetilebilir.\n\nGösterilen versiyon bilgileri hatalıysa sorunu bildirmekten çekinmeyin.";
+"CombinedVersionFormat" = "Versiyon: %1$@ → %2$@";
 
 /* Action to update all apps that can be updated from within Latest. */
 "UpdateAllAction" = "Tümünü Güncelle";
 
 /* Action to check all apps for updates again. Used as label of the toolbar button. */
 "ReloadAction" = "Yenile";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "Elle";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "Saatte bir";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "Günde bir";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "Haftada bir";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "Otomatik denetimde Latest, pencere kapatıldıktan sonra arka planda çalışmaya devam eder.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "Yeni güncellemeleri bildir";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "Oturum açılınca Latest’i aç";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "Homebrew ile yüklenen uygulamaları güncelle";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest bu uygulamalar için “brew upgrade” komutunu çalıştırır. Yükleyici gerektiren uygulamalar kendi içlerinden güncellenmeye devam eder.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew uygulamayı güncelleyemedi.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew güncellemeyi yüklemedi.";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "Sınırlı desteğe sahip uygulamalar";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "Sınırlı desteğe sahip uygulamaları göster. Güncelleme bilgileri eski veya hatalı olabilir ve bu uygulamalar doğrudan Latest içinde güncellenemez.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "Desteklenmeyen uygulamalar";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "Güncelleme bilgisi bulunmayan uygulamaları göster.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "Güncelleniyor";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "İlgilenilmesi Gerekenler";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "Latest Dışında Güncelle";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "Az Önce Güncellenenler";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "Güncelleniyor";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "Başarısız";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "Harici";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "Güncellendi";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "Uygulamaları göster";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "Uygulamaları gizle";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "Durdur";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "Tümünü Durdur";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "%@ versiyonuna güncellendi";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "Homebrew ile güncelleniyor…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "İndiriliyor";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ / %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "denetlendi: %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "az önce";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "Otomatik denetim kapalı";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "Saatte bir denetlenir";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "Günde bir denetlenir";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "Haftada bir denetlenir";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "sonraki denetim: %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "Latest’in bu uygulamanın güncellenmesini ne kadar desteklediği";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "Yoksay";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "Yoksayma";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "Yayın tarihi: %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "%@ versiyonuna güncelle";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "%1$@ versiyonu mevcut. Yüklü versiyon: %2$@.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "En yeni versiyon yüklü: %@.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "Güncelleme Başarısız";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "Güncellemeler denetleniyor…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "Güncellemeleri denetle";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "Otomatik Denetim";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "Güncelleme";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "Uygulama Listesi";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "Menü çubuğunda göster";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "Pencere kapatıldıktan sonra Latest, Dock simgesi olmadan menü çubuğunda çalışmaya devam eder.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "Latest’i Aç";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "Güncellemeleri Denetle";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "Ayarlar…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "Latest’ten Çık";

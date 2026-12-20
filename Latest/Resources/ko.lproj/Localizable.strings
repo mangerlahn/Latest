@@ -25,7 +25,7 @@
 "RevealAction" = "공개";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "사용 가능한 업데이트";
+"AvailableUpdatesSection" = "업데이트 준비됨";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "취소";
@@ -55,7 +55,7 @@
 "InstalledSection" = "설치됨";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "설치된 앱";
+"InstalledAppsSection" = "최신 상태";
 
 /* Error message that no release notes were found */
 "ReleaseNotesUnavailableError" = "이 앱의 출시 정보 없음";
@@ -109,21 +109,198 @@
 "HomebrewSource" = "Homebrew";
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
-"ExternalUpdateAction" = "Update in %@";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"ExternalUpdateAction" = "%@에서 업데이트";
+"UnsupportedLabel" = "지원 안 됨";
+"LimitedSupportLabel" = "제한적 지원";
+"NoSupportDescription" = "업데이트 정보를 사용할 수 없습니다. 업데이트를 관리하려면 앱 또는 해당 웹 사이트를 확인하십시오.";
+"SupportedCompactLabel" = "지원됨";
+"LimitedSupportCompactLabel" = "제한적";
+"SupportedLabel" = "지원됨";
+"UnsupportedCompactLabel" = "지원 안 됨";
+"SingleCombinedVersionFormat" = "버전: %@";
+"LimitedSupportDescription" = "업데이트 정보는 대체로 사용할 수 있지만 오래되었거나 정확하지 않을 수 있습니다. 여기에서 직접 업데이트할 수 없습니다.";
+"FullSupportDescription" = "완전히 지원됩니다. 신뢰할 수 있는 버전 정보를 사용할 수 있으며, 앱 내에서 직접 업데이트를 관리할 수 있습니다.\n\n표시된 버전 정보가 정확하지 않으면 언제든지 문제를 보고해 주십시오.";
+"CombinedVersionFormat" = "버전: %1$@ → %2$@";
 
 /* Action to update all apps that can be updated from within Latest. */
 "UpdateAllAction" = "모두 업데이트";
 
 /* Action to check all apps for updates again. Used as label of the toolbar button. */
 "ReloadAction" = "다시 불러오기";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "수동";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "매시간";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "매일";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "매주";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "자동으로 확인하는 경우, 윈도우를 닫은 후에도 Latest가 백그라운드에서 계속 실행됩니다.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "새 업데이트 알림 받기";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "로그인 시 Latest 열기";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "Homebrew로 설치한 앱 업데이트";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest가 이 앱들에 대해 ‘brew upgrade’를 실행합니다. 설치 프로그램이 필요한 앱은 계속 앱 자체에서 업데이트됩니다.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew가 앱을 업데이트하지 못했습니다.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew가 업데이트를 설치하지 않았습니다.";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "제한적으로 지원되는 앱";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "제한적으로 지원되는 앱을 표시합니다. 업데이트 정보가 오래되었거나 정확하지 않을 수 있으며, Latest에서 직접 업데이트할 수 없습니다.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "지원되지 않는 앱";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "업데이트 정보가 없는 앱을 표시합니다.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "업데이트 중";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "확인 필요";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "Latest 외부에서 업데이트";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "방금 업데이트됨";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "업데이트 중";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "실패";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "외부";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "업데이트됨";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "앱 보기";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "앱 가리기";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "중지";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "모두 중지";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "%@(으)로 업데이트됨";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "Homebrew로 업데이트 중…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "다운로드 중";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ / %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "마지막 확인: %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "방금";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "자동 확인 꺼짐";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "매시간 확인";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "매일 확인";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "매주 확인";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "다음 확인: %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "Latest가 이 앱의 업데이트를 지원하는 정도";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "무시";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "무시하지 않음";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "출시일: %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "%@(으)로 업데이트";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "버전 %1$@을(를) 사용할 수 있습니다. 현재 버전은 %2$@입니다.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "최신 버전(%@)을 사용 중입니다.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "업데이트 실패";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "업데이트 확인 중…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "업데이트 확인";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "자동 확인";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "업데이트";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "앱 목록";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "메뉴 막대에 표시";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "윈도우를 닫은 후에도 Latest가 Dock 아이콘 없이 메뉴 막대에서 계속 실행됩니다.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "Latest 열기";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "업데이트 확인";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "설정…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "Latest 종료";

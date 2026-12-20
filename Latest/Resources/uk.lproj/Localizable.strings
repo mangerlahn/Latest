@@ -10,7 +10,7 @@
 "AvailableSection" = "Доступно";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "Доступні Оновлення";
+"AvailableUpdatesSection" = "Готові до оновлення";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "Скасувати";
@@ -40,7 +40,7 @@
 "InstalledSection" = "Встановлено";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "Встановлені застосунки";
+"InstalledAppsSection" = "Оновлені";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "Встановлення";
@@ -139,3 +139,168 @@
 
 /* Description of the setting to include apps without update information in the app list. */
 "IncludeUnsupportedAppsDescription" = "Показувати програми без доступної інформації про оновлення.";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "Вручну";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "Щогодини";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "Щодня";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "Щотижня";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "Під час автоматичної перевірки Latest продовжує працювати у фоні після закриття вікна.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "Сповіщати про нові оновлення";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "Відкривати Latest під час входу";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "Оновлювати застосунки, встановлені через Homebrew";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest виконує «brew upgrade» для цих застосунків. Застосунки, яким потрібен інсталятор, і надалі оновлюються через сам застосунок.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew не вдалося оновити застосунок.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew не встановив оновлення.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "Оновлюються";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "Потребують уваги";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "Оновлення поза Latest";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "Щойно оновлені";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "Оновлюються";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "Помилки";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "Зовнішні";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "Оновлені";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "Показати застосунки";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "Сховати застосунки";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "Зупинити";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "Зупинити все";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "Оновлено до %@";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "Оновлення через Homebrew…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "Завантаження";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ з %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "перевірено %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "щойно";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "Автоматичну перевірку вимкнено";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "Перевірка щогодини";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "Перевірка щодня";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "Перевірка щотижня";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "наступна перевірка %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "Наскільки добре Latest підтримує оновлення цього застосунку";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "Ігнорувати";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "Не ігнорувати";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "Випущено %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "Оновити до %@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "Доступна версія %1$@. У вас встановлено %2$@.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "У вас остання версія, %@.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "Не вдалося оновити";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "Перевірка оновлень…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "Перевіряти оновлення";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "Автоматична перевірка";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "Оновлення";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "Список застосунків";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "Показувати в смузі меню";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "Після закриття вікна Latest продовжує працювати в смузі меню, без значка в Dock.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "Відкрити Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "Перевірити оновлення";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "Налаштування…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "Закрити Latest";

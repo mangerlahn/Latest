@@ -5,19 +5,19 @@
 "SectionTitle" = "%1$@ <u>(%2$@)</u>";
 
 /* Title of alert stating that an error occurred during an app update. The placeholder %@ will be replaced with the name of the app. */
-"UpdateErrorAlertTitle" = "Пры абнаўленні адбылася памылка % @ .";
+"UpdateErrorAlertTitle" = "Пры абнаўленні %@ адбылася памылка.";
 
 /* Touch Bar section title for available updates */
 "AvailableSection" = "Даступна";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "Даступныя абнаўленні";
+"AvailableUpdatesSection" = "Гатовыя да абнаўлення";
 
 /* Update progress state of cancelling an update */
 "CancellingUpdateStatus" = "Адмена";
 
 /* Update progress state of downloading an update. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes. One expected output would be 'Downloading 3 MB of 21 MB' */
-"DownloadingUpdateStatus" = "Запампоўванне %@ of %@";
+"DownloadingUpdateStatus" = "Спампоўка: %@ з %@";
 
 /* Description of button that opens an error dialogue. */
 "ErrorButtonAccessibilityTitle" = "Памылка падчас абнаўленні дадатка";
@@ -38,7 +38,7 @@
 "InstalledSection" = "Устаноўка";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "Устаноўленыя дадаткі";
+"InstalledAppsSection" = "Абноўленыя";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "Устаноўка";
@@ -86,42 +86,219 @@
 "LocalVersionFormat" = "Ваша версія: %@";
 
 /* Error description when the attempt to update an app from the App Store failed because the user is not signed in with their App Store account. */
-"AppStoreNotSignedInError" = "Not Signed In";
+"AppStoreNotSignedInError" = "Уваход не выкананы";
 
 /* Sorting option to list by app names alphabetically. Displayed in menu with title: 'Sort By' -> 'Name' */
-"NameSortOption" = "Name";
+"NameSortOption" = "Назва";
 
 /* Update date sorting option. Displayed in menu with title: 'Sort By' -> 'Date' */
-"DateSortOption" = "Date";
+"DateSortOption" = "Дата";
 
 /* Error description when the attempt to update an app from the App Store failed because the user is not signed in with their App Store account. */
 "AppStoreNotSignedInErrorRecoverySuggestion" = "Увайдзіце ў Mac App Store, каб абнавіць гэты дадатак.";
 
 /* Error message stating that update info could not be retrieved for a given app. */
-"UpdateInfoUnavailableErrorFailureReason" = "Update information could not be retrieved for this app.";
+"UpdateInfoUnavailableErrorFailureReason" = "Не ўдалося атрымаць звесткі пра абнаўленні гэтага дадатку.";
 
 /* Error message that no release notes were found. */
-"ReleaseNotesUnavailableErrorFailureReason" = "Release notes are not available for this app.";
+"ReleaseNotesUnavailableErrorFailureReason" = "Для гэтага дадатку няма нататак да выпуску.";
 
 /* The source name for apps checked via the Homebrew package manager. */
 "HomebrewSource" = "Homebrew";
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
-"ExternalUpdateAction" = "Update in %@";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"ExternalUpdateAction" = "Абнавіць у %@";
+"NoSupportDescription" = "Звесткі пра абнаўленні недаступныя. Кіруйце абнаўленнямі ў самім дадатку або на яго сайце.";
+"UnsupportedLabel" = "Без падтрымкі";
+"LimitedSupportLabel" = "Абмежаваная падтрымка";
+"SupportedCompactLabel" = "Падтрымліваецца";
+"LimitedSupportCompactLabel" = "Абмежавана";
+"SupportedLabel" = "Падтрымліваецца";
+"UnsupportedCompactLabel" = "Не падтрымліваецца";
+"SingleCombinedVersionFormat" = "Версія: %@";
+"LimitedSupportDescription" = "Звесткі пра абнаўленні звычайна даступныя, але часам могуць быць састарэлымі або недакладнымі. Абнавіць непасрэдна тут нельга.";
+"FullSupportDescription" = "Поўная падтрымка. Даступныя надзейныя звесткі пра версіі, і абнаўленнямі можна кіраваць непасрэдна ў дадатку.\n\nКалі паказаныя звесткі пра версію няправільныя, паведаміце пра праблему.";
+"CombinedVersionFormat" = "Версія: %1$@ → %2$@";
 
 /* Action to update all apps that can be updated from within Latest. */
 "UpdateAllAction" = "Абнавіць усё";
 
 /* Action to check all apps for updates again. Used as label of the toolbar button. */
 "ReloadAction" = "Перазагрузіць";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "Уручную";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "Кожную гадзіну";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "Кожны дзень";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "Кожны тыдзень";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "Пры аўтаматычнай праверцы Latest працягвае працаваць у фоне пасля закрыцця акна.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "Апавяшчаць пра новыя абнаўленні";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "Адкрываць Latest пры ўваходзе ў сістэму";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "Абнаўляць дадаткі, усталяваныя праз Homebrew";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest выконвае «brew upgrade» для гэтых дадаткаў. Дадаткі, якім патрэбны ўсталёўшчык, і далей абнаўляюцца праз сам дадатак.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew не ўдалося абнавіць дадатак.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew не ўсталяваў абнаўленне.";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "Дадаткі з абмежаванай падтрымкай";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "Паказваць дадаткі з абмежаванай падтрымкай. Звесткі пра абнаўленні могуць быць састарэлымі або недакладнымі, і абнавіць іх непасрэдна ў Latest нельга.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "Непадтрымліваемыя дадаткі";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "Паказваць дадаткі без звестак пра абнаўленні.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "Абнаўляюцца";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "Патрабуюць увагі";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "Абнаўленне па-за Latest";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "Толькі што абноўлены";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "Абнаўляюцца";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "Памылкі";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "Знешнія";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "Абноўлены";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "Паказаць дадаткі";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "Схаваць дадаткі";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "Спыніць";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "Спыніць усе";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "Абноўлена да %@";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "Абнаўленне праз Homebrew…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "Спампоўка";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ з %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "праверана %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "толькі што";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "Аўтаматычная праверка выключана";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "Праверка кожную гадзіну";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "Праверка кожны дзень";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "Праверка кожны тыдзень";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "наступная праверка %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "Наколькі добра Latest падтрымлівае абнаўленне гэтага дадатку";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "Ігнараваць";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "Не ігнараваць";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "Выпушчана %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "Абнавіць да %@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "Даступна версія %1$@. У вас усталявана %2$@.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "У вас апошняя версія, %@.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "Не ўдалося абнавіць";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "Праверка абнаўленняў…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "Правяраць абнаўленні";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "Аўтаматычная праверка";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "Абнаўленне";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "Спіс дадаткаў";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "Паказваць у радку меню";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "Пасля закрыцця акна Latest працягвае працаваць у радку меню, без значка ў Dock.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "Адкрыць Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "Праверыць абнаўленні";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "Налады…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "Выйсці з Latest";

@@ -46,6 +46,24 @@ jobs:
           grep -E "error:|Test Case.*failed|Executed|TEST (SUCCEEDED|FAILED)|^Snapshot |Restarting after" test.log | head -100 || true
           grep -q "TEST SUCCEEDED" test.log
 
+      - name: Render localized snapshots
+        if: always()
+        run: |
+          # German has long texts, Arabic is laid out from right to left
+          for language in de ar; do
+            echo "::group::Snapshots in $language"
+            TEST_RUNNER_LATEST_SNAPSHOT_DIR="$GITHUB_WORKSPACE/snapshots/$language" xcodebuild test \
+              -project Latest.xcodeproj \
+              -scheme Latest \
+              -destination 'platform=macOS' \
+              -only-testing:"Latest Tests/InterfaceSnapshotTest" \
+              -testLanguage "$language" \
+              CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=NO \
+              > "test-$language.log" 2>&1 || true
+            grep -E "error:|Test Case.*failed|Executed|TEST (SUCCEEDED|FAILED)|^Snapshot " "test-$language.log" | head -40 || true
+            echo "::endgroup::"
+          done
+
       - name: Annotate compiler errors and warnings
         if: always()
         run: |
@@ -66,22 +84,22 @@ jobs:
         run: |
           [ -d snapshots ] || { echo "No snapshots were rendered."; exit 0; }
           cd snapshots
-          for image in *.png; do
-            [ -f "$image" ] || continue
+          for image in $(find . -name "*.png"); do
             sips -s format jpeg -s formatOptions 80 "$image" --out "${image%.png}.jpg" > /dev/null && rm "$image"
           done
-          for text in *.txt; do
-            [ -f "$text" ] || continue
-            echo "::group::$text"
+          # Localized snapshots are in subfolders named after the language, and are printed with it as prefix
+          for text in $(find . -name "*.txt" | sort); do
+            name=$(echo "${text#./}" | tr / -)
+            echo "::group::$name"
             cat "$text"
             echo "::endgroup::"
           done
-          for image in *.jpg; do
-            [ -f "$image" ] || continue
-            echo "::group::$image"
-            echo "=== BEGIN SNAPSHOT $image ==="
+          for image in $(find . -name "*.jpg" | sort); do
+            name=$(echo "${image#./}" | tr / -)
+            echo "::group::$name"
+            echo "=== BEGIN SNAPSHOT $name ==="
             base64 -i "$image" | fold -w 76
-            echo "=== END SNAPSHOT $image ==="
+            echo "=== END SNAPSHOT $name ==="
             echo "::endgroup::"
           done
 

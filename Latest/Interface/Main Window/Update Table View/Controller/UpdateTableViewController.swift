@@ -145,6 +145,7 @@ class UpdateTableViewController: NSViewController, NSMenuItemValidation, NSTable
 		let view = tableView.makeView(withIdentifier: SectionHeaderCellView.identifier, owner: self) as? SectionHeaderCellView ?? SectionHeaderCellView()
 		
 		view.section = section
+		view.contentInset = AppRowView.cellInset
 		view.toggleHandler = { [weak self] in
 			self?.toggleSection(of: section.kind)
 		}

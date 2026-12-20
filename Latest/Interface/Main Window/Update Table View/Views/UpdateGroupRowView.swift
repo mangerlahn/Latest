@@ -16,10 +16,9 @@ class UpdateGroupRowView: NSTableRowView {
 	override func layout() {
 		super.layout()
 		
-		// Group rows span the entire width, while the cells of app rows are inset. Inset the header the same way, so its title lines up with the app icons.
-		let inset = AppRowView.cellInset
+		// Align the title of the header with the app icons. The inset is applied by constraints within the header, which keep it on the leading side in right-to-left languages.
 		for case let header as SectionHeaderCellView in subviews {
-			header.frame = NSRect(x: inset, y: 0, width: max(0, bounds.width - inset * 2), height: bounds.height)
+			header.contentInset = AppRowView.cellInset
 		}
 	}
 }

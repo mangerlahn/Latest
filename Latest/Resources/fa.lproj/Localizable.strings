@@ -8,7 +8,7 @@
 "AvailableSection" = "در دسترس";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "بروزرسانی‌های موجود";
+"AvailableUpdatesSection" = "آماده‌ی بروزرسانی";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "لغو";
@@ -38,7 +38,7 @@
 "InstalledSection" = "نصب‌ شده";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "اپلیکیشن‌های نصب شده";
+"InstalledAppsSection" = "بروز";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "در حال نصب";
@@ -86,42 +86,219 @@
 "LocalVersionFormat" = "نسخه شما: %@";
 
 /* Error description when the attempt to update an app from the App Store failed because the user is not signed in with their App Store account. */
-"AppStoreNotSignedInError" = "Not Signed In";
+"AppStoreNotSignedInError" = "وارد نشده‌اید";
 
 /* Sorting option to list by app names alphabetically. Displayed in menu with title: 'Sort By' -> 'Name' */
-"NameSortOption" = "Name";
+"NameSortOption" = "نام";
 
 /* Update date sorting option. Displayed in menu with title: 'Sort By' -> 'Date' */
-"DateSortOption" = "Date";
+"DateSortOption" = "تاریخ";
 
 /* Error description when the attempt to update an app from the App Store failed because the user is not signed in with their App Store account. */
 "AppStoreNotSignedInErrorRecoverySuggestion" = "برای بروزرسانی این اپلیکشن وارد اپل‌استور مک شوید.";
 
 /* Error message stating that update info could not be retrieved for a given app. */
-"UpdateInfoUnavailableErrorFailureReason" = "Update information could not be retrieved for this app.";
+"UpdateInfoUnavailableErrorFailureReason" = "دریافت اطلاعات بروزرسانی برای این اپلیکیشن ممکن نبود.";
 
 /* Error message that no release notes were found. */
-"ReleaseNotesUnavailableErrorFailureReason" = "Release notes are not available for this app.";
+"ReleaseNotesUnavailableErrorFailureReason" = "یادداشت انتشار برای این اپلیکیشن موجود نیست.";
 
 /* The source name for apps checked via the Homebrew package manager. */
 "HomebrewSource" = "Homebrew";
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
-"ExternalUpdateAction" = "Update in %@";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"ExternalUpdateAction" = "بروزرسانی در %@";
+"UnsupportedLabel" = "بدون پشتیبانی";
+"LimitedSupportLabel" = "پشتیبانی محدود";
+"NoSupportDescription" = "اطلاعات بروزرسانی موجود نیست. برای مدیریت بروزرسانی‌ها به خود اپلیکیشن یا وب‌سایت آن مراجعه کنید.";
+"SupportedCompactLabel" = "پشتیبانی‌شده";
+"LimitedSupportCompactLabel" = "محدود";
+"SupportedLabel" = "پشتیبانی‌شده";
+"UnsupportedCompactLabel" = "پشتیبانی‌نشده";
+"SingleCombinedVersionFormat" = "نسخه: %@";
+"LimitedSupportDescription" = "اطلاعات بروزرسانی معمولاً موجود است، اما گاهی ممکن است قدیمی یا نادرست باشد. بروزرسانی مستقیم از اینجا ممکن نیست.";
+"FullSupportDescription" = "پشتیبانی کامل. اطلاعات نسخه‌ی قابل اعتماد موجود است و بروزرسانی‌ها را می‌توان مستقیماً در اپلیکیشن مدیریت کرد.\n\nاگر اطلاعات نسخه‌ی نمایش‌داده‌شده نادرست است، لطفاً مشکل را گزارش دهید.";
+"CombinedVersionFormat" = "نسخه: %1$@ ← %2$@";
 
 /* Action to update all apps that can be updated from within Latest. */
 "UpdateAllAction" = "بروزرسانی همه";
 
 /* Action to check all apps for updates again. Used as label of the toolbar button. */
 "ReloadAction" = "بارگذاری دوباره";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "دستی";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "هر ساعت";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "هر روز";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "هر هفته";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "در بررسی خودکار، Latest پس از بستن پنجره در پس‌زمینه به کار خود ادامه می‌دهد.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "اطلاع‌رسانی درباره‌ی بروزرسانی‌های جدید";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "باز کردن Latest هنگام ورود";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "بروزرسانی اپلیکیشن‌های نصب‌شده با Homebrew";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest برای این اپلیکیشن‌ها دستور «brew upgrade» را اجرا می‌کند. اپلیکیشن‌هایی که به نصب‌کننده نیاز دارند، همچنان از داخل خودشان بروزرسانی می‌شوند.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew نتوانست اپلیکیشن را بروزرسانی کند.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew بروزرسانی را نصب نکرد.";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "اپلیکیشن‌های با پشتیبانی محدود";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "نمایش اپلیکیشن‌های با پشتیبانی محدود. اطلاعات بروزرسانی ممکن است قدیمی یا نادرست باشد و نمی‌توان آن‌ها را مستقیماً در Latest بروزرسانی کرد.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "اپلیکیشن‌های پشتیبانی‌نشده";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "نمایش اپلیکیشن‌هایی که اطلاعات بروزرسانی ندارند.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "در حال بروزرسانی";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "نیازمند توجه";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "بروزرسانی خارج از Latest";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "به‌تازگی بروزرسانی‌شده";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "در حال بروزرسانی";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "ناموفق";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "خارجی";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "بروزرسانی‌شده";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "نمایش اپلیکیشن‌ها";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "پنهان کردن اپلیکیشن‌ها";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "توقف";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "توقف همه";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ ← %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "به %@ بروزرسانی شد";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "در حال بروزرسانی با Homebrew…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "در حال دانلود";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ از %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "بررسی‌شده %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "همین حالا";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "بررسی خودکار خاموش است";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "بررسی هر ساعت";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "بررسی هر روز";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "بررسی هر هفته";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "بررسی بعدی %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "میزان پشتیبانی Latest از بروزرسانی این اپلیکیشن";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "نادیده گرفتن";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "نادیده نگرفتن";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "منتشرشده %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "بروزرسانی به %@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "نسخه‌ی %1$@ موجود است. نسخه‌ی شما %2$@ است.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "شما جدیدترین نسخه، %@، را دارید.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "بروزرسانی ناموفق بود";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "در حال بررسی بروزرسانی‌ها…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "بررسی بروزرسانی‌ها";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "بررسی خودکار";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "بروزرسانی";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "فهرست اپلیکیشن‌ها";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "نمایش در نوار منو";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "پس از بستن پنجره، Latest بدون نماد در Dock، در نوار منو به کار خود ادامه می‌دهد.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "باز کردن Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "بررسی بروزرسانی‌ها";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "تنظیمات…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "خروج از Latest";

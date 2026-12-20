@@ -36,6 +36,19 @@ class SectionHeaderCellView: NSTableCellView {
 	/// The number formatter formatting the app counter.
 	private static let numberFormatter = NumberFormatter()
 
+	/// The horizontal inset of the header's contents.
+	///
+	/// Group rows span the entire width of the list, while the cells of app rows are inset. Headers use the same inset, so their title lines up with the app icons.
+	var contentInset: CGFloat = 0 {
+		didSet {
+			guard contentInset != oldValue else { return }
+			updateInsetConstraints()
+		}
+	}
+
+	private var leadingConstraint: NSLayoutConstraint!
+	private var trailingConstraint: NSLayoutConstraint!
+
 
 	// MARK: - Initialization
 
@@ -62,14 +75,24 @@ class SectionHeaderCellView: NSTableCellView {
 		stackView.translatesAutoresizingMaskIntoConstraints = false
 		addSubview(stackView)
 
+		leadingConstraint = stackView.leadingAnchor.constraint(equalTo: leadingAnchor)
+		trailingConstraint = stackView.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor)
+		updateInsetConstraints()
+
 		NSLayoutConstraint.activate([
-			stackView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 4),
-			stackView.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -6),
+			leadingConstraint,
+			trailingConstraint,
 			stackView.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -8)
 		])
 
 		// The entire header toggles collapsible sections
 		addGestureRecognizer(NSClickGestureRecognizer(target: self, action: #selector(headerClicked(_:))))
+	}
+
+
+	private func updateInsetConstraints() {
+		leadingConstraint.constant = contentInset + 4
+		trailingConstraint.constant = -(contentInset + 6)
 	}
 
 

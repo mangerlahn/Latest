@@ -17,7 +17,7 @@
 "AvailableSection" = "Dostupno";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "Dostupna ažuriranja";
+"AvailableUpdatesSection" = "Spremno za ažuriranje";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "Otkaži";
@@ -44,7 +44,7 @@
 "InstalledSection" = "Instalirano";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "Instalirani programi";
+"InstalledAppsSection" = "Ažurno";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "Instaliranje";
@@ -108,20 +108,197 @@
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
 "ExternalUpdateAction" = "Ažuriraj u %@";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"UnsupportedLabel" = "Bez podrške";
+"LimitedSupportLabel" = "Ograničena podrška";
+"NoSupportDescription" = "Informacije o ažuriranjima nisu dostupne. Ažuriranjima upravljajte u samom programu ili na njegovom veb-sajtu.";
+"SupportedCompactLabel" = "Podržano";
+"LimitedSupportCompactLabel" = "Ograničeno";
+"SupportedLabel" = "Podržano";
+"UnsupportedCompactLabel" = "Nepodržano";
+"SingleCombinedVersionFormat" = "Verzija: %@";
+"LimitedSupportDescription" = "Informacije o ažuriranjima su obično dostupne, ali ponekad mogu biti zastarele ili netačne. Ažuriranje nije moguće direktno ovde.";
+"FullSupportDescription" = "Potpuna podrška. Dostupne su pouzdane informacije o verzijama, a ažuriranjima se može upravljati direktno u programu.\n\nAko su prikazane informacije o verziji netačne, slobodno prijavite problem.";
+"CombinedVersionFormat" = "Verzija: %1$@ → %2$@";
 
 /* Action to update all apps that can be updated from within Latest. */
 "UpdateAllAction" = "Ažuriraj sve";
 
 /* Action to check all apps for updates again. Used as label of the toolbar button. */
 "ReloadAction" = "Učitaj ponovo";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "Ručno";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "Svakog sata";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "Svakog dana";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "Svake nedelje";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "Kod automatske provere Latest nastavlja da radi u pozadini nakon zatvaranja prozora.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "Obavesti me o novim ažuriranjima";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "Otvori Latest pri prijavljivanju";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "Ažuriraj programe instalirane preko Homebrew-a";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest za ove programe pokreće „brew upgrade”. Programi kojima je potreban instaler i dalje se ažuriraju sami.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew nije mogao da ažurira program.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew nije instalirao ažuriranje.";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "Programi sa ograničenom podrškom";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "Prikaži programe sa ograničenom podrškom. Informacije o ažuriranjima mogu biti zastarele ili netačne, a ažuriranje nije moguće direktno u programu Latest.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "Nepodržani programi";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "Prikaži programe bez dostupnih informacija o ažuriranjima.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "Ažurira se";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "Zahteva pažnju";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "Ažuriranje van programa Latest";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "Upravo ažurirano";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "Ažurira se";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "Neuspelo";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "Spoljno";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "Ažurirano";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "Prikaži programe";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "Sakrij programe";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "Zaustavi";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "Zaustavi sve";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "Ažurirano na %@";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "Ažuriranje preko Homebrew-a…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "Preuzimanje";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ od %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "provereno %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "upravo sada";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "Automatska provera je isključena";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "Provera svakog sata";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "Provera svakog dana";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "Provera svake nedelje";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "sledeća provera %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "Koliko dobro Latest podržava ažuriranje ovog programa";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "Zanemari";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "Nemoj zanemariti";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "Objavljeno %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "Ažuriraj na %@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "Dostupna je verzija %1$@. Imate verziju %2$@.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "Imate najnoviju verziju, %@.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "Ažuriranje nije uspelo";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "Provera ažuriranja…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "Proveravaj ažuriranja";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "Automatska provera";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "Ažuriranje";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "Lista programa";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "Prikaži u traci menija";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "Nakon zatvaranja prozora Latest nastavlja da radi u traci menija, bez ikone u Dock-u.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "Otvori Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "Proveri ažuriranja";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "Podešavanja…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "Zatvori Latest";

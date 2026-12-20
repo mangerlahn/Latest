@@ -22,5 +22,85 @@
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@value@</string>
 	</dict>
+	<key>UpdateAllToolTip</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Обновить %d приложение</string>
+			<key>few</key>
+			<string>Обновить %d приложения</string>
+			<key>many</key>
+			<string>Обновить %d приложений</string>
+			<key>other</key>
+			<string>Обновить %d приложения</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfOtherApps</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Ещё %d приложение</string>
+			<key>few</key>
+			<string>Ещё %d приложения</string>
+			<key>many</key>
+			<string>Ещё %d приложений</string>
+			<key>other</key>
+			<string>Ещё %d приложения</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>NumberOfAppsUpdating</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Обновляется %d приложение</string>
+			<key>few</key>
+			<string>Обновляются %d приложения</string>
+			<key>many</key>
+			<string>Обновляются %d приложений</string>
+			<key>other</key>
+			<string>Обновляются %d приложения</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
+	<key>MoreAppsAction</key>
+	<dict>
+		<key>value</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>Ещё %d приложение</string>
+			<key>few</key>
+			<string>Ещё %d приложения</string>
+			<key>many</key>
+			<string>Ещё %d приложений</string>
+			<key>other</key>
+			<string>Ещё %d приложения</string>
+		</dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@value@</string>
+	</dict>
 </dict>
 </plist>

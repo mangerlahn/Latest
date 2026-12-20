@@ -10,7 +10,7 @@
 "AvailableSection" = "可用";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "可用更新";
+"AvailableUpdatesSection" = "可以更新";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "取消";
@@ -40,7 +40,7 @@
 "InstalledSection" = "已安裝";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "已安裝的應用程式";
+"InstalledAppsSection" = "已是最新版本";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "正在安裝";
@@ -110,20 +110,197 @@
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
 "ExternalUpdateAction" = "到 %@ 更新";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"UnsupportedLabel" = "不支援";
+"LimitedSupportLabel" = "有限支援";
+"NoSupportDescription" = "沒有可用的更新資訊。請查看應用程式或其網站來管理更新。";
+"SupportedCompactLabel" = "支援";
+"LimitedSupportCompactLabel" = "有限";
+"SupportedLabel" = "支援";
+"UnsupportedCompactLabel" = "不支援";
+"SingleCombinedVersionFormat" = "版本：%@";
+"LimitedSupportDescription" = "通常可取得更新資訊，但有時可能過時或不準確。無法直接在此處更新。";
+"FullSupportDescription" = "完全支援。有可靠的版本資訊，且可直接在應用程式中管理更新。\n\n如果顯示的版本資訊不正確，歡迎回報問題。";
+"CombinedVersionFormat" = "版本：%1$@ → %2$@";
 
 /* Action to update all apps that can be updated from within Latest. */
 "UpdateAllAction" = "全部更新";
 
 /* Action to check all apps for updates again. Used as label of the toolbar button. */
 "ReloadAction" = "重新載入";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "手動";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "每小時";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "每天";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "每週";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "自動檢查時，關閉視窗後 Latest 會繼續在背景執行。";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "有新更新時通知我";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "登入時打開 Latest";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "更新透過 Homebrew 安裝的應用程式";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest 會為這些應用程式執行「brew upgrade」。需要安裝程式的應用程式仍會透過應用程式本身更新。";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew 無法更新此應用程式。";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew 未安裝此更新。";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "支援有限的應用程式";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "列出支援有限的應用程式。更新資訊可能過時或不準確，且無法直接在 Latest 中更新。";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "不支援的應用程式";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "顯示沒有任何更新資訊的應用程式。";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "正在更新";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "需要處理";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "在 Latest 以外更新";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "剛剛更新";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "正在更新";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "失敗";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "外部";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "已更新";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "顯示應用程式";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "隱藏應用程式";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "停止";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "全部停止";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "已更新至 %@";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "正在透過 Homebrew 更新…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "正在下載";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ / %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "上次檢查：%@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "剛剛";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "自動檢查已關閉";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "每小時檢查";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "每天檢查";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "每週檢查";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "下次：%@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "Latest 對更新此應用程式的支援程度";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "忽略";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "不要忽略";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "發佈於 %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "更新至 %@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "版本 %1$@ 已推出。您的版本是 %2$@。";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "您使用的是最新版本 %@。";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "更新失敗";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "正在檢查更新…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "檢查更新";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "自動檢查";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "更新";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "應用程式列表";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "在選單列中顯示";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "關閉視窗後，Latest 會繼續在選單列中執行，且不在 Dock 中顯示圖像。";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "打開 Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "檢查更新";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "設定…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "結束 Latest";

@@ -4,120 +4,303 @@
 "SectionTitle" = "%1$@ <u>(%2$@)</u>";
 
 /* Title of alert stating that an error occurred during an app update. The placeholder %@ will be replaced with the name of the app. */
-"UpdateErrorAlertTitle" = "An error occurred while updating %@.";
+"UpdateErrorAlertTitle" = "Der opstod en fejl under opdatering af %@.";
 
 /* Touch Bar section title for available updates */
-"AvailableSection" = "Available";
+"AvailableSection" = "Tilgængelig";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "Available Updates";
+"AvailableUpdatesSection" = "Klar til opdatering";
 
 /* Cancel button in an update dialogue */
-"CancelAction" = "Cancel";
+"CancelAction" = "Annuller";
 
 /* Update progress state of cancelling an update */
-"CancellingUpdateStatus" = "Cancelling";
+"CancellingUpdateStatus" = "Annullerer";
 
 /* Update progress state of downloading an update. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes. One expected output would be 'Downloading 3 MB of 21 MB' */
-"DownloadingUpdateStatus" = "Downloading %@ of %@";
+"DownloadingUpdateStatus" = "Henter %@ af %@";
 
 /* Description of button that opens an error dialogue. */
-"ErrorButtonAccessibilityTitle" = "Error while updating app";
+"ErrorButtonAccessibilityTitle" = "Fejl under opdatering af app";
 
 /* Update progress state of extracting the downloaded update */
-"ExtractingUpdateStatus" = "Extracting Update";
+"ExtractingUpdateStatus" = "Udpakker opdatering";
 
 /* Touch Bar section title for ignored apps */
-"IgnoredSection" = "Ignored";
+"IgnoredSection" = "Ignoreret";
 
 /* Table Section Header for ignored apps */
-"IgnoredAppsSection" = "Ignored Apps";
+"IgnoredAppsSection" = "Ignorerede apps";
 
 /* Update progress state of initializing an update */
-"InitializingUpdateStatus" = "Initializing";
+"InitializingUpdateStatus" = "Klargør";
 
 /* Touch Bar section title for installed apps */
-"InstalledSection" = "Installed";
+"InstalledSection" = "Installeret";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "Installed Apps";
+"InstalledAppsSection" = "Opdateret";
 
 /* Update progress state of installing an update */
-"InstallingUpdateStatus" = "Installing";
+"InstallingUpdateStatus" = "Installerer";
 
 /* The source name of apps loaded from the App Store. */
 "AppStoreSource" = "Mac App Store";
 
 /* New Version String */
-"RemoteVersionFormat" = "New version: %@";
+"RemoteVersionFormat" = "Ny version: %@";
 
 /* Title of release notes empty state */
 "NoAppSelectedTitle" = "No app selected.";
 
 /* Button to retry an update in an error dialogue */
-"RetryAction" = "Retry";
+"RetryAction" = "Prøv igen";
 
 /* Reveal in Finder Row action */
-"RevealAction" = "Reveal";
+"RevealAction" = "Vis";
 
 /* Action to open the app. */
-"OpenAction" = "Open";
+"OpenAction" = "Åbn";
 
 /* Description of release notes empty state */
-"NoAppSelectedDescription" = "Select an app from the list to read its release notes.";
+"NoAppSelectedDescription" = "Vælg en app på listen for at læse dens versionsnoter.";
 
 /* The description of the app's source. e.g. 'Source: Mac App Store' */
-"AppSource" = "Source: %@";
+"AppSource" = "Kilde: %@";
 
 /* Update String */
-"UpdateAction" = "Update";
+"UpdateAction" = "Opdater";
 
 /* Update progress state of waiting to start an update */
-"WaitingUpdateStatus" = "Waiting";
+"WaitingUpdateStatus" = "Venter";
 
 /* The source name for apps loaded from third-party websites. */
 "WebSource" = "Web";
 
 /* Current Version String */
-"LocalVersionFormat" = "Your version: %@";
+"LocalVersionFormat" = "Din version: %@";
 
 /* Error description when the attempt to update an app from the App Store failed because the user is not signed in with their App Store account. */
-"AppStoreNotSignedInError" = "Not Signed In";
+"AppStoreNotSignedInError" = "Ikke logget ind";
 
 /* Sorting option to list by app names alphabetically. Displayed in menu with title: 'Sort By' -> 'Name' */
-"NameSortOption" = "Name";
+"NameSortOption" = "Navn";
 
 /* Update date sorting option. Displayed in menu with title: 'Sort By' -> 'Date' */
-"DateSortOption" = "Date";
+"DateSortOption" = "Dato";
 
 /* Short description of error stating that update info could not be retrieved for a given app. */
-"UpdateInfoUnavailableError" = "Update Information Unavailable";
+"UpdateInfoUnavailableError" = "Ingen opdateringsoplysninger";
 
 /* Error description when the attempt to update an app from the App Store failed because the user is not signed in with their App Store account. */
-"AppStoreNotSignedInErrorRecoverySuggestion" = "Sign in to the Mac App Store to update this app.";
+"AppStoreNotSignedInErrorRecoverySuggestion" = "Log ind i Mac App Store for at opdatere denne app.";
 
 /* Error message stating that update info could not be retrieved for a given app. */
-"UpdateInfoUnavailableErrorFailureReason" = "Update information could not be retrieved for this app.";
+"UpdateInfoUnavailableErrorFailureReason" = "Opdateringsoplysninger kunne ikke hentes for denne app.";
 
 /* Short description of error that no release notes were found. */
-"ReleaseNotesUnavailableError" = "No Release Notes";
+"ReleaseNotesUnavailableError" = "Ingen versionsnoter";
 
 /* Error message that no release notes were found. */
-"ReleaseNotesUnavailableErrorFailureReason" = "Release notes are not available for this app.";
+"ReleaseNotesUnavailableErrorFailureReason" = "Der er ingen versionsnoter til denne app.";
 
 /* The source name for apps checked via the Homebrew package manager. */
 "HomebrewSource" = "Homebrew";
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
-"ExternalUpdateAction" = "Update in %@";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
+"ExternalUpdateAction" = "Opdater i %@";
+"UnsupportedLabel" = "Ingen understøttelse";
+"LimitedSupportLabel" = "Begrænset understøttelse";
+"NoSupportDescription" = "Der er ingen opdateringsoplysninger. Tjek appen eller dens websted for at styre opdateringer.";
+"SupportedCompactLabel" = "Understøttet";
+"LimitedSupportCompactLabel" = "Begrænset";
+"SupportedLabel" = "Understøttet";
+"UnsupportedCompactLabel" = "Ikke understøttet";
 "SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
+"LimitedSupportDescription" = "Opdateringsoplysninger er som regel tilgængelige, men kan nogle gange være forældede eller forkerte. Opdateringer kan ikke udføres direkte her.";
+"FullSupportDescription" = "Fuldt understøttet. Der er pålidelige versionsoplysninger, og opdateringer kan styres direkte i appen.\n\nHvis de viste versionsoplysninger er forkerte, er du velkommen til at oprette en fejlrapport.";
 "CombinedVersionFormat" = "Version: %1$@ → %2$@";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "Manuelt";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "Hver time";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "Hver dag";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "Hver uge";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "Ved automatisk søgning bliver Latest ved med at køre i baggrunden, efter vinduet er lukket.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "Giv mig besked om nye opdateringer";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "Åbn Latest ved login";
+
+/* Action to update all apps that can be updated from within Latest. */
+"UpdateAllAction" = "Opdater alle";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "Opdater apps installeret med Homebrew";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest kører “brew upgrade” for disse apps. Apps, der kræver et installationsprogram, opdateres stadig fra selve appen.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew kunne ikke opdatere appen.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew installerede ikke opdateringen.";
+
+/* Action to check all apps for updates again. Used as label of the toolbar button. */
+"ReloadAction" = "Genindlæs";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "Apps med begrænset understøttelse";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "Vis apps med begrænset understøttelse. Opdateringsoplysninger kan være forældede eller forkerte, og opdateringer kan ikke udføres direkte i Latest.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "Ikke-understøttede apps";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "Vis apps uden tilgængelige opdateringsoplysninger.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "Opdateres";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "Kræver handling";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "Opdater uden for Latest";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "Netop opdateret";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "Opdateres";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "Mislykkedes";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "Eksterne";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "Opdateret";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "Vis apps";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "Skjul apps";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "Stop";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "Stop alle";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "Opdateret til %@";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "Opdaterer med Homebrew…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "Henter";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ af %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "tjekket %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "lige nu";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "Automatisk søgning er slået fra";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "Søger hver time";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "Søger hver dag";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "Søger hver uge";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "næste søgning %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "Hvor godt Latest understøtter opdatering af denne app";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "Ignorer";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "Ignorer ikke";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "Udgivet %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "Opdater til %@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "Version %1$@ er tilgængelig. Du har %2$@.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "Du har den nyeste version, %@.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "Opdateringen mislykkedes";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "Søger efter opdateringer…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "Søg efter opdateringer";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "Automatisk søgning";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "Opdatering";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "Appliste";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "Vis på menulinjen";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "Latest bliver ved med at køre på menulinjen, efter vinduet er lukket, uden symbol i Dock.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "Åbn Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "Søg efter opdateringer";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "Indstillinger…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "Slut Latest";

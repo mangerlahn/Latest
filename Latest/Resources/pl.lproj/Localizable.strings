@@ -13,7 +13,7 @@
 "AvailableSection" = "Dostępne";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "Dostępne Aktualizacje";
+"AvailableUpdatesSection" = "Gotowe do aktualizacji";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "Anuluj";
@@ -43,7 +43,7 @@
 "InstalledSection" = "Zainstalowane";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "Zainstalowane Aplikacje";
+"InstalledAppsSection" = "Aktualne";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "Instalowanie";
@@ -88,7 +88,7 @@
 "LocalVersionFormat" = "Twoja wersja: %@";
 
 /* Error description when the attempt to update an app from the App Store failed because the user is not signed in with their App Store account. */
-"AppStoreNotSignedInError" = "Not Signed In";
+"AppStoreNotSignedInError" = "Nie zalogowano";
 
 /* Sorting option to list by app names alphabetically. Displayed in menu with title: 'Sort By' -> 'Name' */
 "NameSortOption" = "Nazwy";
@@ -100,30 +100,207 @@
 "AppStoreNotSignedInErrorRecoverySuggestion" = "Zaloguj się do Mac App Store aby zaktualizować tą aplikację.";
 
 /* Error message stating that update info could not be retrieved for a given app. */
-"UpdateInfoUnavailableErrorFailureReason" = "Update information could not be retrieved for this app.";
+"UpdateInfoUnavailableErrorFailureReason" = "Nie udało się pobrać informacji o aktualizacjach tej aplikacji.";
 
 /* Error message that no release notes were found. */
-"ReleaseNotesUnavailableErrorFailureReason" = "Release notes are not available for this app.";
+"ReleaseNotesUnavailableErrorFailureReason" = "Informacje o wydaniu nie są dostępne dla tej aplikacji.";
 
 /* The source name for apps checked via the Homebrew package manager. */
 "HomebrewSource" = "Homebrew";
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
-"ExternalUpdateAction" = "Update in %@";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"ExternalUpdateAction" = "Zaktualizuj w %@";
+"UnsupportedLabel" = "Brak wsparcia";
+"LimitedSupportLabel" = "Ograniczone wsparcie";
+"NoSupportDescription" = "Informacje o aktualizacjach są niedostępne. Sprawdź aplikację lub jej stronę internetową, aby zarządzać aktualizacjami.";
+"SupportedCompactLabel" = "Obsługiwana";
+"LimitedSupportCompactLabel" = "Ograniczone";
+"SupportedLabel" = "Obsługiwana";
+"UnsupportedCompactLabel" = "Nieobsługiwana";
+"SingleCombinedVersionFormat" = "Wersja: %@";
+"LimitedSupportDescription" = "Informacje o aktualizacjach są zwykle dostępne, ale czasem mogą być nieaktualne lub niedokładne. Aktualizacji nie można wykonać bezpośrednio tutaj.";
+"FullSupportDescription" = "Pełne wsparcie. Dostępne są wiarygodne informacje o wersjach, a aktualizacjami można zarządzać bezpośrednio w aplikacji.\n\nJeśli wyświetlane informacje o wersji są nieprawidłowe, zgłoś problem.";
+"CombinedVersionFormat" = "Wersja: %1$@ → %2$@";
 
 /* Action to update all apps that can be updated from within Latest. */
 "UpdateAllAction" = "Zaktualizuj Wszystko";
 
 /* Action to check all apps for updates again. Used as label of the toolbar button. */
 "ReloadAction" = "Odśwież";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "Ręcznie";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "Co godzinę";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "Codziennie";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "Co tydzień";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "Przy automatycznym sprawdzaniu Latest działa w tle po zamknięciu okna.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "Powiadamiaj o nowych aktualizacjach";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "Otwieraj Latest przy logowaniu";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "Aktualizuj aplikacje zainstalowane przez Homebrew";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Latest uruchamia „brew upgrade” dla tych aplikacji. Aplikacje wymagające instalatora nadal są aktualizowane przez samą aplikację.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Homebrew nie mógł zaktualizować aplikacji.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Homebrew nie zainstalował aktualizacji.";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "Aplikacje z ograniczonym wsparciem";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "Pokazuj aplikacje z ograniczonym wsparciem. Informacje o aktualizacjach mogą być nieaktualne lub niedokładne, a aktualizacji nie można wykonać bezpośrednio w Latest.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "Nieobsługiwane aplikacje";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "Pokazuj aplikacje bez dostępnych informacji o aktualizacjach.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "Aktualizowane";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "Wymagają uwagi";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "Aktualizacja poza Latest";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "Właśnie zaktualizowane";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "Aktualizowane";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "Błędy";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "Zewnętrzne";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "Zaktualizowane";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "Pokaż aplikacje";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "Ukryj aplikacje";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "Zatrzymaj";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "Zatrzymaj wszystkie";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "Zaktualizowano do %@";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "Aktualizowanie przez Homebrew…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "Pobieranie";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ z %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "sprawdzono %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "przed chwilą";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "Automatyczne sprawdzanie jest wyłączone";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "Sprawdzanie co godzinę";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "Sprawdzanie codziennie";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "Sprawdzanie co tydzień";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "następne sprawdzenie %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "Jak dobrze Latest obsługuje aktualizowanie tej aplikacji";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "Ignoruj";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "Nie ignoruj";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "Wydano %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "Zaktualizuj do %@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "Dostępna jest wersja %1$@. Masz wersję %2$@.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "Masz najnowszą wersję, %@.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "Aktualizacja nie powiodła się";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "Sprawdzanie aktualizacji…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "Sprawdzaj aktualizacje";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "Automatyczne sprawdzanie";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "Aktualizowanie";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "Lista aplikacji";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "Pokazuj na pasku menu";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "Po zamknięciu okna Latest działa dalej na pasku menu, bez ikony w Docku.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "Otwórz Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "Sprawdź aktualizacje";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "Ustawienia…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "Zakończ Latest";

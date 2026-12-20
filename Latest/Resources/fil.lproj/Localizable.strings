@@ -8,7 +8,7 @@
 "AvailableSection" = "Mga Available";
 
 /* Table Section Header for available updates */
-"AvailableUpdatesSection" = "Magagamit na Mga Update";
+"AvailableUpdatesSection" = "Handa nang I-update";
 
 /* Cancel button in an update dialogue */
 "CancelAction" = "Kanselahin";
@@ -38,7 +38,7 @@
 "InstalledSection" = "Naka-install";
 
 /* Table Section Header for already installed apps */
-"InstalledAppsSection" = "Naka-install na Apps";
+"InstalledAppsSection" = "Pinakabago";
 
 /* Update progress state of installing an update */
 "InstallingUpdateStatus" = "Kasalukuyang Ini-install";
@@ -108,20 +108,197 @@
 
 /* Action to update a given app outside of Latest. The placeholder is filled with the name of the external updater. (App Store, App Name) */
 "ExternalUpdateAction" = "I-update ito sa %@";
-"NoSupportDescription" = "Update information is unavailable. Check the app or its website to manage updates.";
-"UnsupportedLabel" = "No support";
-"LimitedSupportLabel" = "Limited support";
-"SupportedCompactLabel" = "Supported";
-"LimitedSupportCompactLabel" = "Limited";
-"SupportedLabel" = "Supported";
-"UnsupportedCompactLabel" = "Unsupported";
-"SingleCombinedVersionFormat" = "Version: %@";
-"LimitedSupportDescription" = "Update information is generally available but may sometimes be outdated or inaccurate. Updates cannot be performed directly here.";
-"FullSupportDescription" = "Fully supported. Reliable version information is available, and updates can be managed directly within the app.\n\nIf the shown version information is inaccurate, feel free to write an issue report.";
-"CombinedVersionFormat" = "Version: %1$@ → %2$@";
+"NoSupportDescription" = "Walang available na impormasyon ng update. Tingnan ang app o ang website nito para pamahalaan ang mga update.";
+"UnsupportedLabel" = "Walang suporta";
+"LimitedSupportLabel" = "Limitadong suporta";
+"SupportedCompactLabel" = "Suportado";
+"LimitedSupportCompactLabel" = "Limitado";
+"SupportedLabel" = "Suportado";
+"UnsupportedCompactLabel" = "Hindi suportado";
+"SingleCombinedVersionFormat" = "Bersyon: %@";
+"LimitedSupportDescription" = "Karaniwang available ang impormasyon ng update, pero minsan ay maaaring luma o hindi tumpak. Hindi maisasagawa nang direkta rito ang mga update.";
+"FullSupportDescription" = "Buong suporta. May maaasahang impormasyon ng bersyon, at maaaring pamahalaan ang mga update nang direkta sa loob ng app.\n\nKung mali ang ipinapakitang impormasyon ng bersyon, huwag mag-atubiling mag-ulat ng isyu.";
+"CombinedVersionFormat" = "Bersyon: %1$@ → %2$@";
 
 /* Action to update all apps that can be updated from within Latest. */
 "UpdateAllAction" = "I-update Lahat";
 
 /* Action to check all apps for updates again. Used as label of the toolbar button. */
 "ReloadAction" = "I-load muli";
+
+/* Short action in the app list to update an app in the App Store, by opening its page there. */
+"OpenAppStoreAction" = "App Store";
+
+/* Option to never check for updates automatically. Displayed in settings with title: 'Check for updates:' -> 'Manually' */
+"NeverCheckInterval" = "Mano-mano";
+
+/* Option to check for updates every hour. Displayed in settings with title: 'Check for updates:' -> 'Every Hour' */
+"HourlyCheckInterval" = "Bawat oras";
+
+/* Option to check for updates once a day. Displayed in settings with title: 'Check for updates:' -> 'Every Day' */
+"DailyCheckInterval" = "Araw-araw";
+
+/* Option to check for updates once a week. Displayed in settings with title: 'Check for updates:' -> 'Every Week' */
+"WeeklyCheckInterval" = "Lingguhan";
+
+/* Description of automatic update checks in settings. */
+"AutomaticChecksDescription" = "Kapag awtomatiko ang pagtingin, patuloy na tumatakbo ang Latest sa background matapos isara ang window nito.";
+
+/* Checkbox in settings to enable notifications about newly found updates. */
+"NotifyAboutNewUpdatesSetting" = "Abisuhan ako tungkol sa mga bagong update";
+
+/* Checkbox in settings to open the app when the user logs in. */
+"LaunchAtLoginSetting" = "Buksan ang Latest sa pag-log in";
+
+/* Checkbox in settings to update apps that were installed using Homebrew by running Homebrew. */
+"UpdateAppsUsingHomebrewSetting" = "I-update ang mga app na in-install gamit ang Homebrew";
+
+/* Description of the setting for updating apps using Homebrew. */
+"UpdateAppsUsingHomebrewDescription" = "Pinapatakbo ng Latest ang “brew upgrade” para sa mga app na ito. Ang mga app na nangangailangan ng installer ay patuloy na nag-a-update mula sa app mismo.";
+
+/* Error shown when updating an app using Homebrew failed. */
+"HomebrewUpgradeFailedError" = "Hindi ma-update ng Homebrew ang app.";
+
+/* Error shown when Homebrew did not install an update because it considers the app up to date. */
+"HomebrewSkippedUpgradeError" = "Hindi in-install ng Homebrew ang update.";
+
+/* Switch in settings to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportSetting" = "Mga app na may limitadong suporta";
+
+/* Description of the setting to include apps with limited support in the app list. */
+"IncludeAppsWithLimitedSupportDescription" = "Ipakita ang mga app na may limitadong suporta. Maaaring luma o hindi tumpak ang impormasyon ng update, at hindi maa-update ang mga ito nang direkta sa Latest.";
+
+/* Switch in settings to include apps without update information in the app list. */
+"IncludeUnsupportedAppsSetting" = "Mga app na hindi suportado";
+
+/* Description of the setting to include apps without update information in the app list. */
+"IncludeUnsupportedAppsDescription" = "Ipakita ang mga app na walang impormasyon ng update.";
+
+/* Table Section Header for apps that are currently being updated */
+"UpdatingSection" = "Nag-a-update";
+
+/* Table Section Header for apps whose update failed */
+"FailedUpdatesSection" = "Kailangang Asikasuhin";
+
+/* Table Section Header for apps with updates that are installed outside of Latest, usually by opening the app */
+"ExternalUpdatesSection" = "I-update sa Labas ng Latest";
+
+/* Table Section Header for apps that have just been updated */
+"RecentlyUpdatedSection" = "Kaka-update Lang";
+
+/* Touch Bar section title for apps that are currently being updated */
+"UpdatingShortSection" = "Nag-a-update";
+
+/* Touch Bar section title for apps whose update failed */
+"FailedUpdatesShortSection" = "Nabigo";
+
+/* Touch Bar section title for apps with updates that are installed outside of Latest */
+"ExternalUpdatesShortSection" = "Panlabas";
+
+/* Touch Bar section title for apps that have just been updated */
+"RecentlyUpdatedShortSection" = "Na-update";
+
+/* Accessibility label of the button that shows the apps of a section in the app list. */
+"ExpandSectionAction" = "Ipakita ang mga app";
+
+/* Accessibility label of the button that hides the apps of a section in the app list. */
+"CollapseSectionAction" = "Itago ang mga app";
+
+/* Action to stop an ongoing update. */
+"StopUpdateAction" = "Ihinto";
+
+/* Action to stop all ongoing updates. */
+"StopAllUpdatesAction" = "Ihinto Lahat";
+
+/* Short description of an available update, showing the installed and the new version, e.g. '2.7.3 → 2.8'. The first placeholder is the installed version, the second one the new version. */
+"VersionTransitionFormat" = "%1$@ → %2$@";
+
+/* Status of an app that has just been updated. The placeholder is filled with the new version number, e.g. 'Updated to 2.8' */
+"UpdatedToVersionStatus" = "Na-update sa %@";
+
+/* Update progress state while Homebrew updates an app. */
+"UpgradingWithHomebrewStatus" = "Nag-a-update gamit ang Homebrew…";
+
+/* Short update progress state of downloading an update, shown above a progress bar. */
+"DownloadingUpdateTitle" = "Nagda-download";
+
+/* Progress of a download, shown below the title 'Downloading'. The first %@ stands for the already downloaded bytes, the second one for the total amount of bytes, e.g. '3 MB of 21 MB' */
+"DownloadProgressDescription" = "%@ sa %@";
+
+/* Part of the window subtitle describing when updates were checked last. The placeholder is filled with a relative date, like '3 minutes ago'. */
+"LastCheckDescription" = "tiningnan %@";
+
+/* Relative description of a date less than a minute ago or from now. */
+"JustNowDescription" = "ngayon lang";
+
+/* Footer of the app list if updates are not checked automatically. */
+"AutomaticChecksOffDescription" = "Naka-off ang awtomatikong pagtingin";
+
+/* Footer of the app list if updates are checked every hour. */
+"HourlyChecksDescription" = "Tumitingin bawat oras";
+
+/* Footer of the app list if updates are checked every day. */
+"DailyChecksDescription" = "Tumitingin araw-araw";
+
+/* Footer of the app list if updates are checked every week. */
+"WeeklyChecksDescription" = "Tumitingin linggu-linggo";
+
+/* Part of the app list footer describing when updates are checked next. The placeholder is filled with a relative date, like 'in 5 hours'. */
+"NextCheckDescription" = "susunod na pagtingin %@";
+
+/* Tool tip of the button showing how well Latest supports updating an app. */
+"SupportStateInfoToolTip" = "Gaano kahusay sinusuportahan ng Latest ang pag-update ng app na ito";
+
+/* Action to ignore updates of an app. */
+"IgnoreAppAction" = "Ignorahin";
+
+/* Action to show updates of an app again, after it was ignored. */
+"UnignoreAppAction" = "Huwag Ignorahin";
+
+/* Describes when an update was released. The placeholder is filled with the date, e.g. 'Released Dec 12, 2026' */
+"ReleaseDateDescription" = "Inilabas %@";
+
+/* Action to update an app to the given version, e.g. 'Update to 2.8' */
+"UpdateToVersionAction" = "I-update sa %@";
+
+/* Describes an available update. The first placeholder is the new version, the second one the installed version, e.g. 'Version 2.8 is available. You have 2.7.3.' */
+"NewVersionAvailableDescription" = "Available ang bersyon %1$@. Ang bersyon mo ay %2$@.";
+
+/* Describes that the latest version of an app is installed. The placeholder is filled with the version, e.g. 'You have the latest version, 2.8.' */
+"LatestVersionInstalledDescription" = "Nasa pinakabagong bersyon ka, %@.";
+
+/* Title shown when updating an app failed. */
+"UpdateFailedTitle" = "Nabigo ang Update";
+
+/* Window subtitle while updates are being checked. */
+"CheckingForUpdatesStatus" = "Tumitingin ng mga update…";
+
+/* Title of the setting for automatic update checks, next to a menu of intervals like 'Every Day'. */
+"CheckIntervalSetting" = "Tumingin ng mga update";
+
+/* Title of the settings section for automatic update checks. */
+"AutomaticChecksSettingsSection" = "Awtomatikong Pagtingin";
+
+/* Title of the settings section about how apps are updated. */
+"UpdatingSettingsSection" = "Pag-update";
+
+/* Title of the settings section about which apps are shown in the app list. */
+"AppListSettingsSection" = "Listahan ng App";
+
+/* Switch in settings to show Latest in the menu bar. */
+"ShowInMenuBarSetting" = "Ipakita sa menu bar";
+
+/* Description of the setting to show Latest in the menu bar. */
+"ShowInMenuBarDescription" = "Matapos isara ang window, patuloy na tumatakbo ang Latest sa menu bar, nang walang icon sa Dock.";
+
+/* Menu bar item that opens the main window of Latest. */
+"OpenLatestAction" = "Buksan ang Latest";
+
+/* Menu bar item that checks all apps for updates. */
+"CheckForUpdatesAction" = "Tingnan ang mga Update";
+
+/* Menu bar item that opens the settings of Latest. */
+"SettingsAction" = "Mga Setting…";
+
+/* Menu bar item that quits Latest. */
+"QuitLatestAction" = "Umalis sa Latest";
