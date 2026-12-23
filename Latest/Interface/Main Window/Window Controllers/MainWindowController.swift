@@ -41,20 +41,37 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
         return secondItem
     }()
     
-    /// The progress indicator showing how many apps have been checked for updates
-	lazy var progressIndicator: NSProgressIndicator = {
+    /// Legacy storyboard outlet retained for compatibility with the older window controller nib wiring.
+	@IBOutlet weak var progressIndicator: NSProgressIndicator?
+
+	/// Legacy storyboard outlet retained for compatibility with the older unified title bar buttons.
+	@IBOutlet weak var reloadButton: NSButton?
+
+	/// Legacy storyboard outlet retained for compatibility with the older unified title bar buttons.
+	@IBOutlet weak var updateAllButton: NSButton?
+
+	/// The progress indicator showing how many apps have been checked for updates when no storyboard view is wired.
+	lazy var toolbarProgressIndicator: NSProgressIndicator = {
 		let progressIndicator = NSProgressIndicator()
 		progressIndicator.controlSize = .small
 		progressIndicator.style = .spinning
 		
 		return progressIndicator
 	}()
+
+	var activeProgressIndicator: NSProgressIndicator {
+		self.progressIndicator ?? self.toolbarProgressIndicator
+	}
     
     /// The button that triggers an reload/recheck for updates
     @IBOutlet weak var reloadTouchBarButton: NSButton!
+
+	private var presentedObservationFailures = Set<String>()
     
     override func windowDidLoad() {
         super.windowDidLoad()
+		
+		(NSApp.delegate as? AppDelegate)?.register(mainWindowController: self)
     
 		self.window?.titlebarAppearsTransparent = true
 		self.window?.title = Bundle.main.localizedInfoDictionary?[kCFBundleNameKey as String] as! String
@@ -175,11 +192,11 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
 	
 	private var sortByMenuItems: [NSMenuItem] {
 		AppListSettings.SortOptions.allCases.map { order in
-			let item = NSMenuItem(title: order.displayName, action: #selector(changeSortOrder), keyEquivalent: "")
-			item.representedObject = order
-			item.state = AppListSettings.shared.sortOrder == order ? .on : .off
-			
-			return item
+			order.menuItem(
+				target: self,
+				action: #selector(changeSortOrder),
+				isSelected: AppListSettings.shared.sortOrder == order
+			)
 		}
 	}
     
@@ -190,8 +207,8 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
 		self.isRunningUpdateCheck = true
 		
 		// Setup indeterminate progress indicator
-		self.progressIndicator.isIndeterminate = true
-		self.progressIndicator.startAnimation(updateChecker)
+		self.activeProgressIndicator.isIndeterminate = true
+		self.activeProgressIndicator.startAnimation(updateChecker)
 
 		self.window?.toolbar?.validateVisibleItems()
 	}
@@ -199,19 +216,34 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
     /// This implementation activates the progress indicator, sets its max value and disables the reload button
 	func updateChecker(_ updateChecker: UpdateCheckCoordinator, didStartCheckingApps numberOfApps: Int) {
 		// Setup progress indicator
-		self.progressIndicator.isIndeterminate = false
-        self.progressIndicator.doubleValue = 0
-        self.progressIndicator.maxValue = Double(numberOfApps - 1)
+		self.activeProgressIndicator.isIndeterminate = false
+        self.activeProgressIndicator.doubleValue = 0
+        self.activeProgressIndicator.maxValue = Double(numberOfApps - 1)
 	}
     
     /// Update the progress indicator
 	func updateChecker(_ updateChecker: UpdateCheckCoordinator, didCheckApp: App) {
-		self.progressIndicator.increment(by: 1)
+		self.activeProgressIndicator.increment(by: 1)
     }
 	
 	func updateCheckerDidFinishCheckingForUpdates(_ updateChecker: UpdateCheckCoordinator) {
 		self.isRunningUpdateCheck = false
 		self.window?.toolbar?.validateVisibleItems()
+	}
+
+	func updateChecker(_ updateChecker: UpdateCheckCoordinator, didFailToObserveDirectoryAt url: URL, error: Error) {
+		let failureKey = "\(url.path)|\(error.localizedDescription)"
+		guard presentedObservationFailures.insert(failureKey).inserted else { return }
+		NSApplication.shared.requestUserAttention(.informationalRequest)
+
+		guard let window = self.window else { return }
+
+		let alert = NSAlert()
+		alert.alertStyle = .warning
+		alert.messageText = NSLocalizedString("DirectoryObservationFailedAlertTitle", comment: "Title of alert shown when Latest cannot monitor a configured app scan directory.")
+		alert.informativeText = self.directoryObservationFailureMessage(for: url, error: error)
+		alert.addButton(withTitle: NSLocalizedString("OKAction", comment: "Default button for dismissing an informational alert."))
+		alert.beginSheetModal(for: window)
 	}
     
 	
@@ -241,7 +273,9 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
 	private var isRunningUpdateCheck: Bool = false {
 		didSet {
 			self.reloadTouchBarButton.isEnabled = !isRunningUpdateCheck
-			self.progressIndicator.isHidden = !isRunningUpdateCheck
+			self.activeProgressIndicator.isHidden = !isRunningUpdateCheck
+			self.reloadButton?.isEnabled = !isRunningUpdateCheck
+			self.updateAllButton?.isEnabled = hasUpdatesAvailable
 		}
 	}
 
@@ -266,10 +300,35 @@ class MainWindowController: NSWindowController, NSMenuItemValidation, NSMenuDele
             self.listViewController.selectApp(at: nil)
         }
     }
+
+	private func directoryObservationFailureMessage(for url: URL, error: Error) -> String {
+		let format = NSLocalizedString("DirectoryObservationFailedAlertMessage", comment: "Alert text shown when Latest cannot monitor a configured app scan directory. The first placeholder is the directory path, the second is the localized system error.")
+		var message = String.localizedStringWithFormat(format, url.path, error.localizedDescription)
+
+		let nsError = error as NSError
+		if nsError.domain == NSPOSIXErrorDomain,
+		   let code = POSIXErrorCode(rawValue: Int32(nsError.code)),
+		   code == .EACCES || code == .EPERM {
+			let recovery = NSLocalizedString("DirectoryObservationFailedPermissionSuggestion", comment: "Additional suggestion shown when the app likely lacks permission to observe a scan directory.")
+			message += "\n\n\(recovery)"
+		}
+
+		return message
+	}
 	
 }
 
 extension MainWindowController: NSWindowDelegate {
+	
+		func windowShouldClose(_ sender: NSWindow) -> Bool {
+			guard UpdateCheckSettings.shared.keepInMenuBar else {
+				return true
+			}
+			
+			sender.orderOut(nil)
+			(NSApp.delegate as? AppDelegate)?.enterBackgroundMode()
+			return false
+		}
 	
 	@available(macOS, deprecated: 11.0)
 	func window(_ window: NSWindow, willPositionSheet sheet: NSWindow, using rect: NSRect) -> NSRect {

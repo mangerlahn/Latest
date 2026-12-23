@@ -113,6 +113,11 @@ extension App {
 	var supported: Bool {
 		return self.source != .none
 	}
+
+	/// The support level of the app within Latest.
+	var supportState: Source.SupportState {
+		return self.source.supportState
+	}
 	
 	/// The date of the app when it was last updated.
 	var updateDate: Date {
@@ -150,6 +155,11 @@ extension App {
 	/// Whether the update is performed using a built in updater.
 	var usesBuiltInUpdater: Bool {
 		return self.update?.usesBuiltInUpdater ?? false
+	}
+	
+	/// Whether an available update can be triggered immediately.
+	var canPerformUpdate: Bool {
+		update?.canPerformAction ?? false
 	}
 	
 	/// The name of the external updater used to update this app.
@@ -196,6 +206,11 @@ extension App {
 		}
 		
 		return attributedName
+	}
+	
+	/// Returns the last known update information, if any.
+	var cachedUpdate: Update? {
+		update
 	}
 
 }
