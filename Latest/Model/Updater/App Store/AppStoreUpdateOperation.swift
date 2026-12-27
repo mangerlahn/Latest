@@ -85,6 +85,11 @@ class AppStoreUpdateOperation: UpdateOperation, @unchecked Sendable {
 			CKDownloadQueue.shared().remove(observerIdentifier)
 		}
 
+		// Remove the snapshot of the installer package, in case it was not used or the installation failed
+		if let installerPackageURL = self.installerPackageURL {
+			try? FileManager.default.removeItem(at: installerPackageURL.deletingLastPathComponent())
+		}
+		
 		super.finish()
 	}
 
@@ -93,15 +98,19 @@ class AppStoreUpdateOperation: UpdateOperation, @unchecked Sendable {
 	
 	/// Adds a link to the downloaded app store package to retrieve it at a later time.
 	fileprivate static func snapshotAppStorePackage(at path: String) -> URL? {
+		let fileManager = FileManager.default
+		let directoryURL = fileManager.temporaryDirectory.appending(path: "Latest-\(UUID().uuidString)", directoryHint: .isDirectory)
+		
 		do {
-			let packageURL = URL(fileURLWithPath: path)
-			let fileManager = FileManager.default
+			try fileManager.createDirectory(at: directoryURL, withIntermediateDirectories: false)
 			
-			let hardLinkURL = try fileManager.url(for: .itemReplacementDirectory, in: .userDomainMask, appropriateFor: packageURL, create: true).appending(path: packageURL.lastPathComponent, directoryHint: .notDirectory)
+			let packageURL = URL(fileURLWithPath: path)
+			let hardLinkURL = directoryURL.appending(path: packageURL.lastPathComponent, directoryHint: .notDirectory)
 			try fileManager.linkItem(at: packageURL, to: hardLinkURL)
 			
 			return hardLinkURL
 		} catch {
+			try? fileManager.removeItem(at: directoryURL)
 			return nil
 		}
 	}
