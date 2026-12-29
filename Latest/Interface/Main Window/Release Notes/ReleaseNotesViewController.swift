@@ -109,6 +109,7 @@ class ReleaseNotesViewController: NSViewController {
 	@IBOutlet private weak var supportStateButton: NSButton!
 	
 	private let releaseNotesProvider = ReleaseNotesProvider()
+	private var loadingTimer: Timer?
     
 	/// The app currently presented
 	private(set) var app: App? {
@@ -160,11 +161,13 @@ class ReleaseNotesViewController: NSViewController {
         self.display(app)
 
 		// Delay the loading screen to avoid flickering
-		let timer = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: false) { (_) in
-			self.loadContent(.loading)
+		loadingTimer?.invalidate()
+		loadingTimer = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: false) { [weak self] _ in
+			self?.loadContent(.loading)
 		}
-		releaseNotesProvider.releaseNotes(for: app) { result in
-			timer.invalidate()
+		releaseNotesProvider.releaseNotes(for: app) { [weak self] result in
+			guard let self else { return }
+			self.loadingTimer?.invalidate()
 
 			switch result {
 				case .success(let releaseNotes):
@@ -230,6 +233,8 @@ class ReleaseNotesViewController: NSViewController {
     }
 	
 	private func setEmptyState() {
+		loadingTimer?.invalidate()
+		releaseNotesProvider.cancel()
 		self.app = nil
 		
 		// Prepare for empty state
