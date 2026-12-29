@@ -2,7 +2,7 @@
 
 
 /* New Version String */
-"RemoteVersionFormat" = "新しいバージョン： ％@";
+"RemoteVersionFormat" = "新しいバージョン: %@";
 
 /* Title of release notes empty state */
 "NoAppSelectedTitle" = "アプリが選択されていません";
@@ -124,14 +124,14 @@
 "LimitedSupportDescription" = "アップデート情報は通常入手可能ですが、場合によっては古くなっていたり不正確な場合があります。ここで更新を直接行うことはできません。";
 "FullSupportDescription" = "完全に対応しています。信頼性の高いバージョン情報が利用可能で、更新はアプリ内で直接管理できます。\n\n表示されているバージョン情報が不正確な場合は、お気軽に問題を提出してください。";
 "CombinedVersionFormat" = "バージョン: %1$@ → %2$@";
-"UpdateAllToolbarItemToolTip" = "Update all Apps";
-"CheckForUpdatesToolbarItemToolTip" = "Check for Updates";
+"UpdateAllToolbarItemToolTip" = "すべてのアプリを更新";
+"CheckForUpdatesToolbarItemToolTip" = "更新を確認する";
 "InstallHelperNotFoundErrorDescription" = "To install App Store updates within Latest, a helper must be installed. If you don't want to install the helper, you can update apps via the App Store manually.";
 "InstallHelperRequiresApprovalErrorDescription" = "Enable the update helper in Settings to install updates within Latest.";
 "UpdateInstallHelperAlert.Title" = "Update Helper Required";
-"UpdateInstallHelperAlert.SuppressionTitle" = "Always open App Store";
+"UpdateInstallHelperAlert.SuppressionTitle" = "常にApp Storeで開く";
 "UpdateInstallHelperAlert.Primary.InstallHelper" = "Install Helper";
-"UpdateInstallHelperAlert.Primary.OpenSettings" = "Open Settings";
-"UpdateInstallHelperAlert.Secondary.AppStore" = "Update In App Store";
-"UpdateInstallHelperAlert.Cancel" = "Cancel";
+"UpdateInstallHelperAlert.Primary.OpenSettings" = "設定で開く";
+"UpdateInstallHelperAlert.Secondary.AppStore" = "App Store でアップデート";
+"UpdateInstallHelperAlert.Cancel" = "キャンセル";
 "InstallHelperCommunicationFailedError" = "Latest failed to update this app because a problem with the helper application.";
