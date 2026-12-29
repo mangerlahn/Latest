@@ -137,22 +137,21 @@ class UpdateRepository {
 		RemoteURL.allCases.forEach { urlType in
 			self.fetchCompletedGroup.enter()
 			
-			func handle(_ data: Data) {
+			/// Loads the given data and returns whether it was usable.
+			func handle(_ data: Data) -> Bool {
 				switch urlType {
 				case .repository:
 					parse(data)
 				case .unsupportedApps:
 					loadUnsupportedApps(from: data)
 				}
-				
-				self.fetchCompletedGroup.leave()
 			}
 			
 			// Check for valid cache file
 			let timeInterval = UserDefaults.standard.double(forKey: urlType.userDefaultsKey) as TimeInterval
 			if timeInterval > 0, timeInterval.distance(to: Date.timeIntervalSinceReferenceDate) < Self.cacheInvalidationDuration,
-			   let cacheURL = urlType.cacheURL, let data = try? Data(contentsOf: cacheURL)  {
-				handle(data)
+			   let cacheURL = urlType.cacheURL, let data = try? Data(contentsOf: cacheURL), handle(data) {
+				self.fetchCompletedGroup.leave()
 				return
 			}
 			
@@ -160,12 +159,15 @@ class UpdateRepository {
 			let session = URLSession(configuration: .default)
 			let task = session.dataTask(with: urlType.url) { [weak self] data, response, error in
 				guard let self else { return }
-				guard let data = data ?? urlType.fallbackData else {
-					self.fetchCompletedGroup.leave()
+				defer { self.fetchCompletedGroup.leave() }
+				
+				guard let data, handle(data) else {
+					// The server may respond with something else, like an error or a Wi-Fi login page
+					if let fallbackData = urlType.fallbackData {
+						_ = handle(fallbackData)
+					}
 					return
 				}
-				
-				handle(data)
 				
 				// Store in cache
 				if let cacheURL = urlType.cacheURL {
@@ -179,20 +181,23 @@ class UpdateRepository {
 	}
 	
 	/// Parses the given repository data and finishes loading.
-	private func parse(_ repositoryData: Data) {
+	private func parse(_ repositoryData: Data) -> Bool {
 		do {
 			let entries = try JSONDecoder().decode([Entry].self, from: repositoryData)
 		
 			// Filter out any entries without application name
 			self.entries = entries.filter { !$0.names.isEmpty }
+			return true
 		} catch {
 			self.entries = []
+			return false
 		}
 	}
 	
-	private func loadUnsupportedApps(from data: Data) {
-		let propertyList = try! PropertyListSerialization.propertyList(from: data, format: nil) as! [String]
+	private func loadUnsupportedApps(from data: Data) -> Bool {
+		guard let propertyList = try? PropertyListSerialization.propertyList(from: data, format: nil) as? [String] else { return false }
 		unsupportedBundleIdentifiers = Set(propertyList)
+		return true
 	}
 
 	
