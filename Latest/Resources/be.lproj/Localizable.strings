@@ -124,3 +124,12 @@
 "CombinedVersionFormat" = "Version: %1$@ → %2$@";
 "UpdateAllToolbarItemToolTip" = "Update all Apps";
 "CheckForUpdatesToolbarItemToolTip" = "Check for Updates";
+"InstallHelperNotFoundErrorDescription" = "To install App Store updates within Latest, a helper must be installed. If you don't want to install the helper, you can update apps via the App Store manually.";
+"InstallHelperRequiresApprovalErrorDescription" = "Enable the update helper in Settings to install updates within Latest.";
+"UpdateInstallHelperAlert.Title" = "Update Helper Required";
+"UpdateInstallHelperAlert.SuppressionTitle" = "Always open App Store";
+"UpdateInstallHelperAlert.Primary.InstallHelper" = "Install Helper";
+"UpdateInstallHelperAlert.Primary.OpenSettings" = "Open Settings";
+"UpdateInstallHelperAlert.Secondary.AppStore" = "Update In App Store";
+"UpdateInstallHelperAlert.Cancel" = "Cancel";
+"InstallHelperCommunicationFailedError" = "Latest failed to update this app because a problem with the helper application.";

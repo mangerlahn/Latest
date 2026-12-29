@@ -46,5 +46,14 @@
 "ReleaseNotesUnavailableErrorFailureReason" = "Rakenduse avaldamise kohta puudub lisateave.";
 "CombinedVersionFormat" = "Versioon: %1$@ → %2$@";
 "InstallingUpdateStatus" = "Paigaldamisel";
-"UpdateAllToolbarItemToolTip" = "Update all Apps";
-"CheckForUpdatesToolbarItemToolTip" = "Check for Updates";
+"UpdateAllToolbarItemToolTip" = "Uuenda kõik rakendused";
+"CheckForUpdatesToolbarItemToolTip" = "Kontrolli uuenduste olemasolu";
+"InstallHelperNotFoundErrorDescription" = "Kui soovid App Store'i rakendustepoest paigaldada uuendusi Latesti rakenduse seest, siis pead esmalt paigaldama abirakenduste. Kui sa ei soovi seda teha, siis võid rakendusi uuendada App Store'i rakendustepoest käsitsi.";
+"InstallHelperRequiresApprovalErrorDescription" = "Paigaldamaks rakendusest Latest lülita seadistustest sisse uuendamine abirakenduse kasutamine.";
+"UpdateInstallHelperAlert.Title" = "Vajalik on uuendamise abirakenduse olemasolu";
+"UpdateInstallHelperAlert.SuppressionTitle" = "Alati ava App Store'i rakendustepood";
+"UpdateInstallHelperAlert.Primary.InstallHelper" = "Paigalda abirakendus";
+"UpdateInstallHelperAlert.Primary.OpenSettings" = "Ava seadistused";
+"UpdateInstallHelperAlert.Secondary.AppStore" = "Uuenda App Store'i rakendustepoes";
+"UpdateInstallHelperAlert.Cancel" = "Katkesta";
+"InstallHelperCommunicationFailedError" = "Rakendusel Latest ei õnnestunud seda rakendust uuendada, sest tekkid probleem abirakendusega.";
