@@ -35,6 +35,17 @@ final class VersionParserTest: XCTestCase {
 		XCTAssertEqual(VersionParser.parse(versionNumber: "1.2-demo"), "1.2")
 	}
 
+	func testVersionNumberPrefixParsing() {
+		// A "v" after the version number is not a prefix
+		XCTAssertEqual(VersionParser.parse(versionNumber: "2.0.0-dev"), "2.0.0-dev")
+		XCTAssertEqual(VersionParser.parse(versionNumber: "2.0-preview"), "2.0-preview")
+		XCTAssertEqual(VersionParser.parse(versionNumber: "1.2-dev-release"), "1.2-dev")
+		
+		XCTAssertEqual(VersionParser.parse(versionNumber: "v2.0.0-dev"), "2.0.0-dev")
+		XCTAssertEqual(VersionParser.parse(versionNumber: "App v1.2"), "1.2")
+		XCTAssertEqual(VersionParser.parse(versionNumber: "App2 v1.2.3"), "1.2.3")
+	}
+
 	func testCombinedVersionNumberParsing() {
 		XCTAssertEqual(VersionParser.parse(combinedVersionNumber: "1234"), Version(versionNumber: "1234", buildNumber: nil))
 		XCTAssertEqual(VersionParser.parse(combinedVersionNumber: "1234,321"), Version(versionNumber: "1234", buildNumber: "321"))

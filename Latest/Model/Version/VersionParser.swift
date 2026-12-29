@@ -31,8 +31,8 @@ enum VersionParser {
 		// Build prefix (Build 1234)
 		.init(pattern: "Build (.*)", components: [.versionNumber: 1]),
 		
-		// Version prefix (v1234)
-		.init(pattern: "v(.*)", components: [.versionNumber: 1]),
+		// Version prefix (v1234), not a "v" after the version number (1.2-dev)
+		.init(pattern: "^(?:\\D*|[^.]*?\\s)v(.*)", components: [.versionNumber: 1]),
 		
 		// Commit postfix (1.2-HEAD-123abc / 1.2-stable.123abc)
 		.init(pattern: "(.*)-HEAD-.*", components: [.versionNumber: 1]),
