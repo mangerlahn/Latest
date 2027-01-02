@@ -49,7 +49,22 @@ extension App {
 
 		/// Whether an update is available for the given app.
 		var updateAvailable: Bool {
-			var updateAvailable = app.version < remoteVersion
+			let localVersion: Version
+			let targetVersion: Version
+
+			// Homebrew cask suffixes (after "," or "-") are packaging/download tokens
+			// and are not guaranteed to match the app bundle's CFBundleVersion.
+			if source == .homebrew,
+			   let localVersionNumber = app.version.versionNumber, !localVersionNumber.isEmpty,
+			   let remoteVersionNumber = remoteVersion.versionNumber, !remoteVersionNumber.isEmpty {
+				localVersion = Version(versionNumber: localVersionNumber, buildNumber: nil)
+				targetVersion = Version(versionNumber: remoteVersionNumber, buildNumber: nil)
+			} else {
+				localVersion = app.version
+				targetVersion = remoteVersion
+			}
+
+			var updateAvailable = localVersion < targetVersion
 			
 			if updateAvailable, let minimumOSVersion {
 				updateAvailable = ProcessInfo.processInfo.isOperatingSystemAtLeast(minimumOSVersion)
